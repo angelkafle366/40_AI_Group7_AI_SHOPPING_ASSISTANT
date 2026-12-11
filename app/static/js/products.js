@@ -104,4 +104,26 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // SHOW ADD PRODUCT FORM
+    addButton.addEventListener("click", function () {
+
+        productForm.reset();
+        productId.value = "";
+
+        formTitle.textContent = "Add New Product";
+        formSection.style.display = "block";
+
+        productName.focus();
+    });
+
+
+    // CANCEL FORM
+    cancelButton.addEventListener("click", function () {
+
+        productForm.reset();
+        productId.value = "";
+
+        formSection.style.display = "none";
+    });
+
 });
