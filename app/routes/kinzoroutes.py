@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template
 
-kinzo_bp = Blueprint("kinzo", _name_)
+kinzo_bp = Blueprint("kinzo", __name__)
 
 
 @kinzo_bp.route("/admin/products")
