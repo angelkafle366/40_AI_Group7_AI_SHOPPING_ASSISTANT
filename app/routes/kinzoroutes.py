@@ -5,4 +5,4 @@ kinzo_bp = Blueprint("kinzo", __name__)
 
 @kinzo_bp.route("/admin/products")
 def product_dashboard():
-    return render_template("kinzo/products.html")
+    return render_template("products.html")
