@@ -4,7 +4,8 @@ import config
 
 def create_app():
     app = Flask(__name__)
-
+    from app.routes.kinzoroutes import kinzo_bp
+    app.register_blueprint(kinzo_bp) 
     from app.routes.productroutes import product_bp
     app.register_blueprint(product_bp)
 
