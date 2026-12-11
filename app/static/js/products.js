@@ -126,4 +126,118 @@ document.addEventListener("DOMContentLoaded", function () {
         formSection.style.display = "none";
     });
 
+    
+    // ADD OR UPDATE PRODUCT
+    productForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const features = productFeatures.value
+            .split(",")
+            .map(feature => feature.trim())
+            .filter(feature => feature !== "");
+
+        const productData = {
+            name: productName.value.trim(),
+            category: productCategory.value.trim(),
+            price: Number(productPrice.value),
+            stock: Number(productStock.value),
+            description: productDescription.value.trim(),
+            features: features
+        };
+
+        const id = productId.value;
+
+        const url = id ? API_URL + id : API_URL;
+        const method = id ? "PUT" : "POST";
+
+        try {
+
+            const response = await fetch(url, {
+                method: method,
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(productData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                alert(result.error || "Unable to save product.");
+                return;
+            }
+
+            alert(result.message);
+
+            productForm.reset();
+            productId.value = "";
+            formSection.style.display = "none";
+
+            loadProducts();
+
+        } catch (error) {
+            console.error(error);
+            alert("Something went wrong while saving the product.");
+        }
+    });
+
+
+    // EDIT PRODUCT
+    function editProduct(product) {
+
+        productId.value = product.id;
+        productName.value = product.name;
+        productCategory.value = product.category;
+        productPrice.value = product.price;
+        productStock.value = product.stock;
+        productDescription.value = product.description;
+
+        productFeatures.value = product.features.join(", ");
+
+        formTitle.textContent = "Edit Product";
+        formSection.style.display = "block";
+
+        productName.focus();
+    }
+
+
+    // DELETE PRODUCT
+    async function deleteProduct(id) {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this product?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(API_URL + id, {
+                method: "DELETE"
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                alert(result.error || "Unable to delete product.");
+                return;
+            }
+
+            alert(result.message);
+
+            loadProducts();
+
+        } catch (error) {
+            console.error(error);
+            alert("Something went wrong while deleting the product.");
+        }
+    }
+
+
+    // INITIAL PRODUCT LOAD
+    loadProducts();
+    
 });
