@@ -1,0 +1,107 @@
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "/api/products/";
+
+    const productForm = document.getElementById("product-form");
+    const formSection = document.getElementById("product-form-section");
+    const formTitle = document.getElementById("form-title");
+    const tableBody = document.getElementById("product-table-body");
+
+    const addButton = document.getElementById("add-product-btn");
+    const cancelButton = document.getElementById("cancel-btn");
+    const emptyMessage = document.getElementById("empty-message");
+
+    // FORM INPUTS
+    const productId = document.getElementById("product-id");
+    const productName = document.getElementById("product-name");
+    const productCategory = document.getElementById("product-category");
+    const productPrice = document.getElementById("product-price");
+    const productStock = document.getElementById("product-stock");
+    const productDescription = document.getElementById("product-description");
+    const productFeatures = document.getElementById("product-features");
+
+    // HIDE FORM INITIALLY
+    formSection.style.display = "none";
+
+
+    // LOAD PRODUCTS
+    async function loadProducts() {
+
+        try {
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error("Unable to load products");
+            }
+
+            const products = await response.json();
+
+            tableBody.innerHTML = "";
+
+            emptyMessage.hidden = products.length !== 0;
+
+            products.forEach(product => {
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    product.id,
+                    product.name,
+                    product.category,
+                    "Rs. " + product.price,
+                    product.stock
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                // STOCK STATUS
+                const statusCell = document.createElement("td");
+                const status = document.createElement("span");
+
+                if (product.stock > 0) {
+                    status.textContent = "In Stock";
+                    status.className = "stock-status in-stock";
+                } else {
+                    status.textContent = "Out of Stock";
+                    status.className = "stock-status out-of-stock";
+                }
+
+                statusCell.appendChild(status);
+                row.appendChild(statusCell);
+
+                // ACTION BUTTONS
+                const actionCell = document.createElement("td");
+
+                const editButton = document.createElement("button");
+                editButton.textContent = "Edit";
+                editButton.className = "edit-btn";
+                editButton.addEventListener("click", function () {
+                    editProduct(product);
+                });
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "delete-btn";
+                deleteButton.addEventListener("click", function () {
+                    deleteProduct(product.id);
+                });
+
+                actionCell.appendChild(editButton);
+                actionCell.appendChild(deleteButton);
+
+                row.appendChild(actionCell);
+                tableBody.appendChild(row);
+            });
+
+        } catch (error) {
+            console.error(error);
+            alert("Could not load products. Please try again.");
+        }
+    }
+
+});
