@@ -356,3 +356,109 @@ td {
         padding: 18px 4%;
     }
 }
+
+
+/* VIEW FEATURES BUTTON */
+
+.features-btn {
+    background: #e0ebff;
+    color: #193f80;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.features-btn:hover {
+    background: #c7dafe;
+}
+
+/* PRODUCT FEATURES POPUP */
+
+.features-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(10, 25, 50, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.features-modal.active {
+    display: flex;
+}
+
+.features-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: popupAppear 0.25s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* POPUP CLOSE BUTTON */
+
+.close-features-btn {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #718096;
+    cursor: pointer;
+}
+
+.close-features-btn:hover {
+    color: #142b52;
+}
+
+/* POPUP HEADING */
+
+.features-modal-content h2 {
+    color: #142b52;
+    font-size: 23px;
+    margin-bottom: 8px;
+    padding-right: 25px;
+}
+
+.features-subtitle {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* PRODUCT FEATURE TAGS */
+
+.features-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.feature-tag {
+    background: #e0ebff;
+    color: #193f80;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
