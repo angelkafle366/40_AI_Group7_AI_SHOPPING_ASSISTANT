@@ -96,6 +96,39 @@
             </form>
         </section>
 
+    <!-- Product Table -->
+        <section class="products-section">
+
+            <h2>All Products</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="product-table-body">
+                        <!-- Products will load using JavaScript -->
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p id="empty-message" hidden>
+                No products found.
+            </p>
+
+        </section>
+
     </main>
 
     <script src="{{ url_for('static', filename='js/products.js') }}"></script>
