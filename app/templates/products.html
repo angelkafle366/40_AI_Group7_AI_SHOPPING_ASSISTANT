@@ -130,6 +130,29 @@
         </section>
 
     </main>
+    <!-- Product Features Popup -->
+    <div id="features-modal" class="features-modal">
+
+        <div class="features-modal-content">
+
+            <button type="button" id="close-features-btn"
+                    class="close-features-btn">
+                &times;
+            </button>
+
+            <h2 id="features-product-name">Product Features</h2>
+
+            <p class="features-subtitle">
+                Explore what makes this product special.
+            </p>
+
+            <div id="features-list" class="features-list">
+                <!-- Features will appear here -->
+            </div>
+
+        </div>
+
+    </div>
 
     <script src="{{ url_for('static', filename='js/products.js') }}"></script>
 
