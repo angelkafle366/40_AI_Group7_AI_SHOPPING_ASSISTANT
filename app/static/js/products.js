@@ -77,6 +77,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 // ACTION BUTTONS
                 const actionCell = document.createElement("td");
 
+                const featuresButton = document.createElement("button");
+                featuresButton.textContent = "View Features";
+                featuresButton.className = "features-btn";
+
+                featuresButton.addEventListener("click", function () {
+                    viewProductFeatures(product);
+                });
+
                 const editButton = document.createElement("button");
                 editButton.textContent = "Edit";
                 editButton.className = "edit-btn";
@@ -91,6 +99,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     deleteProduct(product.id);
                 });
 
+                actionCell.appendChild(featuresButton);
                 actionCell.appendChild(editButton);
                 actionCell.appendChild(deleteButton);
 
@@ -234,6 +243,22 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error(error);
             alert("Something went wrong while deleting the product.");
         }
+    }
+
+    // VIEW PRODUCT FEATURES
+    function viewProductFeatures(product) {
+
+    const features = product.features || [];
+
+    if (features.length === 0) {
+        alert("No features available for this product.");
+        return;
+    }
+
+    alert(
+        "Features of " + product.name + ":\n\n" +
+        features.map(feature => "• " + feature).join("\n")
+    );
     }
 
 
