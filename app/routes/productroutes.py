@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from app.controllers.productcontroller import ProductController
 
-product_bp = Blueprint("products", _name_, url_prefix="/api/products")
+product_bp = Blueprint("products", __name__, url_prefix="/api/products")
 
 
 # GET: Display all products
