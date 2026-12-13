@@ -31,6 +31,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
+    // DISPLAY PRODUCT AVAILABILITY
+    function displayProductAvailability(product) {
+
+        const card = document.createElement("div");
+        card.className = "availability-card";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const price = document.createElement("p");
+        price.textContent = "Rs. " + product.price;
+
+        const status = document.createElement("span");
+
+        if (product.stock > 0) {
+            status.textContent = "In Stock";
+            status.className = "availability-status in-stock";
+        } else {
+            status.textContent = "Out of Stock";
+            status.className = "availability-status out-of-stock";
+        }
+
+        const quantity = document.createElement("p");
+        quantity.className = "availability-quantity";
+
+        quantity.textContent = product.stock > 0
+            ? product.stock + " units available"
+            : "Currently unavailable";
+
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(status);
+        card.appendChild(quantity);
+
+        chatMessages.appendChild(card);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
     // HANDLE CATEGORY SELECTION
     categoryOptions.addEventListener("click", function (event) {
 
