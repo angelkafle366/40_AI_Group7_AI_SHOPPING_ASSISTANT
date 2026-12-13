@@ -214,63 +214,36 @@ function handleIntent(message) {
     }
 }    
 
-    // HANDLE CATEGORY SELECTION
-    categoryOptions.addEventListener("click", function (event) {
+  // HANDLE CATEGORY SELECTION
+categoryOptions.addEventListener("click", function (event) {
 
-        if (!event.target.classList.contains("category-btn")) {
-            return;
-        }
-
-        const selectedCategory = event.target.dataset.category;
-
-        displayMessage(selectedCategory, "user");
-
-        displayMessage(
-            "You're looking for products in " + selectedCategory +
-            ". I'll help you explore this category!",
-            "bot"
-        );
-    });
-
-    // HANDLE TEXT MESSAGE
-    function sendMessage() {
-
-        const message = userMessage.value.trim();
-
-        if (message === "") return;
-
-        displayMessage(message, "user");
-
-        // IDENTIFY AND HANDLE SHOPPER INTENT
-        handleIntent(message);
-
-        userMessage.value = "";
-        userMessage.focus();
+    if (!event.target.classList.contains("category-btn")) {
+        return;
     }
 
-    // CHECK PRODUCT AVAILABILITY
-    const matchedProduct = demoProducts.find(product =>
-        message.toLowerCase().includes(product.name.toLowerCase())
-    );
+    const selectedCategory = event.target.dataset.category;
 
-    if (matchedProduct) {
-        displayMessage(
-            "Here is the availability information for " + matchedProduct.name + ":",
-            "bot"
-        );
+    displayMessage(selectedCategory, "user");
 
-        displayProductAvailability(matchedProduct);
-    } else {
-        displayMessage(
-            "Thanks for sharing! I'll help you find relevant products.",
-            "bot"
-        );
-    }
+    handleIntent("Show me " + selectedCategory + " products");
+});
+
+
+// HANDLE TEXT MESSAGE
+function sendMessage() {
+
+    const message = userMessage.value.trim();
+
+    if (message === "") return;
+
+    displayMessage(message, "user");
+
+    // IDENTIFY AND HANDLE SHOPPER INTENT
+    handleIntent(message);
 
     userMessage.value = "";
     userMessage.focus();
-    }
-
+}  
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
