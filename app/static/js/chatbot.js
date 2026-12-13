@@ -127,6 +127,57 @@ const demoProducts = [
 
         return "unknown";
     }
+    // US-23: HANDLE SHOPPER INTENT
+function handleIntent(message) {
+
+    const intent = detectIntent(message);
+    const text = message.toLowerCase();
+
+    if (intent === "greeting") {
+
+        displayMessage(
+            "Hello! Welcome to KINZO. How can I help you shop today?",
+            "bot"
+        );
+
+    } else if (intent === "availability") {
+
+        const product = demoProducts.find(item =>
+            text.includes(item.name.toLowerCase())
+        );
+
+        if (product) {
+            displayMessage(
+                "Here is the availability information for " + product.name + ":",
+                "bot"
+            );
+
+            displayProductAvailability(product);
+        } else {
+            displayMessage(
+                "Which product would you like me to check?",
+                "bot"
+            );
+        }
+
+    } else if (intent === "features") {
+
+        const product = demoProducts.find(item =>
+            text.includes(item.name.toLowerCase())
+        );
+
+        if (product) {
+            displayMessage(
+                "The features of " + product.name + " are: " +
+                product.features.join(", "),
+                "bot"
+            );
+        } else {
+            displayMessage(
+                "Which product's features would you like to know?",
+                "bot"
+            );
+        }
 
     // HANDLE CATEGORY SELECTION
     categoryOptions.addEventListener("click", function (event) {
