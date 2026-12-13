@@ -32,20 +32,24 @@ document.addEventListener("DOMContentLoaded", function () {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
     // TEMPORARY PRODUCT DATA FOR FRONTEND
-    const demoProducts = [
-        {
-            id: 1,
-            name: "Wireless Mouse",
-            price: 1500,
-            stock: 20
-        },
-        {
-            id: 2,
-            name: "Classic Sunglasses",
-            price: 1499,
-            stock: 0
-        }
-    ];
+const demoProducts = [
+    {
+        id: 1,
+        name: "Wireless Mouse",
+        category: "Electronics",
+        price: 1500,
+        stock: 20,
+        features: ["Wireless", "Ergonomic", "Rechargeable"]
+    },
+    {
+        id: 2,
+        name: "Classic Sunglasses",
+        category: "Fashion",
+        price: 1499,
+        stock: 0,
+        features: ["UV Protection", "Lightweight", "Stylish"]
+    }
+];
     // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
 function displayProductAvailability(product) {
 
