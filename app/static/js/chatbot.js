@@ -104,22 +104,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // HANDLE TEXT MESSAGE
     function sendMessage() {
-
         const message = userMessage.value.trim();
 
-        if (message === "") {
-            return;
-        }
+        if (message === "") return;
 
         displayMessage(message, "user");
 
+    // CHECK PRODUCT AVAILABILITY
+    const matchedProduct = demoProducts.find(product =>
+        message.toLowerCase().includes(product.name.toLowerCase())
+    );
+
+    if (matchedProduct) {
+        displayMessage(
+            "Here is the availability information for " + matchedProduct.name + ":",
+            "bot"
+        );
+
+        displayProductAvailability(matchedProduct);
+    } else {
         displayMessage(
             "Thanks for sharing! I'll help you find relevant products.",
             "bot"
         );
+    }
 
-        userMessage.value = "";
-        userMessage.focus();
+    userMessage.value = "";
+    userMessage.focus();
     }
 
     // SEND BUTTON
