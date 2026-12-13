@@ -85,3 +85,16 @@ class ProductController:
     @staticmethod
     def delete_product(product_id):
         return ProductModel.delete_product(product_id)
+    # US-04: GET PRODUCT FEATURES
+    @staticmethod
+    def get_product_features(product_id):
+        product = ProductModel.get_product_by_id(product_id)
+
+        if not product:
+            return None
+
+        return {
+            "id": product["id"],
+            "name": product["name"],
+            "features": product.get("features", [])
+        }
