@@ -106,3 +106,12 @@ class ProductController:
 
         if not product:
             return None
+
+        return {
+            "id": product["id"],
+            "name": product["name"],
+            "price": product["price"],
+            "stock": product["stock"],
+            "available": product["stock"] > 0,
+            "status": "In Stock" if product["stock"] > 0 else "Out of Stock"
+        }
