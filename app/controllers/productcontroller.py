@@ -98,3 +98,8 @@ class ProductController:
             "name": product["name"],
             "features": product.get("features", [])
         }
+# US-16: CHECK PRODUCT AVAILABILITY
+    @staticmethod
+    def get_product_availability(product_id):
+
+        product = ProductModel.get_product_by_id(product_id)
