@@ -51,7 +51,7 @@ const demoProducts = [
     }
 ];
     // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
-function displayProductAvailability(product) {
+    function displayProductAvailability(product) {
 
     const card = document.createElement("div");
     card.className = "availability-card";
@@ -92,6 +92,42 @@ function displayProductAvailability(product) {
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
+
+    // US-23: DETECT SHOPPER INTENT
+    function detectIntent(message) {
+
+        const text = message.toLowerCase();
+
+        if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(text)) {
+            return "greeting";
+        }
+
+        if (text.includes("available") ||
+            text.includes("availability") ||
+            text.includes("in stock") ||
+            text.includes("stock")) {
+            return "availability";
+        }
+
+        if (text.includes("feature") ||
+            text.includes("features") ||
+            text.includes("what does") ||
+            text.includes("specification")) {
+            return "features";
+        }
+
+        if (text.includes("fashion") ||
+            text.includes("electronics") ||
+            text.includes("beauty") ||
+            text.includes("home") ||
+            text.includes("sports") ||
+            text.includes("category")) {
+            return "category";
+        }
+
+        return "unknown";
+    }
+
     // HANDLE CATEGORY SELECTION
     categoryOptions.addEventListener("click", function (event) {
 
