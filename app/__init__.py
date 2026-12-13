@@ -11,6 +11,8 @@ def create_app():
 
     from app.routes.categoryroutes import category_bp
     app.register_blueprint(category_bp)
+    from app.routes.chatbotroutes import chatbot_bp
+    app.register_blueprint(chatbot_bp)
 
     return app
 

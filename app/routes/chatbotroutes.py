@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from app.controllers.chatbotcontroller import ChatbotController
 
-chatbot_bp = Blueprint("chatbot", name, url_prefix="/api/chatbot")
+chatbot_bp = Blueprint("chatbot", __name__, url_prefix="/api/chatbot")
 
 
 @chatbot_bp.route("/message", methods=["POST"])
