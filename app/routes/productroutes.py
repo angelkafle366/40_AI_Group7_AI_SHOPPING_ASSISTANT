@@ -72,3 +72,13 @@ def get_product_features(product_id):
         return jsonify(features), 200
 
     return jsonify({"error": "Product not found"}), 404
+# US-16: CHECK PRODUCT AVAILABILITY
+@product_bp.route("/<int:product_id>/availability", methods=["GET"])
+def get_product_availability(product_id):
+
+    availability = ProductController.get_product_availability(product_id)
+
+    if availability:
+        return jsonify(availability), 200
+
+    return jsonify({"error": "Product not found"}), 404
