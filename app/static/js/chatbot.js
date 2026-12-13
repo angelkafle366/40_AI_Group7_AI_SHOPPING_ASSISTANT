@@ -234,11 +234,19 @@ function handleIntent(message) {
 
     // HANDLE TEXT MESSAGE
     function sendMessage() {
+
         const message = userMessage.value.trim();
 
         if (message === "") return;
 
         displayMessage(message, "user");
+
+        // IDENTIFY AND HANDLE SHOPPER INTENT
+        handleIntent(message);
+
+        userMessage.value = "";
+        userMessage.focus();
+    }
 
     // CHECK PRODUCT AVAILABILITY
     const matchedProduct = demoProducts.find(product =>
