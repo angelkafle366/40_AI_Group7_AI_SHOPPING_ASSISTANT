@@ -31,3 +31,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
+    // HANDLE CATEGORY SELECTION
+    categoryOptions.addEventListener("click", function (event) {
+
+        if (!event.target.classList.contains("category-btn")) {
+            return;
+        }
+
+        const selectedCategory = event.target.dataset.category;
+
+        displayMessage(selectedCategory, "user");
+
+        displayMessage(
+            "You're looking for products in " + selectedCategory +
+            ". I'll help you explore this category!",
+            "bot"
+        );
+    });
+
+    // HANDLE TEXT MESSAGE
+    function sendMessage() {
+
+        const message = userMessage.value.trim();
+
+        if (message === "") {
+            return;
+        }
+
+        displayMessage(message, "user");
+
+        displayMessage(
+            "Thanks for sharing! I'll help you find relevant products.",
+            "bot"
+        );
+
+        userMessage.value = "";
+        userMessage.focus();
+    }
+
+    // SEND BUTTON
+    sendButton.addEventListener("click", sendMessage);
+
+    // ENTER KEY
+    userMessage.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+
+});
