@@ -103,3 +103,6 @@ class ProductController:
     def get_product_availability(product_id):
 
         product = ProductModel.get_product_by_id(product_id)
+
+        if not product:
+            return None
