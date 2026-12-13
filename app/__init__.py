@@ -9,4 +9,8 @@ def create_app():
     from app.routes.productroutes import product_bp
     app.register_blueprint(product_bp)
 
+    from app.routes.categoryroutes import category_bp
+    app.register_blueprint(category_bp)
+
     return app
+
