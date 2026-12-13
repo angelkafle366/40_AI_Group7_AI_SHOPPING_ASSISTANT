@@ -202,3 +202,58 @@ body {
         padding: 15px;
     }
 }
+
+/* PRODUCT AVAILABILITY CARD */
+.availability-card {
+    background: #ffffff;
+    border: 1px solid #dce5f2;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 12px 0 15px 42px;
+    max-width: 320px;
+    box-shadow: 0 3px 10px rgba(20, 43, 82, 0.06);
+}
+
+.availability-card h3 {
+    color: #142b52;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.availability-card p {
+    color: #52627a;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.availability-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.availability-status.in-stock {
+    background: #dff5e7;
+    color: #18733b;
+}
+
+.availability-status.out-of-stock {
+    background: #fde4e4;
+    color: #b42323;
+}
+
+.availability-quantity {
+    font-size: 12px;
+    color: #718096;
+}
+
+/* AVAILABILITY CARD RESPONSIVENESS */
+@media (max-width: 500px) {
+    .availability-card {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}
