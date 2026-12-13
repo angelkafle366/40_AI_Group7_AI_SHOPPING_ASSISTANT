@@ -63,3 +63,12 @@ def delete_product(product_id):
         return jsonify({"message": "Product deleted successfully"}), 200
 
     return jsonify({"error": "Product not found"}), 404
+# US-04: GET PRODUCT FEATURES
+@product_bp.route("/<int:product_id>/features", methods=["GET"])
+def get_product_features(product_id):
+    features = ProductController.get_product_features(product_id)
+
+    if features:
+        return jsonify(features), 200
+
+    return jsonify({"error": "Product not found"}), 404
