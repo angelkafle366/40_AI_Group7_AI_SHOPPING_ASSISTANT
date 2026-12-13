@@ -12,3 +12,4 @@ class CategoryController:
         return CategoryModel.get_products_by_category(
             category_name.strip()
         )
+    
