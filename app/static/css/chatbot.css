@@ -257,3 +257,13 @@ body {
         max-width: 100%;
     }
 }
+
+/* US-17: OUT-OF-STOCK MESSAGE */
+
+.unavailable-message {
+    color: #b42323;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
