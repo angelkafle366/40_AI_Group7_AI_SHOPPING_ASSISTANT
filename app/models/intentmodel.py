@@ -15,3 +15,17 @@ class IntentModel:
             "available", "availability", "in stock", "stock"
         ]):
             return "availability"
+        elif any(word in text for word in [
+            "feature", "features", "what does",
+            "specification", "specifications"
+        ]):
+            return "features"
+
+        elif any(word in text for word in [
+            "fashion", "electronics", "beauty",
+            "home", "sports", "category"
+        ]):
+            return "category"
+
+        else:
+            return "unknown"
