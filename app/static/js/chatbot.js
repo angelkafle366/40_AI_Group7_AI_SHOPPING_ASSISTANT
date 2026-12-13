@@ -178,6 +178,41 @@ function handleIntent(message) {
                 "bot"
             );
         }
+     } else if (intent === "category") {
+
+        const categories = [
+            "Fashion",
+            "Electronics",
+            "Beauty",
+            "Home & Living",
+            "Sports"
+        ];
+
+        const category = categories.find(item =>
+            text.includes(item.toLowerCase())
+        );
+
+        if (category) {
+            displayMessage(
+                "You're looking for " + category +
+                " products. I'll help you explore this category!",
+                "bot"
+            );
+        } else {
+            displayMessage(
+                "Which product category are you interested in?",
+                "bot"
+            );
+        }
+
+    } else {
+
+        displayMessage(
+            "I'm not sure I understood. Could you tell me more about what you're looking for?",
+            "bot"
+        );
+    }
+}    
 
     // HANDLE CATEGORY SELECTION
     categoryOptions.addEventListener("click", function (event) {
