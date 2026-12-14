@@ -23,6 +23,21 @@ class IntentModel:
         ]):
             return "features"
 
+        # Product recommendation
+        elif any(word in text for word in [
+            "recommend", "recommendation",
+            "suggest", "suggestion",
+            "which should i buy"
+        ]):
+            return "recommendation"
+        
+        # Product search
+        elif any(word in text for word in [
+            "search", "find", "looking for",
+            "show me", "want to buy"
+        ]):
+            return "search"
+        
         # Product category
         elif any(word in text for word in [
             "fashion", "electronics", "beauty",
