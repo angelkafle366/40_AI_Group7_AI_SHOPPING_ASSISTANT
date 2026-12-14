@@ -81,6 +81,12 @@ class ChatbotController:
             else:
                 response = "Which product category are you interested in?"
 
+        else:
+            response = (
+                "I'm not sure I understood. "
+                "Could you tell me more about what you're looking for?"
+            )
+            
         return {
             "message": message,
             "intent": intent,
