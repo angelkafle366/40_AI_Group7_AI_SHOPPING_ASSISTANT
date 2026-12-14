@@ -230,7 +230,7 @@ categoryOptions.addEventListener("click", function (event) {
 
 
 // HANDLE TEXT MESSAGE
-function sendMessage() {
+async function sendMessage() {
 
     const message = userMessage.value.trim();
 
@@ -238,12 +238,45 @@ function sendMessage() {
 
     displayMessage(message, "user");
 
-    // IDENTIFY AND HANDLE SHOPPER INTENT
-    handleIntent(message);
-
     userMessage.value = "";
     userMessage.focus();
-}  
+
+    try {
+
+        const response = await fetch("/api/chatbot/message", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Something went wrong.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage(data.response, "bot");
+
+    } catch (error) {
+
+        displayMessage(
+            "Sorry! I couldn't connect to the server.",
+            "bot"
+        );
+
+        console.error("Chatbot error:", error);
+    }
+}
+
+    
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
