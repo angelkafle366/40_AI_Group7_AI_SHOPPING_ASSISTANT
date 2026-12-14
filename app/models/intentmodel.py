@@ -10,6 +10,14 @@ class IntentModel:
                             "good afternoon", "good evening")):
             return "greeting"
 
+        # Product comparison
+        elif any(word in text for word in [
+            "compare", "comparison",
+            "difference", "differences",
+            "versus", "vs"
+        ]):
+            return "comparison"
+        
         # Product availability
         elif any(word in text for word in [
             "available", "availability", "in stock", "stock"
@@ -23,18 +31,39 @@ class IntentModel:
         ]):
             return "features"
 
-        # Product recommendation
+        # Product Price
+        elif any(phrase in text for phrase in [
+            "price",
+            "how much",
+            "cost"
+        ]):
+            return "price"
+        
+        # General Product Information
+        elif any(phrase in text for phrase in [
+            "tell me about",
+            "describe",
+            "information about",
+            "details about",
+            "know about"
+        ]):
+            return "product_info"
+        
+        # Product Recommendation
         elif any(word in text for word in [
             "recommend", "recommendation",
             "suggest", "suggestion",
-            "which should i buy"
+            "which should i buy",
+            "i want something",
+            "i need something",
+            "looking for something"
         ]):
             return "recommendation"
         
         # Product search
         elif any(word in text for word in [
             "search", "find", "looking for",
-            "show me", "want to buy"
+            "want to buy"
         ]):
             return "search"
         
@@ -45,6 +74,13 @@ class IntentModel:
         ]):
             return "category"
 
+        # Customer support
+        elif any(word in text for word in [
+            "help", "support", "problem",
+            "issue", "complaint", "contact"
+        ]):
+            return "support"
+        
         # Unknown intent
         else:
             return "unknown"

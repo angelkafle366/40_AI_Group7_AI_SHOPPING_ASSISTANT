@@ -6,7 +6,7 @@ from app.models.productmodel import ProductModel
 class ChatbotController:
 
     @staticmethod
-    def process_message(message):
+    def process_message(message, last_product=None):
 
         if not message or not message.strip():
             return None
@@ -14,11 +14,45 @@ class ChatbotController:
         intent = IntentModel.detect_intent(message)
         text = message.lower()
 
+        # Identify the product mentioned or remembered
+        product = next(
+            (item for item in ProductModel.get_all_products()
+             if item["name"].lower() in text),
+            None
+        )
+
+        if product:
+            last_product = product["name"]
+
+        elif last_product:
+            product = next(
+                (item for item in ProductModel.get_all_products()
+                 if item["name"].lower() == last_product.lower()),
+                None
+            )
+
         response = ""
 
         if intent == "greeting":
             response = "Hello! Welcome to KINZO. How can I help you shop today?"
 
+        elif intent == "support":
+            response = (
+                "Of course! I'm here to help. "
+                "Please describe the issue you're experiencing "
+                "so I can assist you."
+            )
+
+        elif intent == "price":
+
+            if product:
+                response = (
+                    f"The price of {product['name']} is "
+                    f"NPR {product['price']}."
+                )
+            else:
+                response = "Which product's price would you like to know?"
+        
         elif intent == "recommendation":
 
             products = [
@@ -26,7 +60,45 @@ class ChatbotController:
                 if product["stock"] > 0
             ]
 
-            if products:
+            # Identify shopper preferences
+            preferences = [
+                word for word in [
+                    "comfortable",
+                    "lightweight",
+                    "uv protection"
+                ]
+                if word in text
+            ]
+
+            if preferences:
+                matched_products = [
+                    product for product in products
+                    if any(
+                        preference in [
+                            feature.lower()
+                            for feature in product.get("features", [])
+                        ]
+                        for preference in preferences
+                    )
+                ]
+
+                if matched_products:
+                    recommendations = ", ".join(
+                        f'{product["name"]} (NPR {product["price"]})'
+                        for product in matched_products
+                    )
+
+                    response = (
+                        f"Based on your preferences, I recommend: "
+                        f"{recommendations}."
+                    )
+                else:
+                    response = (
+                        "Sorry! I couldn't find any available products "
+                        "matching your preferences."
+                    )
+
+            elif products:
                 recommendations = ", ".join(
                     f'{product["name"]} (NPR {product["price"]})'
                     for product in products
@@ -35,6 +107,7 @@ class ChatbotController:
                 response = (
                     f"Here are my recommendations: {recommendations}."
                 )
+
             else:
                 response = "Sorry! No products are currently available."
         
@@ -47,23 +120,53 @@ class ChatbotController:
             )
 
             if product:
-                response = (
-                    f"I found {product['name']}! "
-                    f"Price: NPR {product['price']}."
-                )
+                if product["stock"] > 0:
+                    response = (
+                        f"I found {product['name']}! "
+                        f"Price: NPR {product['price']}."
+                    )
+                else:
+                    response = (
+                        f"Sorry! {product['name']} is currently Out of Stock "
+                        "and cannot be purchased right now."
+                    )
             else:
                 response = (
                     "I couldn't find that product. "
                     "Would you like to explore our available categories?"
                 )
         
-        elif intent == "availability":
+        elif intent == "comparison":
 
-            product = next(
-                (item for item in ProductModel.get_all_products()
-                 if item["name"].lower() in text),
-                None
-            )
+            products = [
+                item for item in ProductModel.get_all_products()
+                if item["name"].lower() in text
+            ]
+
+            if len(products) >= 2:
+                first = products[0]
+                second = products[1]
+
+                response = (
+                    f"Here's the comparison:\n"
+                    f"{first['name']}: NPR {first['price']}, "
+                    f"Stock: {first['stock']}.\n"
+                    f"{second['name']}: NPR {second['price']}, "
+                    f"Stock: {second['stock']}."
+                )
+
+            elif len(products) == 1:
+                response = (
+                    f"I found {products[0]['name']}. "
+                    "Which other product would you like to compare it with?"
+                )
+
+            else:
+                response = (
+                    "Which two products would you like me to compare?"
+                )
+
+        elif intent == "availability":
 
             if product:
                 if product["stock"] > 0:
@@ -78,13 +181,24 @@ class ChatbotController:
             else:
                 response = "Which product would you like me to check?"
 
-        elif intent == "features":
+        elif intent == "product_info":
 
             product = next(
                 (item for item in ProductModel.get_all_products()
-                if item["name"].lower() in text),
+                 if item["name"].lower() in text),
                 None
             )
+
+            if product:
+                response = (
+                    f"{product['name']}: {product['description']} "
+                    f"Price: NPR {product['price']}. "
+                    f"Features: {', '.join(product.get('features', []))}."
+                )
+            else:
+                response = "Which product would you like to know more about?"
+        
+        elif intent == "features":
 
             if product:
                 features = ", ".join(product.get("features", []))
@@ -92,13 +206,13 @@ class ChatbotController:
                 response = (
                     f"The features of {product['name']} are: {features}."
                 )
-        
+
             else:
                 response = "Which product's features would you like to know?"
-
+        
         elif intent == "category":
 
-            categories = ["Fashion", "Electronics", "Beauty", "Home", "Sports"]
+            categories = ["Fashion", "Electronics", "Beauty", "Home & Living", "Sports"]
 
             category = next(
                 (item for item in categories if item.lower() in text),
@@ -128,5 +242,6 @@ class ChatbotController:
         return {
             "message": message,
             "intent": intent,
-            "response": response
+            "response": response,
+            "last_product": last_product
         }

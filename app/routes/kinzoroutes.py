@@ -10,4 +10,4 @@ def product_dashboard():
 
 @kinzo_bp.route("/chatbot")
 def chatbot_page():
-    return render_template("chatbot.html")
+    return render_template("kinzo/chatbot.html")

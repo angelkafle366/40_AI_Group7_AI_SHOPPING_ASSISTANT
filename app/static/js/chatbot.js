@@ -31,6 +31,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
+
+
     // TEMPORARY PRODUCT DATA FOR FRONTEND
 const demoProducts = [
     {
@@ -50,6 +52,8 @@ const demoProducts = [
         features: ["UV Protection", "Lightweight", "Stylish"]
     }
 ];
+
+
     // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
     function displayProductAvailability(product) {
 
@@ -93,6 +97,7 @@ const demoProducts = [
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+
     // US-23: DETECT SHOPPER INTENT
     function detectIntent(message) {
 
@@ -127,6 +132,8 @@ const demoProducts = [
 
         return "unknown";
     }
+
+
     // US-23: HANDLE SHOPPER INTENT
 function handleIntent(message) {
 
@@ -214,7 +221,8 @@ function handleIntent(message) {
     }
 }    
 
-  // HANDLE CATEGORY SELECTION
+
+// HANDLE CATEGORY SELECTION
 categoryOptions.addEventListener("click", function (event) {
 
     if (!event.target.classList.contains("category-btn")) {
@@ -223,9 +231,9 @@ categoryOptions.addEventListener("click", function (event) {
 
     const selectedCategory = event.target.dataset.category;
 
-    displayMessage(selectedCategory, "user");
+    userMessage.value = "Show me " + selectedCategory + " products";
 
-    handleIntent("Show me " + selectedCategory + " products");
+    sendMessage();
 });
 
 
