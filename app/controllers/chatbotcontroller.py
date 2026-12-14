@@ -40,7 +40,22 @@ class ChatbotController:
                 response = "Which product would you like me to check?"
 
         elif intent == "features":
-            response = "Which product's features would you like to know?"
+
+            product = next(
+                (item for item in ProductModel.get_all_products()
+                if item["name"].lower() in text),
+                None
+            )
+
+            if product:
+                features = ", ".join(product.get("features", []))
+
+                response = (
+                    f"The features of {product['name']} are: {features}."
+                )
+        
+            else:
+                response = "Which product's features would you like to know?"
 
         elif intent == "category":
             response = "Which product category are you interested in?"
