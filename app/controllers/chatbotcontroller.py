@@ -83,8 +83,8 @@ class ChatbotController:
 
         else:
             response = (
-                "I'm not sure I understood. "
-                "Could you tell me more about what you're looking for?"
+                "Of course! What kind of product are you looking for? "
+                "I can help you explore our available categories."
             )
             
         return {
