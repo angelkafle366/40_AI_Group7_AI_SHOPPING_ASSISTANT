@@ -1,3 +1,4 @@
+from app.models.categorymodel import CategoryModel
 from app.models.intentmodel import IntentModel
 from app.models.productmodel import ProductModel
 
@@ -58,13 +59,27 @@ class ChatbotController:
                 response = "Which product's features would you like to know?"
 
         elif intent == "category":
-            response = "Which product category are you interested in?"
 
-        else:
-            response = (
-                "I'm not sure I understood. "
-                "Could you tell me more about what you're looking for?"
+            categories = ["Fashion", "Electronics", "Beauty", "Home", "Sports"]
+
+            category = next(
+                (item for item in categories if item.lower() in text),
+                None
             )
+
+            if category:
+                products = CategoryModel.get_products_by_category(category)
+
+                if products:
+                    product_names = ", ".join(
+                        product["name"] for product in products
+                    )
+                    response = f"Products in {category}: {product_names}."
+                else:
+                    response = f"Sorry! There are currently no products in {category}."
+
+            else:
+                response = "Which product category are you interested in?"
 
         return {
             "message": message,
