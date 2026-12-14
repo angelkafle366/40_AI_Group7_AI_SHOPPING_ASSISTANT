@@ -12,6 +12,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const cancelButton = document.getElementById("cancel-btn");
     const emptyMessage = document.getElementById("empty-message");
 
+    // PRODUCT FEATURES POPUP
+    const featuresModal = document.getElementById("features-modal");
+    const featuresProductName = document.getElementById("features-product-name");
+    const featuresList = document.getElementById("features-list");
+    const closeFeaturesButton = document.getElementById("close-features-btn");
+
     // FORM INPUTS
     const productId = document.getElementById("product-id");
     const productName = document.getElementById("product-name");
@@ -77,6 +83,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 // ACTION BUTTONS
                 const actionCell = document.createElement("td");
 
+                const featuresButton = document.createElement("button");
+                featuresButton.textContent = "View Features";
+                featuresButton.className = "features-btn";
+
+                featuresButton.addEventListener("click", function () {
+                    viewProductFeatures(product);
+                });
+
                 const editButton = document.createElement("button");
                 editButton.textContent = "Edit";
                 editButton.className = "edit-btn";
@@ -91,6 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     deleteProduct(product.id);
                 });
 
+                actionCell.appendChild(featuresButton);
                 actionCell.appendChild(editButton);
                 actionCell.appendChild(deleteButton);
 
@@ -236,6 +251,45 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // VIEW PRODUCT FEATURES
+    function viewProductFeatures(product) {
+
+        featuresProductName.textContent = product.name;
+
+        featuresList.innerHTML = "";
+
+        const features = product.features || [];
+
+        if (features.length === 0) {
+            featuresList.textContent = "No features available for this product.";
+        } else {
+
+            features.forEach(feature => {
+
+                const featureTag = document.createElement("span");
+
+                featureTag.className = "feature-tag";
+                featureTag.textContent = feature;
+
+                featuresList.appendChild(featureTag);
+            });
+        }
+
+        featuresModal.classList.add("active");
+    }
+
+    // CLOSE FEATURES POPUP
+    closeFeaturesButton.addEventListener("click", function () {
+        featuresModal.classList.remove("active");
+    });
+
+    // CLOSE WHEN CLICKING OUTSIDE POPUP
+    featuresModal.addEventListener("click", function (event) {
+
+        if (event.target === featuresModal) {
+            featuresModal.classList.remove("active");
+        }
+    });
 
     // INITIAL PRODUCT LOAD
     loadProducts();

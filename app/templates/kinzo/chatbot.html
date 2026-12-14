@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINZO | AI Shopping Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/chatbot.css') }}">
+</head>
+
+<body>
+
+    <div class="chatbot-container">
+
+        <!-- CHATBOT HEADER -->
+        <header class="chatbot-header">
+            <div class="brand">
+                <div class="brand-logo">K</div>
+                <div>
+                    <h2>KINZO</h2>
+                    <p>Your AI Shopping Assistant</p>
+                </div>
+            </div>
+
+            <span class="online-status">● Online</span>
+        </header>
+
+        <!-- CHAT MESSAGES -->
+        <main class="chatbot-messages" id="chat-messages">
+
+            <div class="message bot-message">
+                <div class="message-avatar">K</div>
+
+                <div class="message-content">
+                    <p>Hello! Welcome to KINZO.</p>
+                    <p>What type of products are you looking for today?</p>
+                </div>
+            </div>
+
+           <!-- CATEGORY OPTIONS -->
+            <div class="category-section">
+                <p class="category-heading">Explore product categories</p>
+
+                <div class="category-options" id="category-options">
+                    <button class="category-btn" data-category="Fashion">
+                        Fashion
+                    </button>
+
+                    <button class="category-btn" data-category="Electronics">
+                        Electronics
+                    </button>
+
+                    <button class="category-btn" data-category="Beauty">
+                        Beauty
+                    </button>
+
+                    <button class="category-btn" data-category="Home & Living">
+                        Home & Living
+                    </button>
+
+                    <button class="category-btn" data-category="Sports">
+                        Sports
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- MESSAGE INPUT -->
+        <footer class="chatbot-input-area">
+            <input
+                type="text"
+                id="user-message"
+                placeholder="Tell me what you're looking for..."
+            >
+
+            <button id="send-message-btn">Send</button>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+</html>
