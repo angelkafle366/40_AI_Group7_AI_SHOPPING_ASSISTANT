@@ -1,4 +1,5 @@
 from app.models.intentmodel import IntentModel
+from app.models.productmodel import ProductModel
 
 
 class ChatbotController:
@@ -10,17 +11,48 @@ class ChatbotController:
             return None
 
         intent = IntentModel.detect_intent(message)
+        text = message.lower()
 
-        responses = {
-            "greeting": "Hello! Welcome to KINZO. How can I help you shop today?",
-            "availability": "Which product would you like me to check?",
-            "features": "Which product's features would you like to know?",
-            "category": "Which product category are you interested in?",
-            "unknown": "I'm not sure I understood. Could you tell me more about what you're looking for?"
-        }
+        response = ""
+
+        if intent == "greeting":
+            response = "Hello! Welcome to KINZO. How can I help you shop today?"
+
+        elif intent == "availability":
+
+            product = next(
+                (item for item in ProductModel.get_all_products()
+                 if item["name"].lower() in text),
+                None
+            )
+
+            if product:
+                if product["stock"] > 0:
+                    response = (
+                        f"{product['name']} is In Stock. "
+                        f"{product['stock']} units are available."
+                    )
+                else:
+                    response = (
+                        f"Sorry! {product['name']} is currently Out of Stock."
+                    )
+            else:
+                response = "Which product would you like me to check?"
+
+        elif intent == "features":
+            response = "Which product's features would you like to know?"
+
+        elif intent == "category":
+            response = "Which product category are you interested in?"
+
+        else:
+            response = (
+                "I'm not sure I understood. "
+                "Could you tell me more about what you're looking for?"
+            )
 
         return {
             "message": message,
             "intent": intent,
-            "response": responses[intent]
+            "response": response
         }
