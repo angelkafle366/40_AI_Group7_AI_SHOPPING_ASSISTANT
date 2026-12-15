@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const userMessage = document.getElementById("user-message");
     const sendButton = document.getElementById("send-message-btn");
     const categoryOptions = document.getElementById("category-options");
+    const featureOptions = document.getElementById("feature-options");
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender) {
@@ -31,25 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
-    // TEMPORARY PRODUCT DATA FOR FRONTEND
-const demoProducts = [
-    {
-        id: 1,
-        name: "Wireless Mouse",
-        category: "Electronics",
-        price: 1500,
-        stock: 20,
-        features: ["Wireless", "Ergonomic", "Rechargeable"]
-    },
-    {
-        id: 2,
-        name: "Classic Sunglasses",
-        category: "Fashion",
-        price: 1499,
-        stock: 0,
-        features: ["UV Protection", "Lightweight", "Stylish"]
-    }
-];
+
     // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
     function displayProductAvailability(product) {
 
@@ -93,128 +76,7 @@ const demoProducts = [
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-    // US-23: DETECT SHOPPER INTENT
-    function detectIntent(message) {
-
-        const text = message.toLowerCase();
-
-        if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(text)) {
-            return "greeting";
-        }
-
-        if (text.includes("available") ||
-            text.includes("availability") ||
-            text.includes("in stock") ||
-            text.includes("stock")) {
-            return "availability";
-        }
-
-        if (text.includes("feature") ||
-            text.includes("features") ||
-            text.includes("what does") ||
-            text.includes("specification")) {
-            return "features";
-        }
-
-        if (text.includes("fashion") ||
-            text.includes("electronics") ||
-            text.includes("beauty") ||
-            text.includes("home") ||
-            text.includes("sports") ||
-            text.includes("category")) {
-            return "category";
-        }
-
-        return "unknown";
-    }
-    // US-23: HANDLE SHOPPER INTENT
-function handleIntent(message) {
-
-    const intent = detectIntent(message);
-    const text = message.toLowerCase();
-
-    if (intent === "greeting") {
-
-        displayMessage(
-            "Hello! Welcome to KINZO. How can I help you shop today?",
-            "bot"
-        );
-
-    } else if (intent === "availability") {
-
-        const product = demoProducts.find(item =>
-            text.includes(item.name.toLowerCase())
-        );
-
-        if (product) {
-            displayMessage(
-                "Here is the availability information for " + product.name + ":",
-                "bot"
-            );
-
-            displayProductAvailability(product);
-        } else {
-            displayMessage(
-                "Which product would you like me to check?",
-                "bot"
-            );
-        }
-
-    } else if (intent === "features") {
-
-        const product = demoProducts.find(item =>
-            text.includes(item.name.toLowerCase())
-        );
-
-        if (product) {
-            displayMessage(
-                "The features of " + product.name + " are: " +
-                product.features.join(", "),
-                "bot"
-            );
-        } else {
-            displayMessage(
-                "Which product's features would you like to know?",
-                "bot"
-            );
-        }
-     } else if (intent === "category") {
-
-        const categories = [
-            "Fashion",
-            "Electronics",
-            "Beauty",
-            "Home & Living",
-            "Sports"
-        ];
-
-        const category = categories.find(item =>
-            text.includes(item.toLowerCase())
-        );
-
-        if (category) {
-            displayMessage(
-                "You're looking for " + category +
-                " products. I'll help you explore this category!",
-                "bot"
-            );
-        } else {
-            displayMessage(
-                "Which product category are you interested in?",
-                "bot"
-            );
-        }
-
-    } else {
-
-        displayMessage(
-            "I'm not sure I understood. Could you tell me more about what you're looking for?",
-            "bot"
-        );
-    }
-}    
-
-  categoryOptions.addEventListener("click", function (event) {
+    categoryOptions.addEventListener("click", function (event) {
 
     if (!event.target.classList.contains("category-btn")) {
         return;
@@ -227,12 +89,18 @@ function handleIntent(message) {
     sendMessage();
 });
 
-//  FEATURE SUGGESTIONS
-const featureSuggestions = [
-    "Show me comfortable products",
-    "Show me lightweight products",
-    "Show me products with UV Protection"
-];
+// US-07: HANDLE FEATURE SELECTION
+featureOptions.addEventListener("click", function (event) {
+
+    if (!event.target.classList.contains("feature-btn")) return;
+
+    const selectedFeature = event.target.dataset.feature;
+
+    userMessage.value = "Recommend products with " + selectedFeature;
+    sendMessage();
+
+});
+
 // HANDLE TEXT MESSAGE
 async function sendMessage() {
 
@@ -287,7 +155,6 @@ async function sendMessage() {
 }
 }
 
-   
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
