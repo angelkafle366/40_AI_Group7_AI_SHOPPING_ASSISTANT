@@ -214,8 +214,7 @@ function handleIntent(message) {
     }
 }    
 
-  // HANDLE CATEGORY SELECTION
-categoryOptions.addEventListener("click", function (event) {
+  categoryOptions.addEventListener("click", function (event) {
 
     if (!event.target.classList.contains("category-btn")) {
         return;
@@ -223,9 +222,9 @@ categoryOptions.addEventListener("click", function (event) {
 
     const selectedCategory = event.target.dataset.category;
 
-    displayMessage(selectedCategory, "user");
+    userMessage.value = "Show me " + selectedCategory + " products";
 
-    handleIntent("Show me " + selectedCategory + " products");
+    sendMessage();
 });
 
 
@@ -276,12 +275,7 @@ async function sendMessage() {
     }
 }
 
-    // IDENTIFY AND HANDLE SHOPPER INTENT
-    handleIntent(message);
-
-    userMessage.value = "";
-    userMessage.focus();
-}  
+   
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
