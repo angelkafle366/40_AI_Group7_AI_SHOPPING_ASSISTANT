@@ -63,3 +63,21 @@ def get_similar_recommendations():
         "message": "Similar shopper recommendations",
         "recommendations": recommendations
     }), 200
+
+@interaction_bp.route("/history", methods=["GET"])
+def get_interaction_history():
+
+    shopper_id = session.get("shopper_id")
+
+    if not shopper_id:
+        return jsonify({
+            "interactions": []
+        }), 200
+
+    interactions = InteractionController.get_shopper_interactions(
+        shopper_id
+    )
+
+    return jsonify({
+        "interactions": interactions
+    }), 200
