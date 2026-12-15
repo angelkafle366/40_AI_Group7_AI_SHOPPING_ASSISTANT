@@ -51,9 +51,11 @@ class ProductModel:
 
         for product in cls.products:
             searchable_words = [
-                product["name"].lower(),
-                product["category"].lower()
-            ] + product.get("keywords", [])
+                product["name"].lower()
+            ] + [
+                keyword.lower()
+                for keyword in product.get("keywords", [])
+            ]
 
             if any(word in text for word in searchable_words):
                 matched_products.append(product)
