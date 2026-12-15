@@ -135,3 +135,26 @@ def get_interaction_history():
     return jsonify({
         "interactions": interactions
     }), 200
+
+# US-10: Personalized recommendations
+@interaction_bp.route("/recommendations/personalized", methods=["GET"])
+def get_personalized_recommendations():
+
+    shopper_id = session.get("shopper_id")
+
+    if not shopper_id:
+        return jsonify({
+            "message": "No shopping history available yet.",
+            "recommendations": []
+        }), 200
+
+    recommendations = (
+        RecommendationController.recommend_personalized(
+            shopper_id
+        )
+    )
+
+    return jsonify({
+        "message": "Personalized recommendations",
+        "recommendations": recommendations
+    }), 200
