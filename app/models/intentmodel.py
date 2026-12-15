@@ -49,16 +49,27 @@ class IntentModel:
         ]):
             return "product_info"
         
-        # Product Recommendation
-        elif any(word in text for word in [
-            "recommend", "recommendation",
-            "suggest", "suggestion",
-            "which should i buy",
-            "i want something",
-            "i need something",
-            "looking for something"
-        ]):
-            return "recommendation"
+       # Product Recommendation - US-07, US-12, US-13
+        elif any(phrase in text for phrase in [
+    "recommend",
+    "recommendation",
+    "suggest",
+    "suggestion",
+    "which should i buy",
+    "i want something",
+    "i need something",
+    "looking for something",
+    "show me recommendations",
+    "show me recommended products",
+    "what do you recommend",
+    "recommend some products",
+    "show me popular products",
+    "show me available products",
+    "i am a new customer",
+    "i am new here"
+]):
+
+         return "recommendation"
         
         # Product search
         elif any(word in text for word in [
