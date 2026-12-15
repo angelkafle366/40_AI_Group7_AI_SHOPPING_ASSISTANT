@@ -230,13 +230,51 @@ categoryOptions.addEventListener("click", function (event) {
 
 
 // HANDLE TEXT MESSAGE
-function sendMessage() {
+async function sendMessage() {
 
     const message = userMessage.value.trim();
 
     if (message === "") return;
 
     displayMessage(message, "user");
+
+    userMessage.value = "";
+    userMessage.focus();
+
+    try {
+
+        const response = await fetch("/api/chatbot/message", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Something went wrong. Please try again.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage(data.response, "bot");
+
+    } catch (error) {
+
+        displayMessage(
+            "Sorry! Unable to connect to KINZO. Please try again.",
+            "bot"
+        );
+
+        console.error("Chatbot error:", error);
+    }
+}
 
     // IDENTIFY AND HANDLE SHOPPER INTENT
     handleIntent(message);
