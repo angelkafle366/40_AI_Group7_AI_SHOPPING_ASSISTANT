@@ -17,6 +17,29 @@ class IntentModel:
             "versus", "vs"
         ]):
             return "comparison"
+
+        # Product Filtering - US-20
+        elif any(phrase in text for phrase in [
+            "under",
+            "below",
+            "less than",
+            "more than",
+            "above",
+            "over",
+            "between",
+            "within my budget",
+            "budget",
+            "price range",
+            "only in-stock",
+            "only in stock",
+            "in-stock products",
+            "in stock products",
+            "filter by price",
+            "filter by stock",
+            "show available products",
+            "show only available products"
+        ]):
+            return "filter"
         
         # Product availability
         elif any(word in text for word in [
