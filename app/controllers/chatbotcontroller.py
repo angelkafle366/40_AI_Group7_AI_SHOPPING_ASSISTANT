@@ -1,4 +1,5 @@
 import re
+from app.controllers.interactioncontroller import InteractionController
 from app.models.categorymodel import CategoryModel
 from app.models.intentmodel import IntentModel
 from app.models.productmodel import ProductModel
@@ -7,7 +8,7 @@ from app.models.productmodel import ProductModel
 class ChatbotController:
 
     @staticmethod
-    def process_message(message, last_product=None):
+    def process_message(message, last_product=None, shopper_id=None):
 
         if not message or not message.strip():
             return None
@@ -31,6 +32,13 @@ class ChatbotController:
 
         if product:
             last_product = product["name"]
+
+            # US-08: Record shopper product interaction
+            InteractionController.record_interaction(
+                shopper_id,
+                product["id"],
+                "view"
+            )
 
         elif last_product:
             product = next(
