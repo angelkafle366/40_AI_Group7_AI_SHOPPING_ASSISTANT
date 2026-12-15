@@ -112,29 +112,19 @@ class ChatbotController:
                 response = "Sorry! No products are currently available."
         
         elif intent == "search":
+            products = ProductModel.search_products(message)
 
-            product = next(
-                (item for item in ProductModel.get_all_products()
-                 if item["name"].lower() in text),
-                None
-            )
+            if products:
+                available_products = [
+                    item for item in products if item["stock"] > 0
+                ]
 
-            if product:
-                if product["stock"] > 0:
-                    response = (
-                        f"I found {product['name']}! "
-                        f"Price: NPR {product['price']}."
+                if available_products:
+                    recommendations = ", ".join(
+                        f"{item['name']} (NPR {item['price']})"
+                        for item in available_products
                     )
-                else:
-                    response = (
-                        f"Sorry! {product['name']} is currently Out of Stock "
-                        "and cannot be purchased right now."
-                    )
-            else:
-                response = (
-                    "I couldn't find that product. "
-                    "Would you like to explore our available categories?"
-                )
+
         
         elif intent == "comparison":
 
