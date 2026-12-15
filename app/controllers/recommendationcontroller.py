@@ -108,3 +108,26 @@ class RecommendationController:
                 recommendations.append(product)
 
         return recommendations
+
+    # US-09: Hybrid Recommendations
+    @staticmethod
+    def recommend_hybrid(shopper_id):
+
+        collaborative = (
+            RecommendationController.recommend_similar_shoppers(
+                shopper_id
+            )
+        )
+
+        content_based = (
+            RecommendationController.recommend_by_features(
+                shopper_id
+            )
+        )
+
+        combined = {}
+
+        for product in collaborative + content_based:
+            combined[product["id"]] = product
+
+        return list(combined.values())
