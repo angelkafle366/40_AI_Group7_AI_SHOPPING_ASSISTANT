@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify, session
 from app.controllers.interactioncontroller import InteractionController
 from app.controllers.recommendationcontroller import RecommendationController
+from app.models.productmodel import ProductModel
 
 interaction_bp = Blueprint(
     "interactions",
@@ -181,4 +182,27 @@ def explain_recommendation(product_id):
     return jsonify({
         "product_id": product_id,
         "explanation": explanation
+    }), 200
+
+# US-15: Suggest similar products
+@interaction_bp.route(
+    "/recommendations/similar-products/<int:product_id>",
+    methods=["GET"]
+)
+def get_similar_products(product_id):
+
+    recommendations = (
+        RecommendationController.recommend_similar_products(
+            product_id
+        )
+    )
+
+    if ProductModel.get_product_by_id(product_id) is None:
+        return jsonify({
+            "error": "Product not found"
+        }), 404
+
+    return jsonify({
+        "message": "Similar products found",
+        "recommendations": recommendations
     }), 200
