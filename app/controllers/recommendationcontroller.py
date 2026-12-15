@@ -131,3 +131,79 @@ class RecommendationController:
             combined[product["id"]] = product
 
         return list(combined.values())
+
+        # US-10: Personalized Product Suggestions
+    @staticmethod
+    def recommend_personalized(shopper_id):
+
+        interactions = InteractionModel.get_shopper_interactions(
+            shopper_id
+        )
+
+        if not interactions:
+            return []
+
+        product_scores = {}
+
+        # Give different importance to shopper interactions
+        interaction_weights = {
+            "view": 1,
+            "like": 3,
+            "select": 5
+        }
+
+        for interaction in interactions:
+
+            product_id = interaction["product_id"]
+            interaction_type = interaction["interaction_type"]
+
+            weight = interaction_weights.get(
+                interaction_type, 0
+            )
+
+            product_scores[product_id] = (
+                product_scores.get(product_id, 0) + weight
+            )
+
+        preferred_features = set()
+        preferred_categories = set()
+
+        for product_id in product_scores:
+
+            product = ProductModel.get_product_by_id(product_id)
+
+            if product:
+                preferred_features.update(product["features"])
+                preferred_categories.add(product["category"])
+
+        recommendations = []
+
+        for product in ProductModel.get_all_products():
+
+            if product["id"] in product_scores:
+                continue
+
+            if product["stock"] <= 0:
+                continue
+
+            score = 0
+
+            matching_features = (
+                set(product["features"]) & preferred_features
+            )
+
+            if product["category"] in preferred_categories:
+                score += 2
+
+            score += len(matching_features)
+
+            if score > 0:
+                product["recommendation_score"] = score
+                recommendations.append(product)
+
+        recommendations.sort(
+            key=lambda item: item["recommendation_score"],
+            reverse=True
+        )
+
+        return recommendations
