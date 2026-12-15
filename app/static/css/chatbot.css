@@ -267,3 +267,37 @@ body {
     line-height: 1.5;
     margin-top: 8px;
 }
+
+/* US-07: FEATURE SUGGESTIONS */
+
+.feature-section {
+    padding: 15px;
+}
+
+.feature-heading {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #263b68;
+}
+
+.feature-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.feature-btn {
+    padding: 9px 15px;
+    border: 1px solid #263b68;
+    border-radius: 20px;
+    background-color: white;
+    color: #263b68;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.feature-btn:hover {
+    background-color: #263b68;
+    color: white;
+}
