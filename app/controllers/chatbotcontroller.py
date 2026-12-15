@@ -8,13 +8,26 @@ from app.models.productmodel import ProductModel
 class ChatbotController:
 
     @staticmethod
-    def process_message(message, last_product=None, shopper_id=None):
+    def process_message(message, last_product=None, shopper_id=None, preferences=None):
 
         if not message or not message.strip():
             return None
 
         intent = IntentModel.detect_intent(message)
         text = message.lower()
+
+        # US-11: Remember shopper preferences
+        preferences = preferences or []
+
+        all_features = {
+            feature.lower()
+            for item in ProductModel.get_all_products()
+            for feature in item.get("features", [])
+        }
+
+        for feature in all_features:
+            if feature in text and feature not in preferences:
+                preferences.append(feature)
 
         # Identify the specific product mentioned
         all_products = ProductModel.get_all_products()
@@ -361,5 +374,6 @@ class ChatbotController:
             "message": message,
             "intent": intent,
             "response": response,
-            "last_product": last_product
+            "last_product": last_product,
+            "preferences": preferences
         }
