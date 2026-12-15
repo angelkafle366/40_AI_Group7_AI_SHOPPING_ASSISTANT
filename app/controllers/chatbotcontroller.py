@@ -16,11 +16,9 @@ class ChatbotController:
         text = message.lower()
 
         # Identify the product mentioned or remembered
-        product = next(
-            (item for item in ProductModel.get_all_products()
-             if item["name"].lower() in text),
-            None
-        )
+        matched_products = ProductModel.search_products(message)
+
+        product = matched_products[0] if matched_products else None
 
         if product:
             last_product = product["name"]
@@ -115,19 +113,36 @@ class ChatbotController:
                 response = "Sorry! No products are currently available."
         
         elif intent == "search":
+
             products = ProductModel.search_products(message)
 
-            if products:
-                available_products = [
-                    item for item in products if item["stock"] > 0
-                ]
+            available_products = [
+                item for item in products
+                if item["stock"] > 0
+            ]
 
-                if available_products:
-                    recommendations = ", ".join(
-                        f"{item['name']} (NPR {item['price']})"
-                        for item in available_products
-                    )
+            if available_products:
+                recommendations = ", ".join(
+                    f'{item["name"]} (NPR {item["price"]})'
+                    for item in available_products
+                )
 
+                response = (
+                    f"I found these products for you: "
+                    f"{recommendations}."
+                )
+
+            elif products:
+                response = (
+                    "I found matching products, but they are "
+                    "currently out of stock."
+                )
+
+            else:
+                response = (
+                    "Sorry! I couldn't find any matching products. "
+                    "Would you like to explore another category?"
+                )
         
         elif intent == "comparison":
 
@@ -222,8 +237,11 @@ class ChatbotController:
                     if item["stock"] > 0
                 ]
 
-            # Prepare response
-            if filtered_products:
+           # Prepare response
+            if "budget" in text and not amounts:
+                response = "What is your maximum budget in NPR?"
+
+            elif filtered_products:
                 recommendations = ", ".join(
                     f'{item["name"]} (NPR {item["price"]})'
                     for item in filtered_products
@@ -233,9 +251,6 @@ class ChatbotController:
                     f"Here are the products matching your filters: "
                     f"{recommendations}."
                 )
-
-            elif "budget" in text and not amounts:
-                response = "What is your maximum budget in NPR?"
 
             elif not amounts and not any(
                 phrase in text for phrase in [
@@ -247,7 +262,6 @@ class ChatbotController:
 
             else:
                 response = "Sorry! No products match your selected filters."
-
 
         elif intent == "availability":
 
