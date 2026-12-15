@@ -227,7 +227,12 @@ function handleIntent(message) {
     sendMessage();
 });
 
-
+//  FEATURE SUGGESTIONS
+const featureSuggestions = [
+    "Show me comfortable products",
+    "Show me lightweight products",
+    "Show me products with UV Protection"
+];
 // HANDLE TEXT MESSAGE
 async function sendMessage() {
 
