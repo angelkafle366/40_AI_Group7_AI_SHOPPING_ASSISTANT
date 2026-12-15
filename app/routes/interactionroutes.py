@@ -41,3 +41,25 @@ def record_interaction():
     return jsonify({
         "message": "Interaction recorded successfully"
     }), 201
+
+@interaction_bp.route("/recommendations/similar", methods=["GET"])
+def get_similar_recommendations():
+
+    shopper_id = session.get("shopper_id")
+
+    if not shopper_id:
+        return jsonify({
+            "message": "No shopping history available yet.",
+            "recommendations": []
+        }), 200
+
+    from app.controllers.recommendationcontroller import RecommendationController
+
+    recommendations = (
+        RecommendationController.recommend_similar_shoppers(shopper_id)
+    )
+
+    return jsonify({
+        "message": "Similar shopper recommendations",
+        "recommendations": recommendations
+    }), 200
