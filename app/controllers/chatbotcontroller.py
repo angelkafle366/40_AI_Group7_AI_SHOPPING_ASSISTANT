@@ -15,8 +15,17 @@ class ChatbotController:
         intent = IntentModel.detect_intent(message)
         text = message.lower()
 
-        # Identify the product mentioned or remembered
-        matched_products = ProductModel.search_products(message)
+        # Identify the specific product mentioned
+        all_products = ProductModel.get_all_products()
+
+        matched_products = [
+            item for item in all_products
+            if item["name"].lower() in text
+            or any(
+                keyword.lower() in text
+                for keyword in item.get("keywords", [])
+            )
+        ]
 
         product = matched_products[0] if matched_products else None
 
