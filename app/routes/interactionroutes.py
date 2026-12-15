@@ -158,3 +158,27 @@ def get_personalized_recommendations():
         "message": "Personalized recommendations",
         "recommendations": recommendations
     }), 200
+
+# US-14: Explain why a product was recommended
+@interaction_bp.route(
+    "/recommendations/explain/<int:product_id>",
+    methods=["GET"]
+)
+def explain_recommendation(product_id):
+
+    preferences = session.get("preferences", [])
+
+    explanation = (
+        RecommendationController.explain_recommendation(
+            product_id,
+            preferences
+        )
+    )
+
+    if explanation == "Product not found.":
+        return jsonify({"error": explanation}), 404
+
+    return jsonify({
+        "product_id": product_id,
+        "explanation": explanation
+    }), 200
