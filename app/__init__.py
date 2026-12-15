@@ -19,4 +19,7 @@ def create_app():
     from app.routes.chatbotroutes import chatbot_bp
     app.register_blueprint(chatbot_bp)
 
+    from app.routes.interactionroutes import interaction_bp
+    app.register_blueprint(interaction_bp)
+    
     return app
