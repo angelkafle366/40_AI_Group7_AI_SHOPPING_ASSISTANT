@@ -1,3 +1,4 @@
+import re
 from app.models.categorymodel import CategoryModel
 from app.models.intentmodel import IntentModel
 from app.models.productmodel import ProductModel
@@ -75,7 +76,7 @@ class ChatbotController:
             if preferences:
                 matched_products = [
                     product for product in products
-                    if any(
+                    if all(
                         preference in [
                             feature.lower()
                             for feature in product.get("features", [])
@@ -157,6 +158,50 @@ class ChatbotController:
                 response = (
                     "Which two products would you like me to compare?"
                 )
+
+        elif intent == "filter":
+
+            products = ProductModel.get_all_products()
+            filtered_products = products.copy()
+
+            # Extract price amounts from the message
+            amounts = [
+                int(amount.replace(",", ""))
+                for amount in re.findall(r"\d[\d,]*", text)
+            ]
+
+            # Filter by price range
+            if "between" in text and len(amounts) >= 2:
+                minimum = min(amounts)
+                maximum = max(amounts)
+
+                filtered_products = [
+                    item for item in filtered_products
+                    if minimum <= item["price"] <= maximum
+                ]
+
+            elif any(word in text for word in [
+                "under", "below", "less than"
+            ]) and amounts:
+
+                maximum = amounts[0]
+
+                filtered_products = [
+                    item for item in filtered_products
+                    if item["price"] < maximum
+                ]
+
+            elif any(word in text for word in [
+                "over", "above", "more than"
+            ]) and amounts:
+
+                minimum = amounts[0]
+
+                filtered_products = [
+                    item for item in filtered_products
+                    if item["price"] > minimum
+                ]
+
 
         elif intent == "availability":
 
