@@ -1,0 +1,62 @@
+from app.models.interactionmodel import InteractionModel
+from app.models.productmodel import ProductModel
+
+
+class RecommendationController:
+
+    @staticmethod
+    def recommend_similar_shoppers(shopper_id):
+
+        shopper_interactions = (
+            InteractionModel.get_shopper_interactions(shopper_id)
+        )
+
+        if not shopper_interactions:
+            return []
+
+        shopper_products = {
+            item["product_id"]
+            for item in shopper_interactions
+        }
+
+        similar_shoppers = {}
+
+        for interaction in InteractionModel.get_all_interactions():
+
+            other_shopper = interaction["shopper_id"]
+            product_id = interaction["product_id"]
+
+            if other_shopper == shopper_id:
+                continue
+
+            if product_id in shopper_products:
+                similar_shoppers[other_shopper] = (
+                    similar_shoppers.get(other_shopper, 0) + 1
+                )
+
+        if not similar_shoppers:
+            return []
+
+        best_match = max(
+            similar_shoppers,
+            key=similar_shoppers.get
+        )
+
+        recommended_ids = {
+            item["product_id"]
+            for item in InteractionModel.get_shopper_interactions(
+                best_match
+            )
+            if item["product_id"] not in shopper_products
+        }
+
+        recommendations = []
+
+        for product_id in recommended_ids:
+
+            product = ProductModel.get_product_by_id(product_id)
+
+            if product and product["stock"] > 0:
+                recommendations.append(product)
+
+        return recommendations
