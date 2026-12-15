@@ -207,3 +207,46 @@ class RecommendationController:
         )
 
         return recommendations
+
+    # US-14: Explain Product Recommendations
+    @staticmethod
+    def explain_recommendation(product_id, preferences=None):
+
+        product = ProductModel.get_product_by_id(product_id)
+
+        if not product:
+            return "Product not found."
+
+        reasons = []
+
+        preferences = preferences or []
+
+        # Match shopper preferences with product features
+        matching_features = [
+            feature
+            for feature in product.get("features", [])
+            if feature.lower() in [
+                preference.lower()
+                for preference in preferences
+            ]
+        ]
+
+        if matching_features:
+            reasons.append(
+                "it matches your preferences for "
+                + ", ".join(matching_features)
+            )
+
+        if not reasons:
+            reasons.append(
+                f"it offers useful features such as "
+                f"{', '.join(product.get('features', []))}"
+            )
+
+        return (
+            f"I recommended {product['name']} because "
+            + " and ".join(reasons)
+            + "."
+        )
+
+    
