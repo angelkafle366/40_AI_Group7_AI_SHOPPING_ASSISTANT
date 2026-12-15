@@ -37,7 +37,7 @@ class IntentModel:
             "filter by price",
             "filter by stock",
             "show available products",
-            "cheaper than", "maximum price", "max price", "within", 
+            "cheaper than", "maximum price", "max price","within", 
             "in my budget", "show me in-stock products", 
             "show me in stock products",
             "show only available products"

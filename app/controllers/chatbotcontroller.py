@@ -185,89 +185,84 @@ class ChatbotController:
                 for amount in re.findall(r"\d[\d,]*", text)
             ]
 
-            # Ask for budget if no amount is provided
-            if "budget" in text and not amounts:
-                response = "What is your maximum budget in NPR?"
+            # Filter by price range
+            if "between" in text and len(amounts) >= 2:
+                minimum = min(amounts)
+                maximum = max(amounts)
 
-            else:
-                # Filter by price range
-                if "between" in text and len(amounts) >= 2:
-                    minimum = min(amounts)
-                    maximum = max(amounts)
+                filtered_products = [
+                    item for item in filtered_products
+                    if minimum <= item["price"] <= maximum
+                ]
 
-                    filtered_products = [
-                        item for item in filtered_products
-                        if minimum <= item["price"] <= maximum
-                    ]
+            elif any(phrase in text for phrase in [
+                "under", "below", "less than", "cheaper than"
+            ]) and amounts:
 
-                elif any(phrase in text for phrase in [
-                    "under", "below", "less than", "cheaper than"
-                ]) and amounts:
+                maximum = amounts[0]
 
-                    maximum = amounts[0]
+                filtered_products = [
+                    item for item in filtered_products
+                    if item["price"] < maximum
+                ]
 
-                    filtered_products = [
-                        item for item in filtered_products
-                        if item["price"] < maximum
-                    ]
+            elif any(word in text for word in [
+                "over", "above", "more than"
+            ]) and amounts:
 
-                elif any(phrase in text for phrase in [
-                    "over", "above", "more than"
-                ]) and amounts:
+                minimum = amounts[0]
 
-                    minimum = amounts[0]
+                filtered_products = [
+                    item for item in filtered_products
+                    if item["price"] > minimum
+                ]
 
-                    filtered_products = [
-                        item for item in filtered_products
-                        if item["price"] > minimum
-                    ]
+            elif any(phrase in text for phrase in [
+                "budget", "in my budget",
+                "maximum price", "max price", "within"
+            ]) and amounts:
 
-                elif any(phrase in text for phrase in [
-                    "budget", "in my budget",
-                    "maximum price", "max price", "within"
-                ]) and amounts:
+            # Filter by stock availability
+              if any(phrase in text for phrase in [
+                "in stock",
+                "in-stock",
+                "available products",
+                "available items"
+            ]):
+                filtered_products = [
+                    item for item in filtered_products
+                    if item["stock"] > 0
+                ]
 
-                    maximum = amounts[0]
+           # Prepare response
+            if any(phrase in text for phrase in [
+                "budget", "maximum price",
+                "max price", "within"
+            ]) and not amounts:
 
-                    filtered_products = [
-                        item for item in filtered_products
-                        if item["price"] <= maximum
-                    ]
+                response = "What is your maximum budget or price in NPR?"
+            elif filtered_products:
+                recommendations = ", ".join(
+                    f'{item["name"]} (NPR {item["price"]})'
+                    for item in filtered_products
+                )
 
-                # Filter by stock availability
-                if any(phrase in text for phrase in [
+                response = (
+                    f"Here are the products matching your filters: "
+                    f"{recommendations}."
+                )
+
+            elif not amounts and not any(
+                phrase in text for phrase in [
                     "in stock", "in-stock",
                     "available products", "available items"
-                ]):
-                    filtered_products = [
-                        item for item in filtered_products
-                        if item["stock"] > 0
-                    ]
+                ]
+            ):
+                response = "Please provide a price range or stock filter."
 
-                # Prepare response
-                if filtered_products:
-                    recommendations = ", ".join(
-                        f'{item["name"]} (NPR {item["price"]})'
-                        for item in filtered_products
-                    )
+            else:
+                response = "Sorry! No products match your selected filters."
 
-                    response = (
-                        f"Here are the products matching your filters: "
-                        f"{recommendations}."
-                    )
-
-                elif not amounts and not any(
-                    phrase in text for phrase in [
-                        "in stock", "in-stock",
-                        "available products", "available items"
-                    ]
-                ):
-                    response = "Please provide a price range or stock filter."
-
-                else:
-                    response = (
-                        "Sorry! No products match your selected filters."
-                    )
         elif intent == "availability":
 
             if product:
