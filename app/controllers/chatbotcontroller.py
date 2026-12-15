@@ -183,20 +183,19 @@ class ChatbotController:
 
         elif intent == "product_info":
 
-            product = next(
-                (item for item in ProductModel.get_all_products()
-                 if item["name"].lower() in text),
-                None
-            )
-
-            if product:
-                response = (
-                    f"{product['name']}: {product['description']} "
-                    f"Price: NPR {product['price']}. "
-                    f"Features: {', '.join(product.get('features', []))}."
-                )
-            else:
-                response = "Which product would you like to know more about?"
+          if product:
+            response = (
+            f"{product['name']}: {product['description']} "
+            f"Price: NPR {product['price']}. "
+            f"Features: {', '.join(product.get('features', []))}. "
+            f"Availability: "
+            f"{'In Stock' if product['stock'] > 0 else 'Out of Stock'}."
+        )
+          else:
+            response = (
+            "Which product would you like to know more about?"
+        )
+    
         
         elif intent == "features":
 
