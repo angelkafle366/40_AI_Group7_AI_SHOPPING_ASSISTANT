@@ -89,18 +89,6 @@ class ChatbotController:
                 if product["stock"] > 0
             ]
 
-            # Identify shopper preferences from product features
-            all_features = [
-                feature.lower()
-                for product in ProductModel.get_all_products()
-                for feature in product.get("features", [])
-            ]
-
-            preferences = list(set(
-                feature for feature in all_features
-                if feature in text
-            ))
-
             if preferences:
                 matched_products = [
                     product for product in products
