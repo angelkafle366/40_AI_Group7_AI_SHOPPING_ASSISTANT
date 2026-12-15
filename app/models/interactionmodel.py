@@ -29,3 +29,7 @@ class InteractionModel:
     def get_all_interactions(cls):
 
         return cls.interactions
+
+    @classmethod
+    def get_interaction_count(cls):
+        return len(cls.interactions)
