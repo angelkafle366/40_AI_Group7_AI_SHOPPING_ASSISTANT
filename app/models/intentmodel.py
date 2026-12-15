@@ -10,6 +10,13 @@ class IntentModel:
                             "good afternoon", "good evening")):
             return "greeting"
 
+        # Customer support
+        elif any(word in text for word in [
+            "help", "support", "problem",
+            "issue", "complaint", "contact"
+        ]):
+            return "support"
+        
         # Product comparison
         elif any(word in text for word in [
             "compare", "comparison",
@@ -84,7 +91,6 @@ class IntentModel:
     "which should i buy",
     "i want something",
     "i need something",
-    "looking for something",
     "show me recommendations",
     "show me recommended products",
     "what do you recommend",
@@ -96,6 +102,14 @@ class IntentModel:
 
          return "recommendation"
         
+        # Product category
+        elif any(word in text for word in [
+            "fashion", "electronics", "beauty",
+            "home", "sports", "category"
+       ]):
+            return "category"
+
+    
         # Product search
         elif any(word in text for word in [
             "search", "find", "looking for",
@@ -103,20 +117,6 @@ class IntentModel:
             "i am looking for", "i'm looking for"
         ]):
             return "search"
-        
-        # Product category
-        elif any(word in text for word in [
-            "fashion", "electronics", "beauty",
-            "home", "sports", "category"
-        ]):
-            return "category"
-
-        # Customer support
-        elif any(word in text for word in [
-            "help", "support", "problem",
-            "issue", "complaint", "contact"
-        ]):
-            return "support"
         
         # Unknown intent
         else:
