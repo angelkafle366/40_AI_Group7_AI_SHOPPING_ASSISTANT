@@ -230,9 +230,14 @@ class ChatbotController:
                 "budget", "in my budget",
                 "maximum price", "max price", "within"
             ]) and amounts:
+              maximum = amounts[0]
+              filtered_products = [
+                  item for item in filtered_products
+                  if item["price"] <= maximum
+              ]
 
             # Filter by stock availability
-              if any(phrase in text for phrase in [
+            if any(phrase in text for phrase in [
                 "in stock",
                 "in-stock",
                 "available products",
@@ -289,18 +294,18 @@ class ChatbotController:
 
         elif intent == "product_info":
 
-          if product:
-            response = (
-            f"{product['name']}: {product['description']} "
-            f"Price: NPR {product['price']}. "
-            f"Features: {', '.join(product.get('features', []))}. "
-            f"Availability: "
-            f"{'In Stock' if product['stock'] > 0 else 'Out of Stock'}."
-        )
-          else:
-            response = (
-            "Which product would you like to know more about?"
-        )
+            if product:
+                response = (
+                    f"{product['name']}: {product['description']} "
+                    f"Price: NPR {product['price']}. "
+                    f"Features: {', '.join(product.get('features', []))}. "
+                    f"Availability: "
+                    f"{'In Stock' if product['stock'] > 0 else 'Out of Stock'}."
+                )
+            else:
+                response = (
+                    "Which product would you like to know more about?"
+                )
     
         
         elif intent == "features":
