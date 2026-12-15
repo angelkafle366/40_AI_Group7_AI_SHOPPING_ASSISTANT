@@ -249,4 +249,63 @@ class RecommendationController:
             + "."
         )
 
+    # US-15: Suggest Similar Products
+    @staticmethod
+    def recommend_similar_products(product_id):
+
+        selected_product = ProductModel.get_product_by_id(
+            product_id
+        )
+
+        if not selected_product:
+            return []
+
+        recommendations = []
+
+        selected_features = {
+            feature.lower()
+            for feature in selected_product.get("features", [])
+        }
+
+        selected_category = selected_product["category"]
+
+        for product in ProductModel.get_all_products():
+
+            if product["id"] == product_id:
+                continue
+
+            if product["stock"] <= 0:
+                continue
+
+            matching_features = [
+                feature
+                for feature in product.get("features", [])
+                if feature.lower() in selected_features
+            ]
+
+            same_category = (
+                product["category"] == selected_category
+            )
+
+            if same_category or matching_features:
+
+                product_copy = product.copy()
+
+                product_copy["similarity_reasons"] = []
+
+                if same_category:
+                    product_copy["similarity_reasons"].append(
+                        "Same product category"
+                    )
+
+                if matching_features:
+                    product_copy["similarity_reasons"].append(
+                        "Matching features: "
+                        + ", ".join(matching_features)
+                    )
+
+                recommendations.append(product_copy)
+
+        return recommendations
+
     
