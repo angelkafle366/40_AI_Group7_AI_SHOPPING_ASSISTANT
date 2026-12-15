@@ -11,7 +11,11 @@ class ProductModel:
             "description": "Comfortable everyday sneakers.",
             "price": 2799,
             "stock": 15,
-            "features": ["Comfortable", "Lightweight"]
+            "features": ["Comfortable", "Lightweight"],
+            "keywords": [
+                "sneakers", "shoes", "footwear",
+                "casual shoes", "sports shoes"
+            ]
         },
         {
             "id": 2,
@@ -20,7 +24,11 @@ class ProductModel:
             "description": "Classic sunglasses for everyday use.",
             "price": 1499,
             "stock": 0,
-            "features": ["UV Protection", "Lightweight"]
+            "features": ["UV Protection", "Lightweight"],
+            "keywords": [
+                "sunglasses", "glasses", "shades",
+                "sun glasses", "eyewear"
+            ]
         }
     ]
 
@@ -34,6 +42,23 @@ class ProductModel:
             if product["id"] == product_id:
                 return product
         return None
+
+    @classmethod
+    def search_products(cls, message):
+        text = message.lower()
+
+        matched_products = []
+
+        for product in cls.products:
+            searchable_words = [
+                product["name"].lower(),
+                product["category"].lower()
+            ] + product.get("keywords", [])
+
+            if any(word in text for word in searchable_words):
+                matched_products.append(product)
+
+        return matched_products
 
     @classmethod
     def add_product(cls, product):
