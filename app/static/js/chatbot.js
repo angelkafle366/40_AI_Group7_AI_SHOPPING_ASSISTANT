@@ -237,6 +237,9 @@ async function sendMessage() {
 
     displayMessage(message, "user");
 
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+       
     userMessage.value = "";
     userMessage.focus();
 
@@ -273,6 +276,10 @@ async function sendMessage() {
 
         console.error("Chatbot error:", error);
     }
+    finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send";
+}
 }
 
    
