@@ -1,34 +1,54 @@
-import requests
 
-BASE_URL = "http://127.0.0.1:5000/api/interactions"
+from app import create_app
+from app.models.interactionmodel import InteractionModel
+from app.controllers.recommendationcontroller import RecommendationController
 
-# Shopper A
-shopper_a = requests.Session()
+app = create_app()
 
-# Shopper B
-shopper_b = requests.Session()
+# Clear previous test interactions
+InteractionModel.interactions = []
 
-# Both shoppers interact with product 2
-shopper_a.post(BASE_URL + "/", json={
-    "product_id": 2,
-    "interaction_type": "view"
-})
+# Simulate two shoppers
+shopper_a = "shopper_A"
+shopper_b = "shopper_B"
 
-shopper_b.post(BASE_URL + "/", json={
-    "product_id": 2,
-    "interaction_type": "view"
-})
-
-# Shopper B also likes product 1
-shopper_b.post(BASE_URL + "/", json={
-    "product_id": 1,
-    "interaction_type": "like"
-})
-
-# Get recommendations for Shopper A
-response = shopper_a.get(
-    BASE_URL + "/recommendations/similar"
+# Both shoppers view Classic Sunglasses
+InteractionModel.record_interaction(
+    shopper_a, 2, "view"
 )
 
-print("Status:", response.status_code)
-print("Recommendations:", response.json())
+InteractionModel.record_interaction(
+    shopper_b, 2, "view"
+)
+
+# Shopper B also views Casual Sneakers
+InteractionModel.record_interaction(
+    shopper_b, 1, "view"
+)
+
+# Test recommendation methods
+with app.test_request_context():
+
+    print("\n--- US-08: Collaborative Filtering ---")
+    collaborative = (
+        RecommendationController.recommend_similar_shoppers(
+            shopper_a
+        )
+    )
+    print(collaborative)
+
+    print("\n--- US-09: Content-Based Filtering ---")
+    content_based = (
+        RecommendationController.recommend_by_features(
+            shopper_a
+        )
+    )
+    print(content_based)
+
+    print("\n--- US-09: Hybrid Recommendations ---")
+    hybrid = (
+        RecommendationController.recommend_hybrid(
+            shopper_a
+        )
+    )
+    print(hybrid)
