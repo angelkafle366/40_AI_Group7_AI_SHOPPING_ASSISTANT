@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify, session
 from app.controllers.interactioncontroller import InteractionController
+from app.controllers.recommendationcontroller import RecommendationController
 
 interaction_bp = Blueprint(
     "interactions",
@@ -8,6 +9,7 @@ interaction_bp = Blueprint(
 )
 
 
+# Record shopper interaction
 @interaction_bp.route("/", methods=["POST"])
 def record_interaction():
 
@@ -42,6 +44,8 @@ def record_interaction():
         "message": "Interaction recorded successfully"
     }), 201
 
+
+# US-08: Collaborative filtering
 @interaction_bp.route("/recommendations/similar", methods=["GET"])
 def get_similar_recommendations():
 
@@ -53,10 +57,10 @@ def get_similar_recommendations():
             "recommendations": []
         }), 200
 
-    from app.controllers.recommendationcontroller import RecommendationController
-
     recommendations = (
-        RecommendationController.recommend_similar_shoppers(shopper_id)
+        RecommendationController.recommend_similar_shoppers(
+            shopper_id
+        )
     )
 
     return jsonify({
@@ -64,6 +68,56 @@ def get_similar_recommendations():
         "recommendations": recommendations
     }), 200
 
+
+# US-09: Content-based filtering
+@interaction_bp.route("/recommendations/features", methods=["GET"])
+def get_feature_recommendations():
+
+    shopper_id = session.get("shopper_id")
+
+    if not shopper_id:
+        return jsonify({
+            "message": "No shopping history available yet.",
+            "recommendations": []
+        }), 200
+
+    recommendations = (
+        RecommendationController.recommend_by_features(
+            shopper_id
+        )
+    )
+
+    return jsonify({
+        "message": "Feature-based recommendations",
+        "recommendations": recommendations
+    }), 200
+
+
+# US-09: Hybrid recommendations
+@interaction_bp.route("/recommendations/hybrid", methods=["GET"])
+def get_hybrid_recommendations():
+
+    shopper_id = session.get("shopper_id")
+
+    if not shopper_id:
+        return jsonify({
+            "message": "No shopping history available yet.",
+            "recommendations": []
+        }), 200
+
+    recommendations = (
+        RecommendationController.recommend_hybrid(
+            shopper_id
+        )
+    )
+
+    return jsonify({
+        "message": "Hybrid recommendations",
+        "recommendations": recommendations
+    }), 200
+
+
+# Get shopper interaction history
 @interaction_bp.route("/history", methods=["GET"])
 def get_interaction_history():
 
