@@ -91,6 +91,7 @@ class IntentModel:
     "which should i buy",
     "i want something",
     "i need something",
+    "i need",
     "show me recommendations",
     "show me recommended products",
     "what do you recommend",
