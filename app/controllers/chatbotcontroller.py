@@ -202,6 +202,52 @@ class ChatbotController:
                     if item["price"] > minimum
                 ]
 
+            elif "budget" in text and amounts:
+                maximum = amounts[0]
+
+                filtered_products = [
+                    item for item in filtered_products
+                    if item["price"] <= maximum
+                ]
+
+            # Filter by stock availability
+            if any(phrase in text for phrase in [
+                "in stock",
+                "in-stock",
+                "available products",
+                "available items"
+            ]):
+                filtered_products = [
+                    item for item in filtered_products
+                    if item["stock"] > 0
+                ]
+
+            # Prepare response
+            if filtered_products:
+                recommendations = ", ".join(
+                    f'{item["name"]} (NPR {item["price"]})'
+                    for item in filtered_products
+                )
+
+                response = (
+                    f"Here are the products matching your filters: "
+                    f"{recommendations}."
+                )
+
+            elif "budget" in text and not amounts:
+                response = "What is your maximum budget in NPR?"
+
+            elif not amounts and not any(
+                phrase in text for phrase in [
+                    "in stock", "in-stock",
+                    "available products", "available items"
+                ]
+            ):
+                response = "Please provide a price range or stock filter."
+
+            else:
+                response = "Sorry! No products match your selected filters."
+
 
         elif intent == "availability":
 
