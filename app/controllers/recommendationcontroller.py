@@ -60,3 +60,51 @@ class RecommendationController:
                 recommendations.append(product)
 
         return recommendations
+
+    @staticmethod
+    def recommend_by_features(shopper_id):
+
+        interactions = InteractionModel.get_shopper_interactions(
+            shopper_id
+        )
+
+        if not interactions:
+            return []
+
+        viewed_product_ids = {
+            item["product_id"]
+            for item in interactions
+        }
+
+        preferred_features = set()
+        preferred_categories = set()
+
+        for product_id in viewed_product_ids:
+
+            product = ProductModel.get_product_by_id(product_id)
+
+            if product:
+                preferred_features.update(product["features"])
+                preferred_categories.add(product["category"])
+
+        recommendations = []
+
+        for product in ProductModel.get_all_products():
+
+            if product["id"] in viewed_product_ids:
+                continue
+
+            if product["stock"] <= 0:
+                continue
+
+            matching_features = (
+                set(product["features"]) & preferred_features
+            )
+
+            if (
+                matching_features
+                or product["category"] in preferred_categories
+            ):
+                recommendations.append(product)
+
+        return recommendations
