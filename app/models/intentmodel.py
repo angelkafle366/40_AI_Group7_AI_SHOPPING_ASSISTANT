@@ -87,7 +87,6 @@ class IntentModel:
     "what do you recommend",
     "recommend some products",
     "show me popular products",
-    "show me available products",
     "i am a new customer",
     "i am new here"
 ]):
@@ -97,7 +96,8 @@ class IntentModel:
         # Product search
         elif any(word in text for word in [
             "search", "find", "looking for",
-            "want to buy"
+            "want to buy", "show me", "do you have", "have you got", 
+            "i am looking for", "i'm looking for"
         ]):
             return "search"
         
