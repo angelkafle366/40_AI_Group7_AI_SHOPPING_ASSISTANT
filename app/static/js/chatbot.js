@@ -5,7 +5,32 @@ document.addEventListener("DOMContentLoaded", function () {
     const sendButton = document.getElementById("send-message-btn");
     const categoryOptions = document.getElementById("category-options");
     const featureOptions = document.getElementById("feature-options");
+    const priceFilterButton = document.getElementById("filter-price-btn");
+    const stockFilterButton = document.getElementById("filter-stock-btn");
+    const priceFilterInput = document.getElementById("filter-price");
     const viewedProductIds = new Set();
+
+    // US-21: Price Filter
+    priceFilterButton.addEventListener("click", function () {
+
+        const maximumPrice = priceFilterInput.value.trim();
+
+        if (!maximumPrice || Number(maximumPrice) < 0) {
+            displayMessage("Please enter a valid maximum price.", "bot");
+            return;
+        }
+
+        userMessage.value = "Show me products under " + maximumPrice;
+        sendMessage();
+    });
+
+
+    // US-21: Stock Filter
+    stockFilterButton.addEventListener("click", function () {
+
+         userMessage.value = "Show me available products";
+         sendMessage();
+    });
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender) {
