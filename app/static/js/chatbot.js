@@ -120,8 +120,12 @@ function displayRecommendedProducts(products) {
         stock.textContent = product.stock > 0
             ? "✓ In Stock"
             : "✕ Out of Stock";
+            if (product.stock <= 0) {
+    stock.classList.add("unavailable-message");
+}
 
         const selectButton = document.createElement("button");
+        selectButton.disabled = product.stock <= 0;
 selectButton.textContent = "Select Product";
 
 selectButton.addEventListener("click", function () {
@@ -134,6 +138,7 @@ selectButton.addEventListener("click", function () {
 
         const likeButton = document.createElement("button");
         likeButton.textContent = "♥️ Like";
+        selectButton.disabled = product.stock <= 0;
 
         likeButton.addEventListener("click", function () {
             recordProductInteraction(product.id, "like");
