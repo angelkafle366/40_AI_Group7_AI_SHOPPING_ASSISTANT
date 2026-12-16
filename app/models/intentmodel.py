@@ -81,25 +81,37 @@ class IntentModel:
             "know about"
         ]):
             return "product_info"
+
+        # Recommendation Explanation - US-14
+        elif any(phrase in text for phrase in [
+            "why did you recommend",
+            "why do you recommend",
+            "why was this recommended",
+            "why is this recommended",
+            "why this product",
+            "why recommended",
+            "explain your recommendation"
+        ]):
+            return "recommendation_explanation"
         
        # Product Recommendation - US-07, US-12, US-13
         elif any(phrase in text for phrase in [
-    "recommend",
-    "recommendation",
-    "suggest",
-    "suggestion",
-    "which should i buy",
-    "i want something",
-    "i need something",
-    "i need",
-    "show me recommendations",
-    "show me recommended products",
-    "what do you recommend",
-    "recommend some products",
-    "show me popular products",
-    "i am a new customer",
-    "i am new here"
-]):
+            "recommend",
+            "recommendation",
+            "suggest",
+            "suggestion",
+            "which should i buy",
+            "i want something",
+            "i need something",
+            "i need",
+            "show me recommendations",
+            "show me recommended products",
+            "what do you recommend",
+            "recommend some products",
+            "show me popular products",
+            "i am a new customer",
+            "i am new here"
+        ]):
 
          return "recommendation"
         
