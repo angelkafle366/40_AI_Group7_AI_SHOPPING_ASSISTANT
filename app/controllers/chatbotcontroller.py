@@ -9,7 +9,7 @@ from app.models.productmodel import ProductModel
 class ChatbotController:
 
     @staticmethod
-    def process_message(message, last_product=None, shopper_id=None, preferences=None):
+    def process_message(message, last_product=None, shopper_id=None, preferences=None, langauge="en"):
 
         if not message or not message.strip():
             return None
