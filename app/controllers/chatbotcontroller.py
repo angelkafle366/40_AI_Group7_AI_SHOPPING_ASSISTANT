@@ -9,7 +9,7 @@ from app.models.productmodel import ProductModel
 class ChatbotController:
 
     @staticmethod
-    def process_message(message, last_product=None, shopper_id=None, preferences=None, langauge="en"):
+    def process_message(message, last_product=None, shopper_id=None, preferences=None, language="en"):
 
         if not message or not message.strip():
             return None
@@ -68,6 +68,21 @@ class ChatbotController:
                 last_product = product["name"]
 
         response = ""
+
+        # US-25: Nepali language responses
+        nepali_responses = {
+            "greeting": "नमस्ते! KINZO मा स्वागत छ। म तपाईंलाई किनमेलमा कसरी मद्दत गर्न सक्छु?",
+            "support": "अवश्य! तपाईंलाई के समस्या परेको छ? कृपया बताउनुहोस्।",
+            "price": "यस उत्पादनको मूल्य NPR हो।",
+            "availability": "माफ गर्नुहोस्! कृपया उत्पादनको उपलब्धता जाँच गर्नुहोस्।",
+            "product_info": "यहाँ उत्पादनको थप जानकारी छ।",
+            "features": "यस उत्पादनका विशेषताहरू यहाँ छन्।",
+            "recommendation": "तपाईंका लागि उपलब्ध उत्पादनहरू यी हुन्।",
+            "search": "मैले तपाईंका लागि यी उत्पादनहरू फेला पारेँ।",
+            "comparison": "यहाँ उत्पादनहरूको तुलना छ।",
+            "filter": "तपाईंको छनोटअनुसारका उत्पादनहरू यी हुन्।",
+            "category": "कृपया आफूलाई मनपर्ने उत्पादनको श्रेणी छान्नुहोस्।"
+        }
 
         if intent == "greeting":
             response = "Hello! Welcome to KINZO. How can I help you shop today?"
@@ -392,7 +407,11 @@ class ChatbotController:
                 "Of course! What kind of product are you looking for? "
                 "I can help you explore our available categories."
             )
-            
+
+        # US-25: Apply selected language
+        if language == "ne":
+            response = nepali_responses.get(intent, response)
+
         return {
             "message": message,
             "intent": intent,
