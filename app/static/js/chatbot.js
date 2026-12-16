@@ -122,6 +122,32 @@ function displayRecommendedProducts(products) {
         likeButton.addEventListener("click", function () {
             recordProductInteraction(product.id, "like");
         });
+         const explainButton = document.createElement("button");
+        explainButton.textContent = "Why recommended?";
+
+        explainButton.addEventListener("click", function () {
+            explainRecommendedProduct(product.id);
+        });
+
+        const similarButton = document.createElement("button");
+        similarButton.textContent = "Similar products";
+
+        similarButton.addEventListener("click", function () {
+            showSimilarProducts(product.id);
+        });
+
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(stock);
+        card.appendChild(likeButton);
+        card.appendChild(explainButton);
+        card.appendChild(similarButton);
+
+        chatMessages.appendChild(card);
+    });
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
 
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
