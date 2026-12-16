@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
-
+    const conversationHistoryList = document.getElementById("conversation-history-list");
     const newConversationButton = document.getElementById("new-conversation-btn");
     // US-22: Store previous conversations
     const conversationHistory = [];
@@ -19,13 +19,93 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentConversation = [];
     const viewedProductIds = new Set();
 
-    // US-22: Open and Close Conversation History
-    historyToggleButton.addEventListener("click", function () {
+ // US-22: Open and Close Conversation History
+historyToggleButton.addEventListener("click", function () {
+
+    displayConversationHistory();
 
     historyPanel.hidden = !historyPanel.hidden;
 
 });
 
+// US-22: Start a New Conversation
+newConversationButton.addEventListener("click", function () {
+
+    if (currentConversation.length > 0) {
+        conversationHistory.push({
+            messages: [...currentConversation],
+            title: currentConversation.find(
+                item => item.sender === "user"
+            )?.message || "New Conversation"
+        });
+    }
+
+    currentConversation = [];
+    chatMessages.innerHTML = initialChatContent;
+
+    displayRecommendationOptions();
+
+    displayConversationHistory();
+
+    historyPanel.hidden = true;
+
+});
+
+// US-22: Display Previous Conversations
+function displayConversationHistory() {
+
+    conversationHistoryList.innerHTML = "";
+
+    if (conversationHistory.length === 0) {
+        conversationHistoryList.textContent = "No previous conversations yet.";
+        return;
+    }
+
+    conversationHistory.forEach(function (conversation, index) {
+
+        const button = document.createElement("button");
+
+        button.textContent = conversation.title;
+        button.className = "history-toggle-btn";
+
+        button.addEventListener("click", function () {
+
+           chatMessages.innerHTML = initialChatContent;
+           currentConversation = [...conversation.messages];
+
+           conversation.messages.forEach(function (item) {
+
+    const messageDiv = document.createElement("div");
+    messageDiv.className = "message " + item.sender + "-message";
+
+    if (item.sender === "bot") {
+        const avatar = document.createElement("div");
+        avatar.className = "message-avatar";
+        avatar.textContent = "K";
+        messageDiv.appendChild(avatar);
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item.message;
+
+    content.appendChild(paragraph);
+    messageDiv.appendChild(content);
+    chatMessages.appendChild(messageDiv);
+
+});
+
+            displayRecommendationOptions();
+
+            historyPanel.hidden = true;
+        });
+
+        conversationHistoryList.appendChild(button);
+
+    });
+}
     // US-21: Price Filter
     priceFilterButton.addEventListener("click", function () {
 
