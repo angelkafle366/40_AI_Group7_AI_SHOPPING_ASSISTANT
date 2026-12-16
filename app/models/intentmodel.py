@@ -10,6 +10,22 @@ class IntentModel:
                             "good afternoon", "good evening")):
             return "greeting"
 
+        # US-22: Understand follow-up messages using previous context
+        elif last_product and any(phrase in text for phrase in [
+            "what about it",
+            "what about this",
+            "how about it",
+            "how about this",
+            "tell me more",
+            "more details",
+            "can you explain more",
+            "does it have",
+            "do they have",
+            "is it good",
+            "is this good"
+        ]):
+            return "product_info"
+        
         # Customer support
         elif any(word in text for word in [
             "help", "support", "problem",
@@ -18,10 +34,18 @@ class IntentModel:
             return "support"
         
         # Product comparison
-        elif any(word in text for word in [
-            "compare", "comparison",
-            "difference", "differences",
-            "versus", "vs"
+        elif any(phrase in text for phrase in [
+            "compare",
+            "comparison",
+            "difference",
+            "differences",
+            "versus",
+            "vs",
+            "which is better",
+            "which one is better",
+            "better between",
+            "compare these",
+            "which should i choose"
         ]):
             return "comparison"
 
@@ -52,15 +76,32 @@ class IntentModel:
             return "filter"
         
         # Product availability
-        elif any(word in text for word in [
-            "available", "availability", "in stock", "stock"
+        elif any(phrase in text for phrase in [
+            "available",
+            "availability",
+            "in stock",
+            "stock",
+            "is it available",
+            "do you have this",
+            "can i buy this",
+            "is this in stock",
+            "is this product available",
+            "is it out of stock"
         ]):
             return "availability"
 
         # Product features
-        elif any(word in text for word in [
-            "feature", "features", "what does",
-            "specification", "specifications"
+        elif any(phrase in text for phrase in [
+            "feature",
+            "features",
+            "what does",
+            "specification",
+            "specifications",
+            "what can it do",
+            "what is it made of",
+            "what are its benefits",
+            "what does it include",
+            "what functions does it have"
         ]):
             return "features"
 
@@ -68,7 +109,12 @@ class IntentModel:
         elif any(phrase in text for phrase in [
             "price",
             "how much",
-            "cost"
+            "cost",
+            "what does it cost",
+            "how expensive",
+            "how much is it",
+            "how much does it cost",
+            "what is the cost"
         ]):
             return "price"
         
@@ -122,29 +168,26 @@ class IntentModel:
        ]):
             return "category"
 
-    
         # Product search
-        elif any(word in text for word in [
-            "search", "find", "looking for",
-            "want to buy", "show me", "do you have", "have you got", 
-            "i am looking for", "i'm looking for"
+        elif any(phrase in text for phrase in [
+            "search",
+            "find",
+            "looking for",
+            "want to buy",
+            "show me",
+            "do you have",
+            "have you got",
+            "i am looking for",
+            "i'm looking for",
+            "i need a",
+            "i want a",
+            "looking to purchase",
+            "help me find",
+            "can you find",
+            "i am searching for"
         ]):
             return "search"
-        # US-22: Understand follow-up messages using previous context
-        elif last_product and any(phrase in text for phrase in [
-            "what about it",
-            "what about this",
-            "how about it",
-            "how about this",
-            "tell me more",
-            "more details",
-            "can you explain more",
-            "does it have",
-            "do they have",
-            "is it good",
-            "is this good"
-        ]):
-            return "product_info"
+        
         # Unknown intent
         else:
             return "unknown"
