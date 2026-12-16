@@ -307,6 +307,25 @@ function displayRecommendationOptions() {
             type: "personalized"
         }
     ];
+    options.forEach(function (option) {
+
+        const button = document.createElement("button");
+
+        button.className = "feature-btn";
+        button.textContent = option.label;
+
+        button.addEventListener("click", function () {
+
+            displayMessage(option.label, "user");
+
+            loadRecommendations(option.type);
+        });
+
+        section.appendChild(button);
+    });
+
+    chatMessages.appendChild(section);
+}
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
