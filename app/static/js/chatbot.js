@@ -8,7 +8,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const priceFilterButton = document.getElementById("filter-price-btn");
     const stockFilterButton = document.getElementById("filter-stock-btn");
     const priceFilterInput = document.getElementById("filter-price");
+    // US-22: Conversation History
+    const historyToggleButton = document.getElementById("history-toggle-btn");
+    const historyPanel = document.getElementById("conversation-history-panel");
     const viewedProductIds = new Set();
+
+    // US-22: Open and Close Conversation History
+    historyToggleButton.addEventListener("click", function () {
+
+    historyPanel.hidden = !historyPanel.hidden;
+
+});
 
     // US-21: Price Filter
     priceFilterButton.addEventListener("click", function () {
