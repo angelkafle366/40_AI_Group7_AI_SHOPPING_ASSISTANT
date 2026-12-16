@@ -101,6 +101,7 @@ function displayRecommendedProducts(products) {
     }
 
     products.forEach(function (product) {
+        recordProductInteraction(product.id, "view");
 
         const card = document.createElement("div");
         card.className = "availability-card";
