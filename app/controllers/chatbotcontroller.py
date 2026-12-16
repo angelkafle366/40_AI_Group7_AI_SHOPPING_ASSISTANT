@@ -1,5 +1,6 @@
 import re
 from app.controllers.interactioncontroller import InteractionController
+from app.controllers.recommendationcontroller import RecommendationController
 from app.models.categorymodel import CategoryModel
 from app.models.intentmodel import IntentModel
 from app.models.productmodel import ProductModel
@@ -72,6 +73,21 @@ class ChatbotController:
                 "so I can assist you."
             )
 
+        elif intent == "recommendation_explanation":
+
+            if product:
+                explanation = RecommendationController.explain_recommendation(
+                    product["id"],
+                    preferences
+                )
+
+                response = explanation
+
+            else:
+                response = (
+                    "Which recommended product would you like me to explain?"
+                )
+                 
         elif intent == "price":
 
             if product:
