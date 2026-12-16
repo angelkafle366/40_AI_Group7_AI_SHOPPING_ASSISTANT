@@ -66,6 +66,19 @@ document.addEventListener("DOMContentLoaded", function () {
         quantity.textContent = "Sorry! This product is currently unavailable.";
         quantity.classList.add("unavailable-message");
     }
+    const notifyButton = document.createElement("button");
+        notifyButton.textContent = "Notify Me";
+        notifyButton.className = "notify-button";
+
+        notifyButton.addEventListener("click", function () {
+            displayMessage(
+                "You selected to receive a restock notification for " +
+                product.name + ".",
+                "bot"
+            );
+        });
+
+        card.appendChild(notifyButton);
 
     card.appendChild(title);
     card.appendChild(price);
