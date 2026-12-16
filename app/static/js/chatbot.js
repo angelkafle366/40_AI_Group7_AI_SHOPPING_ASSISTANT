@@ -11,6 +11,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
+
+    const newConversationButton = document.getElementById("new-conversation-btn");
+    // US-22: Store previous conversations
+    const conversationHistory = [];
+    const initialChatContent = chatMessages.innerHTML;
+    let currentConversation = [];
     const viewedProductIds = new Set();
 
     // US-22: Open and Close Conversation History
@@ -65,6 +71,12 @@ document.addEventListener("DOMContentLoaded", function () {
         messageDiv.appendChild(content);
 
         chatMessages.appendChild(messageDiv);
+
+        // US-22: Save messages in the current conversation
+        currentConversation.push({
+             message: message,
+             sender: sender
+        });
 
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
