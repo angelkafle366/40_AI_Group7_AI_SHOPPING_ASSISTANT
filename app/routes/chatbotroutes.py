@@ -31,11 +31,12 @@ def process_message():
         session["shopper_id"] = shopper_id
 
     result = ChatbotController.process_message(
-        data["message"],
-        last_product=last_product,
-        shopper_id=shopper_id,
-        preferences=preferences
-    )
+    data["message"],
+    last_product=last_product,
+    shopper_id=shopper_id,
+    preferences=preferences,
+    language=data.get("language", "en")
+)
 
     if result is None:
         return jsonify({"error": "Message cannot be empty"}), 400
