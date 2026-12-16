@@ -89,6 +89,40 @@ document.addEventListener("DOMContentLoaded", function () {
     sendMessage();
 });
 
+// SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
+function displayRecommendedProducts(products) {
+
+    if (!products || products.length === 0) {
+        displayMessage(
+            "I couldn't find any suitable recommendations right now.",
+            "bot"
+        );
+        return;
+    }
+
+    products.forEach(function (product) {
+
+        const card = document.createElement("div");
+        card.className = "availability-card";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const price = document.createElement("p");
+        price.textContent = "Rs. " + product.price;
+
+        const stock = document.createElement("p");
+        stock.textContent = product.stock > 0
+            ? "✓ In Stock"
+            : "✕ Out of Stock";
+
+        const likeButton = document.createElement("button");
+        likeButton.textContent = "♥️ Like";
+
+        likeButton.addEventListener("click", function () {
+            recordProductInteraction(product.id, "like");
+        });
+
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
