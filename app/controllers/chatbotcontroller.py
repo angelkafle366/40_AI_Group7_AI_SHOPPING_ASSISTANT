@@ -14,7 +14,7 @@ class ChatbotController:
         if not message or not message.strip():
             return None
 
-        intent = IntentModel.detect_intent(message)
+        intent = IntentModel.detect_intent(message, last_product)
         text = message.lower()
 
         # US-11: Remember shopper preferences
@@ -101,6 +101,9 @@ class ChatbotController:
                     f"The price of {product['name']} is "
                     f"NPR {product['price']}."
                 )
+
+                last_product = product["name"]
+
             else:
                 response = "Which product's price would you like to know?"
         
@@ -320,6 +323,9 @@ class ChatbotController:
                     response = (
                         f"Sorry! {product['name']} is currently Out of Stock."
                     )
+
+                last_product = product["name"]
+
             else:
                 response = "Which product would you like me to check?"
 
@@ -327,12 +333,17 @@ class ChatbotController:
 
             if product:
                 response = (
-                    f"{product['name']}: {product['description']} "
-                    f"Price: NPR {product['price']}. "
-                    f"Features: {', '.join(product.get('features', []))}. "
-                    f"Availability: "
-                    f"{'In Stock' if product['stock'] > 0 else 'Out of Stock'}."
+                    f"Sure! Here's more about {product['name']}:\n"
+                    f"{product['description']} "
+                    f"It costs NPR {product['price']}. "
+                    f"Its features include "
+                    f"{', '.join(product.get('features', []))}. "
+                    f"It is currently "
+                    f"{'in stock' if product['stock'] > 0 else 'out of stock'}."
                 )
+
+                last_product = product["name"]
+
             else:
                 response = (
                     "Which product would you like to know more about?"
@@ -347,6 +358,8 @@ class ChatbotController:
                 response = (
                     f"The features of {product['name']} are: {features}."
                 )
+
+                last_product = product["name"]
 
             else:
                 response = "Which product's features would you like to know?"
