@@ -27,6 +27,7 @@ historyToggleButton.addEventListener("click", function () {
     historyPanel.hidden = !historyPanel.hidden;
 
 });
+
 // US-22: Start a New Conversation
 newConversationButton.addEventListener("click", function () {
 
@@ -67,12 +68,32 @@ function displayConversationHistory() {
 
         button.addEventListener("click", function () {
 
-            chatMessages.innerHTML = initialChatContent;
-            currentConversation = [];
+           chatMessages.innerHTML = initialChatContent;
+           currentConversation = [...conversation.messages];
 
-            conversation.messages.forEach(function (item) {
-                displayMessage(item.message, item.sender);
-            });
+           conversation.messages.forEach(function (item) {
+
+    const messageDiv = document.createElement("div");
+    messageDiv.className = "message " + item.sender + "-message";
+
+    if (item.sender === "bot") {
+        const avatar = document.createElement("div");
+        avatar.className = "message-avatar";
+        avatar.textContent = "K";
+        messageDiv.appendChild(avatar);
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item.message;
+
+    content.appendChild(paragraph);
+    messageDiv.appendChild(content);
+    chatMessages.appendChild(messageDiv);
+
+});
 
             displayRecommendationOptions();
 
