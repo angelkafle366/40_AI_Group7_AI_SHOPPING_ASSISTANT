@@ -331,3 +331,39 @@ body {
 .alternative-button:hover {
     background-color: #eaf0fa;
 }
+
+/* US-21: Product Filters */
+.filter-section {
+    padding: 15px;
+    margin: 10px;
+    background-color: #f4f6fa;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-heading {
+    color: #142b52;
+    font-weight: bold;
+    margin: 0;
+}
+
+.filter-section input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.filter-section button {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-section button:hover {
+    background-color: #203d70;
+}
