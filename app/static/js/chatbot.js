@@ -148,6 +148,39 @@ function displayRecommendedProducts(products) {
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
+// US-08, US-10: RECORD SHOPPER INTERACTIONS
+async function recordProductInteraction(productId, interactionType) {
+
+    try {
+
+        const response = await fetch("/api/interactions/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                product_id: productId,
+                interaction_type: interactionType
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to record interaction.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage("Thanks! I've recorded your preference.", "bot");
+
+    } catch (error) {
+        console.error("Interaction error:", error);
+        displayMessage("Unable to record your preference.", "bot");
+    }
+}
 
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
