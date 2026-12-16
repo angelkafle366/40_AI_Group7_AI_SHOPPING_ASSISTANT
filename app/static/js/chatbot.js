@@ -187,7 +187,7 @@ async function explainRecommendedProduct(productId) {
     try {
 
         const response = await fetch(
-            /api/interactions/recommendations/explain/${productId}
+            '/api/interactions/recommendations/explain/${productId}'
         );
 
         const data = await response.json();
@@ -218,7 +218,7 @@ async function showSimilarProducts(productId) {
     try {
 
         const response = await fetch(
-            /api/interactions/recommendations/similar-products/${productId}
+            '/api/interactions/recommendations/similar-products/${productId}'
         );
 
         const data = await response.json();
