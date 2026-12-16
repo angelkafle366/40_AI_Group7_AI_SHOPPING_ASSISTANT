@@ -138,7 +138,7 @@ selectButton.addEventListener("click", function () {
 
         const likeButton = document.createElement("button");
         likeButton.textContent = "♥️ Like";
-        selectButton.disabled = product.stock <= 0;
+        likeButton.disabled = product.stock <= 0;
 
         likeButton.addEventListener("click", function () {
             recordProductInteraction(product.id, "like");
@@ -211,7 +211,7 @@ async function explainRecommendedProduct(productId) {
     try {
 
         const response = await fetch(
-    '/api/interactions/recommendations/explain/${productId}'
+    `/api/interactions/recommendations/explain/${productId}`
 );
 
         const data = await response.json();
@@ -242,7 +242,7 @@ async function showSimilarProducts(productId) {
     try {
 
        const response = await fetch(
-    '/api/interactions/recommendations/similar-products/${productId}'
+    `/api/interactions/recommendations/similar-products/${productId}`
 );
 
         const data = await response.json();
@@ -274,6 +274,7 @@ async function loadRecommendations(type) {
 
     const endpoints = {
         similar: "/api/interactions/recommendations/similar",
+        features: "/api/interactions/recommendations/features",
         hybrid: "/api/interactions/recommendations/hybrid",
         personalized: "/api/interactions/recommendations/personalized"
     };
@@ -318,19 +319,23 @@ function displayRecommendationOptions() {
     section.appendChild(heading);
 
     const options = [
-        {
-            label: "Similar Shoppers",
-            type: "similar"
-        },
-        {
-            label: "Smart Recommendations",
-            type: "hybrid"
-        },
-        {
-            label: "Personalized for Me",
-            type: "personalized"
-        }
-    ];
+    {
+        label: "Similar Shoppers",
+        type: "similar"
+    },
+    {
+        label: "Feature-Based",
+        type: "features"
+    },
+    {
+        label: "Smart Recommendations",
+        type: "hybrid"
+    },
+    {
+        label: "Personalized for Me",
+        type: "personalized"
+    }
+];
     options.forEach(function (option) {
 
         const button = document.createElement("button");
