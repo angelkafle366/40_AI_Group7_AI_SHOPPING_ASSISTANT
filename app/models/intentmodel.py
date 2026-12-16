@@ -1,7 +1,7 @@
 class IntentModel:
 
     @staticmethod
-    def detect_intent(message):
+    def detect_intent(message, last_product = None):
 
         text = message.lower().strip()
 
@@ -130,7 +130,21 @@ class IntentModel:
             "i am looking for", "i'm looking for"
         ]):
             return "search"
-        
+        # US-22: Understand follow-up messages using previous context
+        elif last_product and any(phrase in text for phrase in [
+            "what about it",
+            "what about this",
+            "how about it",
+            "how about this",
+            "tell me more",
+            "more details",
+            "can you explain more",
+            "does it have",
+            "do they have",
+            "is it good",
+            "is this good"
+        ]):
+            return "product_info"
         # Unknown intent
         else:
             return "unknown"
