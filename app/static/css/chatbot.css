@@ -367,3 +367,43 @@ body {
 .filter-section button:hover {
     background-color: #203d70;
 }
+
+/* US-22: Conversation History */
+
+.conversation-history {
+    padding: 10px 15px;
+    background-color: #f4f6fa;
+}
+
+.history-toggle-btn {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+
+.history-toggle-btn:hover {
+    background-color: #203d70;
+}
+
+.history-panel {
+    background-color: white;
+    border: 1px solid #dce2ed;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 8px;
+}
+
+.history-panel h3 {
+    color: #142b52;
+    margin-top: 0;
+}
+
+#conversation-history-list p {
+    color: #666;
+    font-size: 14px;
+}
