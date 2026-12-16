@@ -79,6 +79,15 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         card.appendChild(notifyButton);
+    const alternativeButton = document.createElement("button");
+        alternativeButton.textContent = "Find Alternatives";
+        alternativeButton.className = "alternative-button";
+
+        alternativeButton.addEventListener("click", function () {
+            showSimilarProducts(product.id);
+        });
+
+        card.appendChild(alternativeButton);
 
     card.appendChild(title);
     card.appendChild(price);
