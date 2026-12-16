@@ -423,11 +423,25 @@ class ChatbotController:
                         f"{product['name']} उपलब्ध छ। "
                         f"स्टकमा {product['stock']} वटा छन्।"
                     )
+
+            
                 else:
                     response = (
                         f"माफ गर्नुहोस्! {product['name']} "
                         "हाल स्टकमा उपलब्ध छैन।"
                     )
+
+            elif intent == "features" and product:
+                features = ", ".join(product.get("features", []))
+                response = (
+                    f"{product['name']} का विशेषताहरू: {features} हुन्।"
+                )
+
+            elif intent == "product_info" and product:
+                response = (
+                    f"{product['name']}: {product['description']} "
+                    f"मूल्य NPR {product['price']} हो।"
+                )
 
             else:
                 response = nepali_responses.get(intent, response)
