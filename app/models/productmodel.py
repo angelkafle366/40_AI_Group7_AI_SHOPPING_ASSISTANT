@@ -98,13 +98,35 @@ class ProductModel:
 
     @classmethod
     def update_product(cls, product_id, updated_data):
+
         product = cls.get_product_by_id(product_id)
 
         if product:
+
+            previous_stock = product["stock"]
+
             product.update(updated_data)
+
+            # US-18: Check whether the product is back in stock
+            if previous_stock == 0 and product["stock"] > 0:
+
+                for notification in cls.restock_notifications[:]:
+
+                    if notification["product_id"] == product_id:
+
+                        print(
+                            f"Restock notification for shopper "
+                            f"{notification['shopper_id']}: "
+                            f"{product['name']} is back in stock!"
+                        )
+
+                        cls.restock_notifications.remove(notification)
+
             return product
 
         return None
+
+
 
     @classmethod
     def delete_product(cls, product_id):
