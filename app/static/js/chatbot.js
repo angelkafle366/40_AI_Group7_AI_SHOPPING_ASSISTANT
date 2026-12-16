@@ -24,6 +24,19 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentConversation = [];
     const viewedProductIds = new Set();
 
+    // US-25: Save selected language
+    let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
+
+    languageSelect.value = selectedLanguage;
+
+    languageSelect.addEventListener("change", function () {
+
+         selectedLanguage = languageSelect.value;
+
+         localStorage.setItem("kinzoLanguage", selectedLanguage);
+
+    });
+
  // US-22: Open and Close Conversation History
 historyToggleButton.addEventListener("click", function () {
 
