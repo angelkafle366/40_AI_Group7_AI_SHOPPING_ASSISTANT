@@ -115,3 +115,14 @@ class ProductController:
             "available": product["stock"] > 0,
             "status": "In Stock" if product["stock"] > 0 else "Out of Stock"
         }
+    # US-18: SUBSCRIBE TO RESTOCK NOTIFICATIONS
+    @staticmethod
+    def subscribe_to_restock(product_id, shopper_id):
+
+        if not shopper_id:
+            return None
+
+        return ProductModel.subscribe_to_restock(
+            product_id,
+            shopper_id
+        )
