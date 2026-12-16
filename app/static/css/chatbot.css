@@ -316,3 +316,18 @@ body {
 .notify-button:hover {
     background-color: #203d70;
 }
+
+/* US-19: Alternative Products Button */
+.alternative-button {
+    background-color: #ffffff;
+    color: #142b52;
+    border: 1px solid #142b52;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.alternative-button:hover {
+    background-color: #eaf0fa;
+}
