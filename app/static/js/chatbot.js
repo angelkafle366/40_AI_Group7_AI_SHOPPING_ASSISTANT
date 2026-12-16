@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const sendButton = document.getElementById("send-message-btn");
     const categoryOptions = document.getElementById("category-options");
     const featureOptions = document.getElementById("feature-options");
+    const viewedProductIds = new Set();
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender) {
@@ -101,7 +102,10 @@ function displayRecommendedProducts(products) {
     }
 
     products.forEach(function (product) {
-        recordProductInteraction(product.id, "view");
+        if (!viewedProductIds.has(product.id)) {
+    viewedProductIds.add(product.id);
+    recordProductInteraction(product.id, "view");
+}
 
         const card = document.createElement("div");
         card.className = "availability-card";
@@ -187,7 +191,9 @@ async function recordProductInteraction(productId, interactionType) {
             return;
         }
 
-        displayMessage("Thanks! I've recorded your preference.", "bot");
+        if (interactionType === "like") {
+    displayMessage("Thanks! I've recorded your preference.", "bot");
+}
 
     } catch (error) {
         console.error("Interaction error:", error);
@@ -200,7 +206,7 @@ async function explainRecommendedProduct(productId) {
     try {
 
         const response = await fetch(
-    /api/interactions/recommendations/explain/${productId}
+    '/api/interactions/recommendations/explain/${productId}'
 );
 
         const data = await response.json();
@@ -231,7 +237,7 @@ async function showSimilarProducts(productId) {
     try {
 
        const response = await fetch(
-    /api/interactions/recommendations/similar-products/${productId}
+    '/api/interactions/recommendations/similar-products/${productId}'
 );
 
         const data = await response.json();
