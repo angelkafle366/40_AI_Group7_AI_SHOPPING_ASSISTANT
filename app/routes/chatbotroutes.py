@@ -16,6 +16,13 @@ def process_message():
     last_product = session.get("last_product")
     preferences = session.get("preferences", [])
 
+    # US-22: Store conversation history
+    conversation_history = session.get("conversation_history", [])
+    conversation_history.append({
+        "user": data["message"]
+    })
+    session["conversation_history"] = conversation_history[-20:]
+
     shopper_id = session.get("shopper_id")
 
     if not shopper_id:
