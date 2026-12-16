@@ -19,13 +19,14 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentConversation = [];
     const viewedProductIds = new Set();
 
-    // US-22: Open and Close Conversation History
-    historyToggleButton.addEventListener("click", function () {
+ // US-22: Open and Close Conversation History
+historyToggleButton.addEventListener("click", function () {
+
+    displayConversationHistory();
 
     historyPanel.hidden = !historyPanel.hidden;
 
 });
-
 // US-22: Start a New Conversation
 newConversationButton.addEventListener("click", function () {
 
