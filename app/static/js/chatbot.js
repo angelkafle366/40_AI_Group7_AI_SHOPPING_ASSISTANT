@@ -45,6 +45,8 @@ newConversationButton.addEventListener("click", function () {
 
     displayRecommendationOptions();
 
+    displayConversationHistory();
+
     historyPanel.hidden = true;
 
 });
