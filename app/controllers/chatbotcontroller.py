@@ -56,10 +56,16 @@ class ChatbotController:
 
         elif last_product:
             product = next(
-                (item for item in ProductModel.get_all_products()
-                 if item["name"].lower() == last_product.lower()),
+                (
+                    item for item in ProductModel.get_all_products()
+                    if item["name"].lower() == last_product.lower()
+                ),
                 None
             )
+
+            # US-22: Remember the previous product in conversation
+            if product:
+                last_product = product["name"]
 
         response = ""
 
