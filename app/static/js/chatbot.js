@@ -8,11 +8,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const priceFilterButton = document.getElementById("filter-price-btn");
     const stockFilterButton = document.getElementById("filter-stock-btn");
     const priceFilterInput = document.getElementById("filter-price");
+
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
     const conversationHistoryList = document.getElementById("conversation-history-list");
     const newConversationButton = document.getElementById("new-conversation-btn");
+
+    // US-25: Preferred Language
+    const languageSelect = document.getElementById("language-select");
+
     // US-22: Store previous conversations
     const conversationHistory = [];
     const initialChatContent = chatMessages.innerHTML;
