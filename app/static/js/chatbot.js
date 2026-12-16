@@ -117,6 +117,17 @@ function displayRecommendedProducts(products) {
             ? "✓ In Stock"
             : "✕ Out of Stock";
 
+        const selectButton = document.createElement("button");
+selectButton.textContent = "Select Product";
+
+selectButton.addEventListener("click", function () {
+    recordProductInteraction(product.id, "select");
+    displayMessage(
+        "You selected " + product.name + ".",
+        "bot"
+    );
+});
+
         const likeButton = document.createElement("button");
         likeButton.textContent = "♥️ Like";
 
@@ -139,6 +150,7 @@ function displayRecommendedProducts(products) {
 
         card.appendChild(title);
         card.appendChild(price);
+        card.appendChild(selectButton);
         card.appendChild(stock);
         card.appendChild(likeButton);
         card.appendChild(explainButton);
