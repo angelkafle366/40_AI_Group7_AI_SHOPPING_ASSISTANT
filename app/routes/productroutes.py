@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, session
 from app.controllers.productcontroller import ProductController
 
 product_bp = Blueprint("products", __name__, url_prefix="/api/products")
@@ -82,3 +82,28 @@ def get_product_availability(product_id):
         return jsonify(availability), 200
 
     return jsonify({"error": "Product not found"}), 404
+
+# US-18: SUBSCRIBE TO RESTOCK NOTIFICATIONS
+@product_bp.route("/<int:product_id>/notify", methods=["POST"])
+def subscribe_to_restock(product_id):
+
+    shopper_id = session.get("shopper_id")
+
+    if not shopper_id:
+        import uuid
+        shopper_id = str(uuid.uuid4())
+        session["shopper_id"] = shopper_id
+
+    notification = ProductController.subscribe_to_restock(
+        product_id,
+        shopper_id
+    )
+
+    if notification:
+        return jsonify({
+            "message": "You will be notified when this product is back in stock."
+        }), 201
+
+    return jsonify({
+        "error": "Product not found or already in stock."
+    }), 400
