@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
-
+    const conversationHistoryList = document.getElementById("conversation-history-list");
     const newConversationButton = document.getElementById("new-conversation-btn");
     // US-22: Store previous conversations
     const conversationHistory = [];
@@ -46,6 +46,42 @@ newConversationButton.addEventListener("click", function () {
     historyPanel.hidden = true;
 
 });
+
+// US-22: Display Previous Conversations
+function displayConversationHistory() {
+
+    conversationHistoryList.innerHTML = "";
+
+    if (conversationHistory.length === 0) {
+        conversationHistoryList.textContent = "No previous conversations yet.";
+        return;
+    }
+
+    conversationHistory.forEach(function (conversation, index) {
+
+        const button = document.createElement("button");
+
+        button.textContent = conversation.title;
+        button.className = "history-toggle-btn";
+
+        button.addEventListener("click", function () {
+
+            chatMessages.innerHTML = initialChatContent;
+            currentConversation = [];
+
+            conversation.messages.forEach(function (item) {
+                displayMessage(item.message, item.sender);
+            });
+
+            displayRecommendationOptions();
+
+            historyPanel.hidden = true;
+        });
+
+        conversationHistoryList.appendChild(button);
+
+    });
+}
     // US-21: Price Filter
     priceFilterButton.addEventListener("click", function () {
 
