@@ -281,6 +281,32 @@ async function loadRecommendations(type) {
         );
     }
 }
+// SPRINT 3: RECOMMENDATION OPTIONS
+function displayRecommendationOptions() {
+
+    const section = document.createElement("div");
+    section.className = "feature-section";
+
+    const heading = document.createElement("p");
+    heading.textContent = "Discover products for you";
+    heading.className = "feature-heading";
+
+    section.appendChild(heading);
+
+    const options = [
+        {
+            label: "Similar Shoppers",
+            type: "similar"
+        },
+        {
+            label: "Smart Recommendations",
+            type: "hybrid"
+        },
+        {
+            label: "Personalized for Me",
+            type: "personalized"
+        }
+    ];
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
