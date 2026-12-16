@@ -391,7 +391,7 @@ async function sendMessage() {
         sendButton.textContent = "Send";
 }
 }
-
+displayRecommendationOptions();
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
