@@ -23,7 +23,7 @@ class ProductModel:
             "category": "Fashion",
             "description": "Classic sunglasses for everyday use.",
             "price": 1499,
-            "stock": 0,
+            "stock": 5,
             "features": ["UV Protection", "Lightweight"],
             "keywords": [
                 "sunglasses", "glasses", "shades",
@@ -31,6 +31,28 @@ class ProductModel:
             ]
         }
     ]
+
+    # US-18: Store restock notification requests
+    restock_notifications = []
+
+    @classmethod
+    def subscribe_to_restock(cls, product_id, shopper_id):
+
+        product = cls.get_product_by_id(product_id)
+
+        if not product or product["stock"] > 0:
+            return None
+
+        notification = {
+            "product_id": product_id,
+            "shopper_id": shopper_id
+        }
+
+        # Prevent duplicate subscriptions
+        if notification not in cls.restock_notifications:
+            cls.restock_notifications.append(notification)
+
+        return notification
 
     @classmethod
     def get_all_products(cls):
