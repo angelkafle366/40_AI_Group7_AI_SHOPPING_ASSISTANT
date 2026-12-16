@@ -408,9 +408,29 @@ class ChatbotController:
                 "I can help you explore our available categories."
             )
 
-        # US-25: Apply selected language
+       # US-25: Apply selected language
         if language == "ne":
-            response = nepali_responses.get(intent, response)
+
+            if intent == "price" and product:
+                response = (
+                    f"{product['name']} को मूल्य "
+                    f"NPR {product['price']} हो।"
+                )
+
+            elif intent == "availability" and product:
+                if product["stock"] > 0:
+                    response = (
+                        f"{product['name']} उपलब्ध छ। "
+                        f"स्टकमा {product['stock']} वटा छन्।"
+                    )
+                else:
+                    response = (
+                        f"माफ गर्नुहोस्! {product['name']} "
+                        "हाल स्टकमा उपलब्ध छैन।"
+                    )
+
+            else:
+                response = nepali_responses.get(intent, response)
 
         return {
             "message": message,
