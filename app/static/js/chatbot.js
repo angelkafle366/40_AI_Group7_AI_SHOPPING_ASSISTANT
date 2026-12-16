@@ -26,6 +26,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+// US-22: Start a New Conversation
+newConversationButton.addEventListener("click", function () {
+
+    if (currentConversation.length > 0) {
+        conversationHistory.push({
+            messages: [...currentConversation],
+            title: currentConversation.find(
+                item => item.sender === "user"
+            )?.message || "New Conversation"
+        });
+    }
+
+    currentConversation = [];
+    chatMessages.innerHTML = initialChatContent;
+
+    displayRecommendationOptions();
+
+    historyPanel.hidden = true;
+
+});
     // US-21: Price Filter
     priceFilterButton.addEventListener("click", function () {
 
