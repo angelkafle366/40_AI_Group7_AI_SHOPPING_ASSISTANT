@@ -245,6 +245,42 @@ async function showSimilarProducts(productId) {
         );
     }
 }
+//US-10: LOAD RECOMMENDATIONS
+async function loadRecommendations(type) {
+
+    const endpoints = {
+        similar: "/api/interactions/recommendations/similar",
+        hybrid: "/api/interactions/recommendations/hybrid",
+        personalized: "/api/interactions/recommendations/personalized"
+    };
+
+    try {
+
+        const response = await fetch(endpoints[type]);
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to load recommendations.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage(data.message, "bot");
+
+        displayRecommendedProducts(data.recommendations);
+
+    } catch (error) {
+
+        console.error("Recommendation error:", error);
+
+        displayMessage(
+            "Unable to load recommendations.",
+            "bot"
+        );
+    }
+}
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
