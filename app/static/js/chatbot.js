@@ -212,6 +212,39 @@ async function explainRecommendedProduct(productId) {
         );
     }
 }
+// US-15: DISPLAY SIMILAR PRODUCTS
+async function showSimilarProducts(productId) {
+
+    try {
+
+        const response = await fetch(
+            /api/interactions/recommendations/similar-products/${productId}
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to find similar products.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage("Here are some similar products:", "bot");
+
+        displayRecommendedProducts(data.recommendations);
+
+    } catch (error) {
+
+        console.error("Similar products error:", error);
+
+        displayMessage(
+            "Unable to find similar products.",
+            "bot"
+        );
+    }
+}
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
