@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const sendButton = document.getElementById("send-message-btn");
     const categoryOptions = document.getElementById("category-options");
     const featureOptions = document.getElementById("feature-options");
+    const viewedProductIds = new Set();
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender) {
@@ -89,6 +90,271 @@ document.addEventListener("DOMContentLoaded", function () {
     sendMessage();
 });
 
+// SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
+function displayRecommendedProducts(products) {
+
+    if (!products || products.length === 0) {
+        displayMessage(
+            "I couldn't find any suitable recommendations right now.",
+            "bot"
+        );
+        return;
+    }
+
+    products.forEach(function (product) {
+        if (!viewedProductIds.has(product.id)) {
+    viewedProductIds.add(product.id);
+    recordProductInteraction(product.id, "view");
+}
+
+        const card = document.createElement("div");
+        card.className = "availability-card";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const price = document.createElement("p");
+        price.textContent = "Rs. " + product.price;
+
+        const stock = document.createElement("p");
+        stock.textContent = product.stock > 0
+            ? "✓ In Stock"
+            : "✕ Out of Stock";
+            if (product.stock <= 0) {
+    stock.classList.add("unavailable-message");
+}
+
+        const selectButton = document.createElement("button");
+        selectButton.disabled = product.stock <= 0;
+selectButton.textContent = "Select Product";
+
+selectButton.addEventListener("click", function () {
+    recordProductInteraction(product.id, "select");
+    displayMessage(
+        "You selected " + product.name + ".",
+        "bot"
+    );
+});
+
+        const likeButton = document.createElement("button");
+        likeButton.textContent = "♥️ Like";
+        likeButton.disabled = product.stock <= 0;
+
+        likeButton.addEventListener("click", function () {
+            recordProductInteraction(product.id, "like");
+        });
+         const explainButton = document.createElement("button");
+        explainButton.textContent = "Why recommended?";
+
+        explainButton.addEventListener("click", function () {
+            explainRecommendedProduct(product.id);
+        });
+
+        const similarButton = document.createElement("button");
+        similarButton.textContent = "Similar products";
+
+        similarButton.addEventListener("click", function () {
+            showSimilarProducts(product.id);
+        });
+
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(selectButton);
+        card.appendChild(stock);
+        card.appendChild(likeButton);
+        card.appendChild(explainButton);
+        card.appendChild(similarButton);
+
+        chatMessages.appendChild(card);
+    });
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+// US-08, US-10: RECORD SHOPPER INTERACTIONS
+async function recordProductInteraction(productId, interactionType) {
+
+    try {
+
+        const response = await fetch("/api/interactions/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                product_id: productId,
+                interaction_type: interactionType
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to record interaction.",
+                "bot"
+            );
+            return;
+        }
+
+        if (interactionType === "like") {
+    displayMessage("Thanks! I've recorded your preference.", "bot");
+}
+
+    } catch (error) {
+        console.error("Interaction error:", error);
+        displayMessage("Unable to record your preference.", "bot");
+    }
+}
+// US-14: EXPLAIN PRODUCT RECOMMENDATION
+async function explainRecommendedProduct(productId) {
+
+    try {
+
+        const response = await fetch(
+    `/api/interactions/recommendations/explain/${productId}`
+);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to explain this recommendation.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage(data.explanation, "bot");
+
+    } catch (error) {
+
+        console.error("Explanation error:", error);
+
+        displayMessage(
+            "Unable to explain this recommendation.",
+            "bot"
+        );
+    }
+}
+// US-15: DISPLAY SIMILAR PRODUCTS
+async function showSimilarProducts(productId) {
+
+    try {
+
+       const response = await fetch(
+    `/api/interactions/recommendations/similar-products/${productId}`
+);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to find similar products.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage("Here are some similar products:", "bot");
+
+        displayRecommendedProducts(data.recommendations);
+
+    } catch (error) {
+
+        console.error("Similar products error:", error);
+
+        displayMessage(
+            "Unable to find similar products.",
+            "bot"
+        );
+    }
+}
+//US-10: LOAD RECOMMENDATIONS
+async function loadRecommendations(type) {
+
+    const endpoints = {
+        similar: "/api/interactions/recommendations/similar",
+        features: "/api/interactions/recommendations/features",
+        hybrid: "/api/interactions/recommendations/hybrid",
+        personalized: "/api/interactions/recommendations/personalized"
+    };
+
+    try {
+
+        const response = await fetch(endpoints[type]);
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to load recommendations.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage(data.message, "bot");
+
+        displayRecommendedProducts(data.recommendations);
+
+    } catch (error) {
+
+        console.error("Recommendation error:", error);
+
+        displayMessage(
+            "Unable to load recommendations.",
+            "bot"
+        );
+    }
+}
+// SPRINT 3: RECOMMENDATION OPTIONS
+function displayRecommendationOptions() {
+
+    const section = document.createElement("div");
+    section.className = "feature-section";
+
+    const heading = document.createElement("p");
+    heading.textContent = "Discover products for you";
+    heading.className = "feature-heading";
+
+    section.appendChild(heading);
+
+    const options = [
+    {
+        label: "Similar Shoppers",
+        type: "similar"
+    },
+    {
+        label: "Feature-Based",
+        type: "features"
+    },
+    {
+        label: "Smart Recommendations",
+        type: "hybrid"
+    },
+    {
+        label: "Personalized for Me",
+        type: "personalized"
+    }
+];
+    options.forEach(function (option) {
+
+        const button = document.createElement("button");
+
+        button.className = "feature-btn";
+        button.textContent = option.label;
+
+        button.addEventListener("click", function () {
+
+            displayMessage(option.label, "user");
+
+            loadRecommendations(option.type);
+        });
+
+        section.appendChild(button);
+    });
+
+    chatMessages.appendChild(section);
+}
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
@@ -154,7 +420,7 @@ async function sendMessage() {
         sendButton.textContent = "Send";
 }
 }
-
+displayRecommendationOptions();
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
