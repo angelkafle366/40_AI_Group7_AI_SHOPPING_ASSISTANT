@@ -301,3 +301,18 @@ body {
     background-color: #263b68;
     color: white;
 }
+
+/* US-18: Restock Notification Button */
+.notify-button {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.notify-button:hover {
+    background-color: #203d70;
+}
