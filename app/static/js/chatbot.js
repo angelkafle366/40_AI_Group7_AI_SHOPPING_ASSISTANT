@@ -181,7 +181,37 @@ async function recordProductInteraction(productId, interactionType) {
         displayMessage("Unable to record your preference.", "bot");
     }
 }
+// US-14: EXPLAIN PRODUCT RECOMMENDATION
+async function explainRecommendedProduct(productId) {
 
+    try {
+
+        const response = await fetch(
+            /api/interactions/recommendations/explain/${productId}
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            displayMessage(
+                data.error || "Unable to explain this recommendation.",
+                "bot"
+            );
+            return;
+        }
+
+        displayMessage(data.explanation, "bot");
+
+    } catch (error) {
+
+        console.error("Explanation error:", error);
+
+        displayMessage(
+            "Unable to explain this recommendation.",
+            "bot"
+        );
+    }
+}
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
