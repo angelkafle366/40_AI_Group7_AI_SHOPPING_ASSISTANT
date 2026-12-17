@@ -94,7 +94,6 @@ class IntentModel:
         elif any(phrase in text for phrase in [
             "feature",
             "features",
-            "what does",
             "specification",
             "specifications",
             "what can it do",
