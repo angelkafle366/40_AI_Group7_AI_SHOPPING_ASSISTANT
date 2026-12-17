@@ -5,6 +5,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const sendButton = document.getElementById("send-message-btn");
     const categoryOptions = document.getElementById("category-options");
     const featureOptions = document.getElementById("feature-options");
+    // US-21: Product Filters
+    const priceFilterButton = document.getElementById("filter-price-btn");
+    const stockFilterButton = document.getElementById("filter-stock-btn");
+    const priceFilterInput = document.getElementById("filter-price");
+
     // US-25: Preferred Language
     const languageSelect = document.getElementById("language-select");
 
@@ -406,6 +411,27 @@ featureOptions.addEventListener("click", function (event) {
     userMessage.value = "Recommend products with " + selectedFeature;
     sendMessage();
 
+});
+
+// US-21: Price Filter
+priceFilterButton.addEventListener("click", function () {
+
+    const maximumPrice = priceFilterInput.value.trim();
+
+    if (!maximumPrice || Number(maximumPrice) < 0) {
+        displayMessage("Please enter a valid maximum price.", "bot");
+        return;
+    }
+
+    userMessage.value = "Show me products under " + maximumPrice;
+    sendMessage();
+});
+
+// US-21: Stock Filter
+stockFilterButton.addEventListener("click", function () {
+
+    userMessage.value = "Show me available products";
+    sendMessage();
 });
 
 // HANDLE TEXT MESSAGE
