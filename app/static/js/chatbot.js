@@ -140,13 +140,28 @@ document.addEventListener("DOMContentLoaded", function () {
             "Conversation " + (index + 1);
 
         historyButton.addEventListener("click", function () {
-            if (currentConversation.length > 0) {
-                conversationHistory.push([...currentConversation]);
-                currentConversation = [];
-                displayConversationHistory();
-            }
 
-            saveConversationHistory();
+          // Save the current conversation before switching
+          if (currentConversation.length > 0) {
+          conversationHistory.push([...currentConversation]);
+    }
+
+    // Make the selected conversation active
+    currentConversation = [...conversation];
+
+    // Remove it from the archived conversations
+    conversationHistory.splice(index, 1);
+
+    // Display the selected conversation
+    chatMessages.innerHTML = "";
+
+    currentConversation.forEach(function (item) {
+        displayMessage(item.message, item.sender, false);
+    });
+
+    saveConversationHistory();
+    displayConversationHistory();
+});
 
     // Save the current conversation before switching
     if (currentConversation.length > 0) {
