@@ -215,14 +215,32 @@ function displayConversationHistory() {
         notifyButton.textContent = "Notify Me";
         notifyButton.className = "notify-button";
 
-        notifyButton.addEventListener("click", function () {
-            displayMessage(
-                "You selected to receive a restock notification for " +
-                product.name + ".",
-                "bot"
-            );
-        });
+       notifyButton.addEventListener("click", async function () {
 
+    try {
+        const response = await fetch(
+            `/api/products/${product.id}/notify`,
+            {
+                method: "POST"
+            }
+        );
+
+        const data = await response.json();
+
+        displayMessage(
+            data.message || data.error,
+            "bot"
+        );
+
+    } catch (error) {
+        console.error("Restock notification error:", error);
+
+        displayMessage(
+            "Unable to register your notification request.",
+            "bot"
+        );
+    }
+});
         card.appendChild(notifyButton);
     const alternativeButton = document.createElement("button");
         alternativeButton.textContent = "Find Alternatives";
