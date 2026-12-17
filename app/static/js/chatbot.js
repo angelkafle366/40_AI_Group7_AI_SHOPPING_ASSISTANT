@@ -106,6 +106,13 @@ document.addEventListener("DOMContentLoaded", function () {
             "Conversation " + (index + 1);
 
         historyButton.addEventListener("click", function () {
+            if (currentConversation.length > 0) {
+                conversationHistory.push([...currentConversation]);
+                currentConversation = [];
+                displayConversationHistory();
+            }
+
+            saveConversationHistory();
 
     // Save the current conversation before switching
     if (currentConversation.length > 0) {
@@ -154,6 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         displayConversationHistory();
+        saveConversationHistory();
     });
 
    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
