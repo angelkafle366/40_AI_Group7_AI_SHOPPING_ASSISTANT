@@ -102,6 +102,7 @@ function displayProductAvailability(product) {
             }
         });
 
+         
 // SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
 function displayRecommendedProducts(products) {
 
