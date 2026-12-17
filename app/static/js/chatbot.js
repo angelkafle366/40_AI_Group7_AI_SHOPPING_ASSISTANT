@@ -34,8 +34,8 @@ document.addEventListener("DOMContentLoaded", function () {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
-    function displayProductAvailability(product) {
+   // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
+function displayProductAvailability(product) {
 
     const card = document.createElement("div");
     card.className = "availability-card";
@@ -51,6 +51,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const quantity = document.createElement("p");
     quantity.className = "availability-quantity";
 
+    card.appendChild(title);
+    card.appendChild(price);
+    card.appendChild(status);
+    card.appendChild(quantity);
+
     if (product.stock > 0) {
 
         status.textContent = "✓ In Stock";
@@ -63,32 +68,39 @@ document.addEventListener("DOMContentLoaded", function () {
         status.textContent = "✕ Out of Stock";
         status.className = "availability-status out-of-stock";
 
-        quantity.textContent = "Sorry! This product is currently unavailable.";
+        quantity.textContent =
+            "Sorry! This product is currently unavailable.";
+
         quantity.classList.add("unavailable-message");
-    }
 
-    card.appendChild(title);
-    card.appendChild(price);
-    card.appendChild(status);
-    card.appendChild(quantity);
+        // US-18: Restock Notification
+        const notifyButton = document.createElement("button");
+        notifyButton.textContent = "Notify Me";
+        notifyButton.className = "notify-button";
 
-    chatMessages.appendChild(card);
+        notifyButton.addEventListener("click", async function () {
 
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-}
+            try {
+                const response = await fetch(
+                    /api/products/${product.id}/notify,
+                    { method: "POST" }
+                );
 
-    categoryOptions.addEventListener("click", function (event) {
+                const data = await response.json();
 
-    if (!event.target.classList.contains("category-btn")) {
-        return;
-    }
+                displayMessage(
+                    data.message || data.error,
+                    "bot"
+                );
 
-    const selectedCategory = event.target.dataset.category;
-
-    userMessage.value = "Show me " + selectedCategory + " products";
-
-    sendMessage();
-});
+            } catch (error) {
+                console.error("Restock notification error:", error);
+                displayMessage(
+                    "Unable to register your notification request.",
+                    "bot"
+                );
+            }
+        });
 
 // SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
 function displayRecommendedProducts(products) {
