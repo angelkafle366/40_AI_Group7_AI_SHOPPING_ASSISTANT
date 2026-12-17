@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // US-22: Save both shopper and bot messages
     if (saveToHistory) {
-    currentConversation.push({
+      currentConversation.push({
         message: message,
         sender: sender
     });
