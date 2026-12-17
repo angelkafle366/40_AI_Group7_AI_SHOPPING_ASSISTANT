@@ -139,7 +139,7 @@ class IntentModel:
         ]):
             return "recommendation_explanation"
         
-       # Product Recommendation - US-07, US-12, US-13
+        # Product Recommendation - US-07, US-12, US-13
         elif any(phrase in text for phrase in [
             "recommend",
             "recommendation",
@@ -148,7 +148,6 @@ class IntentModel:
             "which should i buy",
             "i want something",
             "i need something",
-            "i need",
             "show me recommendations",
             "show me recommended products",
             "what do you recommend",
