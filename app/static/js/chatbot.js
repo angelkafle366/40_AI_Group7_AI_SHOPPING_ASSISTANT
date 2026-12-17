@@ -89,7 +89,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         historyButton.addEventListener("click", function () {
 
-            chatMessages.innerHTML = "";
+    // Save the current conversation before switching
+    if (currentConversation.length > 0) {
+        conversationHistory.push([...currentConversation]);
+        currentConversation = [];
+        displayConversationHistory();
+    }
+
+    chatMessages.innerHTML = "";
 
             conversation.forEach(function (item) {
                 displayMessage(item.message, item.sender, false);
