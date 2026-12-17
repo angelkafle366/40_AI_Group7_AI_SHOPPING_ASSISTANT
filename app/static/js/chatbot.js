@@ -649,3 +649,6 @@ displayRecommendationOptions();
     });
 
 });
+
+// US-22: Load previous conversations when chatbot opens
+loadServerConversationHistory();
