@@ -102,6 +102,23 @@ function displayProductAvailability(product) {
             }
         });
 
+         // US-19: Alternative Products
+        const alternativeButton = document.createElement("button");
+        alternativeButton.textContent = "Find Alternatives";
+        alternativeButton.className = "alternative-button";
+
+        alternativeButton.addEventListener("click", function () {
+            showSimilarProducts(product.id);
+        });
+
+        card.appendChild(notifyButton);
+        card.appendChild(alternativeButton);
+    }
+
+    chatMessages.appendChild(card);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
          
 // SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
 function displayRecommendedProducts(products) {
