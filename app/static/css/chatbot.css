@@ -510,3 +510,51 @@ body {
     border-radius: 6px;
     border: none;
 }
+
+/* US-22: Conversation History */
+
+.conversation-history {
+    padding: 10px;
+    background-color: #f4f6fa;
+}
+
+.history-toggle-btn {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.history-toggle-btn:hover {
+    background-color: #203d70;
+}
+
+.history-panel {
+    padding: 15px;
+    margin-top: 10px;
+    background-color: white;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+}
+
+.history-panel h3 {
+    color: #142b52;
+}
+
+#conversation-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    padding: 10px;
+    text-align: left;
+    background-color: #eaf0fa;
+    color: #142b52;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
