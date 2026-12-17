@@ -57,13 +57,14 @@ document.addEventListener("DOMContentLoaded", function () {
         messageDiv.className = "message " + sender + "-message";
 
         // US-22: Save both shopper and bot messages
-        if (saveToHistory) {
-            currentConversation.push({
-                message: message,
-                sender: sender
-            });
-        }
+    if (saveToHistory) {
+    currentConversation.push({
+        message: message,
+        sender: sender
+    });
 
+    saveConversationHistory();
+}
         if (sender === "bot") {
 
             const avatar = document.createElement("div");
