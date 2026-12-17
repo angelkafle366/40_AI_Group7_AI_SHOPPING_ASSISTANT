@@ -6,8 +6,13 @@ class IntentModel:
         text = message.lower().strip()
 
         # Greeting
-        if text.startswith(("hi", "hello", "hey", "good morning",
-                            "good afternoon", "good evening")):
+        if text in [
+            "hi", "hello", "hey",
+            "good morning", "good afternoon", "good evening"
+        ] or text.startswith((
+            "hi ", "hello ", "hey ",
+            "good morning ", "good afternoon ", "good evening "
+        )):
             return "greeting"
 
         # US-22: Understand follow-up messages using previous context
@@ -22,14 +27,30 @@ class IntentModel:
             "does it have",
             "do they have",
             "is it good",
-            "is this good"
+            "is this good",
+            "does this come in other colours",
+            "show me another one",
+            "tell me about that",
         ]):
             return "product_info"
         
         # Customer support
         elif any(word in text for word in [
-            "help", "support", "problem",
-            "issue", "complaint", "contact"
+                "customer support",
+                "technical support",
+                "contact support",
+                "contact customer service",
+                "i need help with a problem",
+                "i have a problem",
+                "i have an issue",
+                "something went wrong",
+                "report a problem",
+                "make a complaint",
+                "i want to complain",
+                "customer service",
+                "speak to someone",
+                "talk to an agent",
+                "human support"
         ]):
             return "support"
         
@@ -45,7 +66,13 @@ class IntentModel:
             "which one is better",
             "better between",
             "compare these",
-            "which should i choose"
+            "which should i choose",
+            "which one should i buy",
+            "what is the difference between",
+            "compare both",
+            "help me choose between",
+            "which is more suitable",
+            "which one is best"
         ]):
             return "comparison"
 
@@ -54,7 +81,6 @@ class IntentModel:
             "under",
             "below",
             "less than",
-            "more than",
             "above",
             "over",
             "between",
@@ -68,7 +94,7 @@ class IntentModel:
             "filter by price",
             "filter by stock",
             "show available products",
-            "cheaper than", "maximum price", "max price","within", 
+            "cheaper than", "maximum price", "max price",
             "in my budget", "show me in-stock products", 
             "show me in stock products",
             "show only available products"
@@ -86,7 +112,14 @@ class IntentModel:
             "can i buy this",
             "is this in stock",
             "is this product available",
-            "is it out of stock"
+            "is it out of stock",
+            "do you have it in stock",
+            "can i purchase this",
+            "can i get this",
+            "is this still available",
+            "has this product sold out",
+            "is this sold out",
+            "is this out of stock"
         ]):
             return "availability"
 
@@ -113,7 +146,14 @@ class IntentModel:
             "how expensive",
             "how much is it",
             "how much does it cost",
-            "what is the cost"
+            "what is the cost",
+            "what's the price",
+            "what is its price",
+            "tell me the price",
+            "how much does this sell for",
+            "what is the selling price",
+            "price of this product",
+            "how much do i need to pay"
         ]):
             return "price"
         
@@ -123,7 +163,16 @@ class IntentModel:
             "describe",
             "information about",
             "details about",
-            "know about"
+            "know about",
+            "more information",
+            "give me details",
+            "product details",
+            "tell me more about",
+            "i want to know about",
+            "can you explain",
+            "explain this product",
+            "what is this product",
+            "what is this"
         ]):
             return "product_info"
 
@@ -135,7 +184,12 @@ class IntentModel:
             "why is this recommended",
             "why this product",
             "why recommended",
-            "explain your recommendation"
+            "explain your recommendation",
+            "why did you suggest",
+            "why are you suggesting",
+            "what made you recommend",
+            "why did you choose this",
+            "why this recommendation"
         ]):
             return "recommendation_explanation"
         
