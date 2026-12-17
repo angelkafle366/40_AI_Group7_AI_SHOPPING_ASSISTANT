@@ -4,6 +4,15 @@ import uuid
 
 chatbot_bp = Blueprint("chatbot", __name__, url_prefix="/api/chatbot")
 
+# US-22: RETRIEVE CONVERSATION HISTORY
+@chatbot_bp.route("/history", methods=["GET"])
+def get_conversation_history():
+
+    conversation_history = session.get("conversation_history", [])
+
+    return jsonify({
+        "conversation_history": conversation_history
+    }), 200
 
 @chatbot_bp.route("/message", methods=["POST"])
 def process_message():
