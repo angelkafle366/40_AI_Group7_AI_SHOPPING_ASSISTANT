@@ -34,17 +34,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // DISPLAY A MESSAGE
-    function displayMessage(message, sender) {
+    function displayMessage(message, sender, saveToHistory = true) {
 
         const messageDiv = document.createElement("div");
         messageDiv.className = "message " + sender + "-message";
 
         if (sender === "bot") {
             // US-22: Save messages in the current conversation
-            currentConversation.push({
-            message: message,
-            sender: sender
-});
+            if (saveToHistory) {
+                currentConversation.push({
+                    message: message,
+                    sender: sender
+                });
+            }
+
             const avatar = document.createElement("div");
             avatar.className = "message-avatar";
             avatar.textContent = "K";
@@ -88,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
             chatMessages.innerHTML = "";
 
             conversation.forEach(function (item) {
-                displayMessage(item.message, item.sender);
+                displayMessage(item.message, item.sender, false);
             });
 
         });
