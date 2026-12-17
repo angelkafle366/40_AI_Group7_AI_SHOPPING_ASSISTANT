@@ -50,6 +50,40 @@ document.addEventListener("DOMContentLoaded", function () {
         );
     }
 
+    // US-22: Load conversation history from backend
+    async function loadServerConversationHistory() {
+        if (conversationHistory.length > 0 || currentConversation.length > 0) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/chatbot/history");
+            const data = await response.json();
+
+            if (data.conversation_history.length > 0) {
+                const previousConversation = [];
+
+                data.conversation_history.forEach(function (item) {
+                    previousConversation.push({
+                        message: item.user,
+                        sender: "user"
+                    });
+
+                    previousConversation.push({
+                        message: item.assistant,
+                        sender: "bot"
+                    });
+                });
+
+                conversationHistory.push(previousConversation);
+                saveConversationHistory();
+                displayConversationHistory();
+            }
+        } catch (error) {
+            console.error("Could not load conversation history:", error);
+        }
+    }
+
     // DISPLAY A MESSAGE
     function displayMessage(message, sender, saveToHistory = true) {
 
