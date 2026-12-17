@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, session
 from app.controllers.chatbotcontroller import ChatbotController
-
+import uuid
 
 chatbot_bp = Blueprint("chatbot", __name__, url_prefix="/api/chatbot")
 
@@ -13,33 +13,44 @@ def process_message():
     if not data or "message" not in data:
         return jsonify({"error": "Message is required"}), 400
 
+    message = data["message"]
+
+    if not isinstance(message, str) or not message.strip():
+        return jsonify({"error": "Message cannot be empty"}), 400
+
     last_product = session.get("last_product")
     preferences = session.get("preferences", [])
-
-    # US-22: Store conversation history
-    conversation_history = session.get("conversation_history", [])
-    conversation_history.append({
-        "user": data["message"]
-    })
-    session["conversation_history"] = conversation_history[-20:]
 
     shopper_id = session.get("shopper_id")
 
     if not shopper_id:
-        import uuid
         shopper_id = str(uuid.uuid4())
         session["shopper_id"] = shopper_id
 
+    # US-25: Get selected language
+    language = data.get("language", "en")
+
+    if language not in ["en", "ne"]:
+        language = "en"
+
     result = ChatbotController.process_message(
-    data["message"],
-    last_product=last_product,
-    shopper_id=shopper_id,
-    preferences=preferences,
-    language=data.get("language", "en")
-)
+        message,
+        last_product=last_product,
+        shopper_id=shopper_id,
+        preferences=preferences,
+        language=language
+    )
 
     if result is None:
         return jsonify({"error": "Message cannot be empty"}), 400
+
+    # US-22: Store conversation history
+    conversation_history = session.get("conversation_history", [])
+    conversation_history.append({
+        "user": message,
+        "assistant" : result["response"]
+    })
+    session["conversation_history"] = conversation_history[-20:]
 
     if result.get("last_product"):
         session["last_product"] = result["last_product"]
