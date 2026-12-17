@@ -5,6 +5,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const sendButton = document.getElementById("send-message-btn");
     const categoryOptions = document.getElementById("category-options");
     const featureOptions = document.getElementById("feature-options");
+    // US-25: Preferred Language
+    const languageSelect = document.getElementById("language-select");
+
+    let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
+
+    languageSelect.value = selectedLanguage;
+
+    languageSelect.addEventListener("change", function () {
+    selectedLanguage = languageSelect.value;
+    localStorage.setItem("kinzoLanguage", selectedLanguage);
+});
     const viewedProductIds = new Set();
 
     // DISPLAY A MESSAGE
@@ -82,7 +93,7 @@ function displayProductAvailability(product) {
 
             try {
                 const response = await fetch(
-                    /api/products/${product.id}/notify,
+                    `/api/products/${product.id}/notify`,
                     { method: "POST" }
                 );
 
