@@ -22,6 +22,16 @@ document.addEventListener("DOMContentLoaded", function () {
     localStorage.setItem("kinzoLanguage", selectedLanguage);
 });
     const viewedProductIds = new Set();
+    // US-22: Conversation History
+    const historyToggleButton = document.getElementById("history-toggle-btn");
+    const historyPanel = document.getElementById("conversation-history-panel");
+    const newConversationButton = document.getElementById("new-conversation-btn");
+    const conversationHistoryList = document.getElementById("conversation-history-list");
+
+    let conversationHistory = [];
+    let currentConversation = [];
+
+
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender) {
@@ -30,6 +40,11 @@ document.addEventListener("DOMContentLoaded", function () {
         messageDiv.className = "message " + sender + "-message";
 
         if (sender === "bot") {
+            // US-22: Save messages in the current conversation
+            currentConversation.push({
+            message: message,
+            sender: sender
+});
             const avatar = document.createElement("div");
             avatar.className = "message-avatar";
             avatar.textContent = "K";
