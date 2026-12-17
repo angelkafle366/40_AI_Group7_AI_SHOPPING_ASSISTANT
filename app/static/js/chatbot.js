@@ -100,6 +100,36 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 }
 
+   // US-22: TOGGLE CONVERSATION HISTORY
+   historyToggleButton.addEventListener("click", function () {
+
+        historyPanel.hidden = !historyPanel.hidden;
+
+        if (!historyPanel.hidden) {
+           displayConversationHistory();
+        }
+
+    });
+
+    // US-22: START A NEW CONVERSATION
+    newConversationButton.addEventListener("click", function () {
+
+        if (currentConversation.length > 0) {
+            conversationHistory.push([...currentConversation]);
+        }
+
+        currentConversation = [];
+
+        chatMessages.innerHTML = "";
+
+        displayMessage(
+            "Hello! Welcome to KINZO. How can I help you shop today?",
+            "bot"
+        );
+
+        displayConversationHistory();
+    });
+
    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
 function displayProductAvailability(product) {
 
