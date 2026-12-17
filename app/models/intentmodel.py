@@ -166,26 +166,26 @@ class IntentModel:
        ]):
             return "category"
 
-        # Product search
+
+        # Product Search - US-24
         elif any(phrase in text for phrase in [
-            "search",
-            "find",
-            "looking for",
-            "want to buy",
-            "show me",
-            "do you have",
-            "have you got",
-            "i am looking for",
-            "i'm looking for",
-            "i need a",
-            "i want a",
-            "looking to purchase",
-            "help me find",
-            "can you find",
-            "i am searching for"
+            "search", "find", "looking for",
+            "want to buy", "show me",
+            "do you have", "have you got",
+            "i am looking for", "i'm looking for",
+            "i need a", "i need an",
+            "i want a", "i want an",
+            "looking to purchase", "help me find",
+            "can you find", "i am searching for",
+            "i would like to buy", "i would like",
+            "get me", "i am interested in",
+            "i'm interested in"
         ]):
             return "search"
-        
+
         # Unknown intent
         else:
             return "unknown"
+
+
+        
