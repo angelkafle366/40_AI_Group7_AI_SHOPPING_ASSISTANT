@@ -14,6 +14,18 @@ def get_conversation_history():
         "conversation_history": conversation_history
     }), 200
 
+# US-22: START A NEW CONVERSATION
+@chatbot_bp.route("/new-conversation", methods=["POST"])
+def new_conversation():
+
+    session.pop("conversation_history", None)
+    session.pop("last_product", None)
+    session.pop("preferences", None)
+
+    return jsonify({
+        "message": "New conversation started successfully."
+    }), 200
+
 @chatbot_bp.route("/message", methods=["POST"])
 def process_message():
 
