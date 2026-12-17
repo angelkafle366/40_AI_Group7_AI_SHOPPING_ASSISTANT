@@ -65,6 +65,38 @@ document.addEventListener("DOMContentLoaded", function () {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
+    // US-22: DISPLAY PREVIOUS CONVERSATIONS
+    function displayConversationHistory() {
+
+    conversationHistoryList.innerHTML = "";
+
+    if (conversationHistory.length === 0) {
+        conversationHistoryList.innerHTML =
+            "<p>No previous conversations yet.</p>";
+        return;
+    }
+
+    conversationHistory.forEach(function (conversation, index) {
+
+        const historyButton = document.createElement("button");
+        historyButton.className = "history-item";
+        historyButton.textContent =
+            "Conversation " + (index + 1);
+
+        historyButton.addEventListener("click", function () {
+
+            chatMessages.innerHTML = "";
+
+            conversation.forEach(function (item) {
+                displayMessage(item.message, item.sender);
+            });
+
+        });
+
+        conversationHistoryList.appendChild(historyButton);
+    });
+}
+
    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
 function displayProductAvailability(product) {
 
