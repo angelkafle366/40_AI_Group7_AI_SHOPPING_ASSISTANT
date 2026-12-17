@@ -28,10 +28,27 @@ document.addEventListener("DOMContentLoaded", function () {
     const newConversationButton = document.getElementById("new-conversation-btn");
     const conversationHistoryList = document.getElementById("conversation-history-list");
 
-    let conversationHistory = [];
-    let currentConversation = [];
+    // US-22: Restore conversation history from browser storage
+    let conversationHistory = JSON.parse(
+        localStorage.getItem("kinzoConversationHistory") || "[]"
+    );
 
+    let currentConversation = JSON.parse(
+        localStorage.getItem("kinzoCurrentConversation") || "[]"
+    );
 
+    // Save conversation history to browser storage
+    function saveConversationHistory() {
+        localStorage.setItem(
+            "kinzoConversationHistory",
+            JSON.stringify(conversationHistory)
+        );
+
+        localStorage.setItem(
+            "kinzoCurrentConversation",
+            JSON.stringify(currentConversation)
+        );
+    }
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender, saveToHistory = true) {
