@@ -179,24 +179,32 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // US-22: START A NEW CONVERSATION
-    newConversationButton.addEventListener("click", function () {
+    newConversationButton.addEventListener("click", async function () {
 
-        if (currentConversation.length > 0) {
-            conversationHistory.push([...currentConversation]);
-        }
+    if (currentConversation.length > 0) {
+        conversationHistory.push([...currentConversation]);
+    }
 
-        currentConversation = [];
+    currentConversation = [];
 
-        chatMessages.innerHTML = "";
+    try {
+        await fetch("/api/chatbot/new-conversation", {
+            method: "POST"
+        });
+    } catch (error) {
+        console.error("Could not start a new conversation:", error);
+    }
 
-        displayMessage(
-            "Hello! Welcome to KINZO. How can I help you shop today?",
-            "bot"
-        );
+    chatMessages.innerHTML = "";
 
-        displayConversationHistory();
-        saveConversationHistory();
-    });
+    displayMessage(
+        "Hello! Welcome to KINZO. How can I help you shop today?",
+        "bot"
+    );
+
+    displayConversationHistory();
+    saveConversationHistory();
+});
 
    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
 function displayProductAvailability(product) {
