@@ -29,7 +29,6 @@ class IntentModel:
             "is it good",
             "is this good",
             "does this come in other colours",
-            "show me another one",
             "tell me about that",
         ]):
             return "product_info"
@@ -192,6 +191,21 @@ class IntentModel:
             "why this recommendation"
         ]):
             return "recommendation_explanation"
+
+        # US-19: Alternative Product Requests
+        elif any(phrase in text for phrase in [
+            "show me another one",
+            "show me alternatives",
+            "find an alternative",
+            "suggest an alternative",
+            "other available products",
+            "something similar",
+            "another similar product",
+            "what else is available",
+            "show me other options",
+            "alternative products"
+        ]):
+            return "alternative"
         
         # Product Recommendation - US-07, US-12, US-13
         elif any(phrase in text for phrase in [
