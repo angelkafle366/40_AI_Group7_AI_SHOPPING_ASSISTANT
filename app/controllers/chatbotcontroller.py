@@ -68,6 +68,7 @@ class ChatbotController:
                 last_product = product["name"]
 
         response = ""
+        product_details = None
 
         # US-25: Nepali language responses
         nepali_responses = {
@@ -507,6 +508,7 @@ class ChatbotController:
             "message": message,
             "intent": intent,
             "response": response,
+            "product": product_details,
             "last_product": last_product,
             "preferences": preferences
         }
