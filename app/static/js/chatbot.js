@@ -15,15 +15,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
 
-    if (languageSelect) {
-        languageSelect.value = selectedLanguage;
+    languageSelect.value = selectedLanguage;
 
-        languageSelect.addEventListener("change", function () {
-            selectedLanguage = languageSelect.value;
-            localStorage.setItem("kinzoLanguage", selectedLanguage);
-        });
-    }
-
+    languageSelect.addEventListener("change", function () {
+       selectedLanguage = languageSelect.value;
+       localStorage.setItem("kinzoLanguage", selectedLanguage);
+    });
+    const viewedProductIds = new Set();
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
@@ -93,14 +91,14 @@ document.addEventListener("DOMContentLoaded", function () {
         messageDiv.className = "message " + sender + "-message";
 
         // US-22: Save both shopper and bot messages
-    if (saveToHistory) {
-      currentConversation.push({
-        message: message,
-        sender: sender
-    });
+        if (saveToHistory) {
+          currentConversation.push({
+             message: message,
+             sender: sender
+          });
 
-    saveConversationHistory();
-}
+        saveConversationHistory();
+        }
         if (sender === "bot") {
 
             const avatar = document.createElement("div");
@@ -176,50 +174,62 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // US-22: TOGGLE CONVERSATION HISTORY
-    if (historyToggleButton && historyPanel && conversationHistoryList) {
 
-        historyToggleButton.addEventListener("click", function () {
-
-            historyPanel.hidden = !historyPanel.hidden;
-
-            if (!historyPanel.hidden) {
-                displayConversationHistory();
-            }
-
-        });
-
-    }
-
-    // US-22: START A NEW CONVERSATION
-    if (newConversationButton) {
-    newConversationButton.addEventListener("click", async function () {
-
+    // Save the current conversation before switching
     if (currentConversation.length > 0) {
         conversationHistory.push([...currentConversation]);
-    }
+        currentConversation = [];
 
-    currentConversation = [];
-
-    try {
-        await fetch("/api/chatbot/new-conversation", {
-            method: "POST"
-        });
-    } catch (error) {
-        console.error("Could not start a new conversation:", error);
+        saveConversationHistory();
+        displayConversationHistory();
     }
 
     chatMessages.innerHTML = "";
 
-    displayMessage(
+    conversation.forEach(function (item) {
+        displayMessage(item.message, item.sender, false);
+    });
+
+    conversationHistoryList.appendChild(historyButton);
+
+   // US-22: TOGGLE CONVERSATION HISTORY
+   historyToggleButton.addEventListener("click", function () {
+
+        historyPanel.hidden = !historyPanel.hidden;
+
+        if (!historyPanel.hidden) {
+           displayConversationHistory();
+        }
+
+    });
+
+    // US-22: START A NEW CONVERSATION
+    newConversationButton.addEventListener("click", async function () {
+
+      if (currentConversation.length > 0) {
+        conversationHistory.push([...currentConversation]);
+      }
+
+      currentConversation = [];
+
+      try {
+        await fetch("/api/chatbot/new-conversation", {
+            method: "POST"
+        });
+      } catch (error) {
+        console.error("Could not start a new conversation:", error);
+      }
+
+      chatMessages.innerHTML = "";
+
+      displayMessage(
         "Hello! Welcome to KINZO. How can I help you shop today?",
         "bot"
-    );
+      );
 
-            displayConversationHistory();
-            saveConversationHistory();
-        });
-    }
+      displayConversationHistory();
+      saveConversationHistory();
+    });
 
 // US-18: CHECK FOR RESTOCK NOTIFICATIONS
 async function checkRestockNotifications() {
@@ -330,17 +340,17 @@ function displayRecommendedProducts(products) {
 
     if (!products || products.length === 0) {
         displayMessage(
-            "I couldn't find any suitable recommendations right now.",
-            "bot"
+        "I couldn't find any suitable recommendations right now.",
+        "bot"
         );
-        return;
+    return;
     }
 
     products.forEach(function (product) {
         if (!viewedProductIds.has(product.id)) {
-    viewedProductIds.add(product.id);
-    recordProductInteraction(product.id, "view");
-}
+          viewedProductIds.add(product.id);
+          recordProductInteraction(product.id, "view");
+        }
 
         const card = document.createElement("div");
         card.className = "availability-card";
@@ -355,9 +365,9 @@ function displayRecommendedProducts(products) {
         stock.textContent = product.stock > 0
             ? "✓ In Stock"
             : "✕ Out of Stock";
-            if (product.stock <= 0) {
-    stock.classList.add("unavailable-message");
-}
+        if (product.stock <= 0) {
+            stock.classList.add("unavailable-message");
+        }
 
         const selectButton = document.createElement("button");
         selectButton.disabled = product.stock <= 0;
@@ -432,8 +442,8 @@ async function recordProductInteraction(productId, interactionType) {
         }
 
         if (interactionType === "like") {
-    displayMessage("Thanks! I've recorded your preference.", "bot");
-}
+           displayMessage("Thanks! I've recorded your preference.", "bot");
+        }
 
     } catch (error) {
         console.error("Interaction error:", error);
@@ -603,8 +613,8 @@ featureOptions.addEventListener("click", function (event) {
 });
 
 // US-21: Price Filter
-if (priceFilterButton && priceFilterInput) {
-    priceFilterButton.addEventListener("click", function () {
+priceFilterButton.addEventListener("click", function () {
+
     const maximumPrice = priceFilterInput.value.trim();
 
     if (!maximumPrice || Number(maximumPrice) < 0) {
@@ -612,19 +622,16 @@ if (priceFilterButton && priceFilterInput) {
         return;
     }
 
-        userMessage.value = "Show me products under " + maximumPrice;
-        sendMessage();
-    });
-}
+    userMessage.value = "Show me products under " + maximumPrice;
+    sendMessage();
+});
 
 // US-21: Stock Filter
-if (stockFilterButton) {
-    stockFilterButton.addEventListener("click", function () {
+stockFilterButton.addEventListener("click", function () {
 
-        userMessage.value = "Show me available products";
-        sendMessage();
-    });
-}
+    userMessage.value = "Show me available products";
+    sendMessage();
+});
 
 // HANDLE TEXT MESSAGE
 async function sendMessage() {
@@ -683,7 +690,7 @@ async function sendMessage() {
     finally {
         sendButton.disabled = false;
         sendButton.textContent = "Send";
-}
+    }
 }
 displayRecommendationOptions();
 loadServerConversationHistory();
@@ -704,3 +711,5 @@ setInterval(function () {
             sendMessage();
         }         
     });
+
+});
