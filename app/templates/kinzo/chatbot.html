@@ -13,52 +13,53 @@
 
     <div class="chatbot-container">
 
-        <!-- CHATBOT HEADER -->
+        <!- CHATBOT HEADERss ->
         <header class="chatbot-header">
             <div class="brand">
                 <div class="brand-logo">K</div>
                 <div>
-                    <h2>KINZO</h2>
-                    <p>Your AI Shopping Assistant</p>
+                    <h2>KINZO </h2>
+                    <p>Your's AI Shopping Assistant</p>
                 </div>
             </div>
 
             <span class="online-status">● Online</span>
-
-            <!-- US-25: Preferred Language -->
-            <div class="language-selector">
-                <label for="language-select">Language:</label>
-
-                <select id="language-select">
-                    <option value="en">English</option>
-                    <option value="ne">नेपाली (Nepali)</option>
-                </select>
-            </div>
-
         </header>
 
-        <!-- US-22: Conversation History -->
-        <div class="conversation-history">
+        <!-- US-25: Preferred Language -->
+        <div class="language-selector">
 
-            <button id="history-toggle-btn" class="history-toggle-btn">
-                Conversation History
-            </button>
+            <label for="language-select">Language:</label>
 
-            <div id="conversation-history-panel" class="history-panel" hidden>
-
-                <h3>Previous Conversations</h3>
-
-                <button id="new-conversation-btn" class="history-toggle-btn">
-                    + New Conversation
-                </button>
-
-                <div id="conversation-history-list">
-                    <p>No previous conversations yet.</p>
-                </div>
-
-            </div>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="ne">नेपाली (Nepali)</option>
+            </select>
 
         </div>
+
+    <!-- US-22: Conversation History -->
+<div class="conversation-history">
+
+    <button id="history-toggle-btn" class="history-toggle-btn">
+        Conversation History
+    </button>
+
+    <div id="conversation-history-panel" class="history-panel" hidden>
+
+        <h3>Previous Conversations</h3>
+
+        <button id="new-conversation-btn" class="history-toggle-btn">
+            + New Conversation
+        </button>
+
+        <div id="conversation-history-list">
+            <p>No previous conversations yet.</p>
+        </div>
+
+    </div>
+
+</div>   
 
         <!-- CHAT MESSAGES -->
         <main class="chatbot-messages" id="chat-messages">
@@ -67,9 +68,7 @@
                 <div class="message-avatar">K</div>
 
                 <div class="message-content">
-                    <p id="welcome-message">
-                        Hello! Welcome to KINZO. How can I help you shop today?
-                    </p>
+                    <p>Hello! Welcome to KINZO. How can I help you shop today?</p>
                 </div>
             </div>
 
@@ -126,26 +125,26 @@
     </div>
 
     <!-- US-21: PRODUCT FILTERS -->
-    <div class="filter-section">
+            <div class="filter-section">
 
-        <p class="filter-heading">Filter Products</p>
+                <p class="filter-heading">Filter Products</p>
 
-        <input
-            type="number"
-            id="filter-price"
-            placeholder="Enter maximum price (NPR)"
-            min="0"
-        >
+                <input
+                    type="number"
+                    id="filter-price"
+                    placeholder="Enter maximum price (NPR)"
+                    min="0"
+                >
 
-        <button id="filter-price-btn">
-            Apply Price Filter
-        </button>
+                <button id="filter-price-btn">
+                    Apply Price Filter
+                </button>
 
-        <button id="filter-stock-btn">
-            Show In-Stock Products
-        </button>
+                <button id="filter-stock-btn">
+                    Show In-Stock Products
+                </button>
 
-    </div>
+            </div>
 
         </main>
 

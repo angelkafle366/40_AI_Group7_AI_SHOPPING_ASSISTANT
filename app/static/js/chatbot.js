@@ -3,129 +3,156 @@ document.addEventListener("DOMContentLoaded", function () {
     const chatMessages = document.getElementById("chat-messages");
     const userMessage = document.getElementById("user-message");
     const sendButton = document.getElementById("send-message-btn");
-    // Check required chatbot elements
-    if (!chatMessages || !userMessage || !sendButton) {
-        console.error("Required chatbot elements are missing.");
-        return;
-    }
     const categoryOptions = document.getElementById("category-options");
     const featureOptions = document.getElementById("feature-options");
-    // US-21: Product Filters
     const priceFilterButton = document.getElementById("filter-price-btn");
     const stockFilterButton = document.getElementById("filter-stock-btn");
     const priceFilterInput = document.getElementById("filter-price");
 
-    // US-25: Preferred Language
-    const languageSelect = document.getElementById("language-select");
-    const viewedProductIds = new Set();
-
-    let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
-
-    // US-25: Update welcome message based on selected language
-    const welcomeMessage = document.getElementById("welcome-message");
-
-    function updateWelcomeMessage() {
-      if (!welcomeMessage) return;
-
-      welcomeMessage.textContent = selectedLanguage === "ne"
-        ? "नमस्ते! KINZO मा स्वागत छ। आज म तपाईंलाई कसरी सहयोग गर्न सक्छु?"
-        : "Hello! Welcome to KINZO. How can I help you shop today?";
-}
-
-updateWelcomeMessage();
-
-if (languageSelect) {
-    languageSelect.value = selectedLanguage;
-
-    languageSelect.addEventListener("change", function () {
-        selectedLanguage = languageSelect.value;
-        localStorage.setItem("kinzoLanguage", selectedLanguage);
-
-        updateWelcomeMessage();
-        });
-    }
-    
-
-    
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
-    const newConversationButton = document.getElementById("new-conversation-btn");
     const conversationHistoryList = document.getElementById("conversation-history-list");
+    const newConversationButton = document.getElementById("new-conversation-btn");
 
-    // US-22: Restore conversation history from browser storage
-    let conversationHistory = JSON.parse(
-        localStorage.getItem("kinzoConversationHistory") || "[]"
-    );
+    // US-25: Preferred Language
+    const languageSelect = document.getElementById("language-select");
 
-    let currentConversation = JSON.parse(
-        localStorage.getItem("kinzoCurrentConversation") || "[]"
-    );
+    // US-22: Store previous conversations
+    const conversationHistory = [];
+    const initialChatContent = chatMessages.innerHTML;
+    let currentConversation = [];
+    const viewedProductIds = new Set();
 
-    // Save conversation history to browser storage
-    function saveConversationHistory() {
-        localStorage.setItem(
-            "kinzoConversationHistory",
-            JSON.stringify(conversationHistory)
-        );
+    // US-25: Save selected language
+    let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
 
-        localStorage.setItem(
-            "kinzoCurrentConversation",
-            JSON.stringify(currentConversation)
-        );
+    languageSelect.value = selectedLanguage;
+
+    languageSelect.addEventListener("change", function () {
+
+         selectedLanguage = languageSelect.value;
+
+         localStorage.setItem("kinzoLanguage", selectedLanguage);
+
+    });
+
+ // US-22: Open and Close Conversation History
+historyToggleButton.addEventListener("click", function () {
+
+    displayConversationHistory();
+
+    historyPanel.hidden = !historyPanel.hidden;
+
+});
+
+// US-22: Start a New Conversation
+newConversationButton.addEventListener("click", function () {
+
+    if (currentConversation.length > 0) {
+        conversationHistory.push({
+            messages: [...currentConversation],
+            title: currentConversation.find(
+                item => item.sender === "user"
+            )?.message || "New Conversation"
+        });
     }
 
-    // US-22: Load conversation history from backend
-    async function loadServerConversationHistory() {
-        if (conversationHistory.length > 0 || currentConversation.length > 0) {
+    currentConversation = [];
+    chatMessages.innerHTML = initialChatContent;
+
+    displayRecommendationOptions();
+
+    displayConversationHistory();
+
+    historyPanel.hidden = true;
+
+});
+
+// US-22: Display Previous Conversations
+function displayConversationHistory() {
+
+    conversationHistoryList.innerHTML = "";
+
+    if (conversationHistory.length === 0) {
+        conversationHistoryList.textContent = "No previous conversations yet.";
+        return;
+    }
+
+    conversationHistory.forEach(function (conversation, index) {
+
+        const button = document.createElement("button");
+
+        button.textContent = conversation.title;
+        button.className = "history-toggle-btn";
+
+        button.addEventListener("click", function () {
+
+           chatMessages.innerHTML = initialChatContent;
+           currentConversation = [...conversation.messages];
+
+           conversation.messages.forEach(function (item) {
+
+    const messageDiv = document.createElement("div");
+    messageDiv.className = "message " + item.sender + "-message";
+
+    if (item.sender === "bot") {
+        const avatar = document.createElement("div");
+        avatar.className = "message-avatar";
+        avatar.textContent = "K";
+        messageDiv.appendChild(avatar);
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item.message;
+
+    content.appendChild(paragraph);
+    messageDiv.appendChild(content);
+    chatMessages.appendChild(messageDiv);
+
+});
+
+            displayRecommendationOptions();
+
+            historyPanel.hidden = true;
+        });
+
+        conversationHistoryList.appendChild(button);
+
+    });
+}
+    // US-21: Price Filter
+    priceFilterButton.addEventListener("click", function () {
+
+        const maximumPrice = priceFilterInput.value.trim();
+
+        if (!maximumPrice || Number(maximumPrice) < 0) {
+            displayMessage("Please enter a valid maximum price.", "bot");
             return;
         }
 
-        try {
-            const response = await fetch("/api/chatbot/history");
-            const data = await response.json();
+        userMessage.value = "Show me products under " + maximumPrice;
+        sendMessage();
+    });
 
-            if (data.conversation_history.length > 0) {
-                const previousConversation = [];
 
-                data.conversation_history.forEach(function (item) {
-                    previousConversation.push({
-                        message: item.user,
-                        sender: "user"
-                    });
+    // US-21: Stock Filter
+    stockFilterButton.addEventListener("click", function () {
 
-                    previousConversation.push({
-                        message: item.assistant,
-                        sender: "bot"
-                    });
-                });
-
-                conversationHistory.push(previousConversation);
-                saveConversationHistory();
-                displayConversationHistory();
-            }
-        } catch (error) {
-            console.error("Could not load conversation history:", error);
-        }
-    }
+         userMessage.value = "Show me available products";
+         sendMessage();
+    });
 
     // DISPLAY A MESSAGE
-    function displayMessage(message, sender, saveToHistory = true) {
+    function displayMessage(message, sender) {
 
         const messageDiv = document.createElement("div");
         messageDiv.className = "message " + sender + "-message";
 
-        // US-22: Save both shopper and bot messages
-        if (saveToHistory) {
-          currentConversation.push({
-             message: message,
-             sender: sender
-          });
-
-        saveConversationHistory();
-        }
         if (sender === "bot") {
-
             const avatar = document.createElement("div");
             avatar.className = "message-avatar";
             avatar.textContent = "K";
@@ -143,143 +170,17 @@ if (languageSelect) {
 
         chatMessages.appendChild(messageDiv);
 
+        // US-22: Save messages in the current conversation
+        currentConversation.push({
+             message: message,
+             sender: sender
+        });
+
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
-    // Clear messages and product cards without removing shopping controls
-function clearChatMessages() {
-    chatMessages.querySelectorAll(
-        ".message, .availability-card"
-    ).forEach(function (element) {
-        element.remove();
-    });
-}
 
-
-    
-    // US-22: DISPLAY PREVIOUS CONVERSATIONS
-    function displayConversationHistory() {
-
-        if (!conversationHistoryList) return;
-
-        conversationHistoryList.innerHTML = "";
-
-        if (conversationHistory.length === 0) {
-            conversationHistoryList.innerHTML =
-                "<p>No previous conversations yet.</p>";
-            return;
-        }
-
-        conversationHistory.forEach(function (conversation, index) {
-
-            const historyButton = document.createElement("button");
-            historyButton.className = "history-item";
-            historyButton.textContent =
-                "Conversation " + (index + 1);
-
-            historyButton.addEventListener("click", function () {
-
-                // Do not switch if the selected conversation is already active
-                if (conversationHistory[index] === undefined) {
-                    return;
-                }
-                
-                // Remove selected conversation from archived history
-                const selectedConversation =
-                    conversationHistory.splice(index, 1)[0];
-
-                // Archive the current conversation
-                if (currentConversation.length > 0) {
-                    conversationHistory.push([...currentConversation]);
-                }
-
-                // Activate selected conversation
-                currentConversation = [...selectedConversation];
-
-                // Display selected messages
-                // Display selected messages
-               clearChatMessages();
-
-               currentConversation.forEach(function (item) {
-                displayMessage(item.message, item.sender, false);
-               });
-                saveConversationHistory();
-                displayConversationHistory();
-            });
-
-            conversationHistoryList.appendChild(historyButton);
-        });
-    }
-
-    // US-22: TOGGLE CONVERSATION HISTORY
-    if (historyToggleButton && historyPanel) {
-
-        historyToggleButton.addEventListener("click", function () {
-
-            historyPanel.hidden = !historyPanel.hidden;
-
-            if (!historyPanel.hidden) {
-                displayConversationHistory();
-            }
-
-        });
-
-    }
-
-    // US-22: START A NEW CONVERSATION
-    if (newConversationButton) {
-
-        newConversationButton.addEventListener("click", async function () {
-
-      if (currentConversation.length > 0) {
-        conversationHistory.push([...currentConversation]);
-      }
-
-      currentConversation = [];
-      saveConversationHistory();
-
-      try {
-        await fetch("/api/chatbot/new-conversation", {
-            method: "POST"
-        });
-      } catch (error) {
-        console.error("Could not start a new conversation:", error);
-      }
-
-      clearChatMessages();
-
-      displayMessage(
-        selectedLanguage === "ne"
-        ? "नमस्ते! KINZO मा स्वागत छ। आज म तपाईंलाई कसरी सहयोग गर्न सक्छु?"
-        : "Hello! Welcome to KINZO. How can I help you shop today?",
-    "bot"
-    );
-
-            displayConversationHistory();
-            saveConversationHistory();
-        });
-    
-    }
-
-// US-18: CHECK FOR RESTOCK NOTIFICATIONS
-async function checkRestockNotifications() {
-
-    try {
-        const response = await fetch("/api/products/notifications");
-        const data = await response.json();
-
-        if (!response.ok) return;
-
-        data.notifications.forEach(function (notification) {
-            displayMessage(notification.message, "bot");
-        });
-
-    } catch (error) {
-        console.error("Could not retrieve restock notifications:", error);
-    }
-}
-
-   // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
-function displayProductAvailability(product) {
+    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
+    function displayProductAvailability(product) {
 
     const card = document.createElement("div");
     card.className = "availability-card";
@@ -295,11 +196,6 @@ function displayProductAvailability(product) {
     const quantity = document.createElement("p");
     quantity.className = "availability-quantity";
 
-    card.appendChild(title);
-    card.appendChild(price);
-    card.appendChild(status);
-    card.appendChild(quantity);
-
     if (product.stock > 0) {
 
         status.textContent = "✓ In Stock";
@@ -312,42 +208,41 @@ function displayProductAvailability(product) {
         status.textContent = "✕ Out of Stock";
         status.className = "availability-status out-of-stock";
 
-        quantity.textContent =
-            "Sorry! This product is currently unavailable.";
-
+        quantity.textContent = "Sorry! This product is currently unavailable.";
         quantity.classList.add("unavailable-message");
-
-        // US-18: Restock Notification
-        const notifyButton = document.createElement("button");
+    }
+    const notifyButton = document.createElement("button");
         notifyButton.textContent = "Notify Me";
         notifyButton.className = "notify-button";
 
-        notifyButton.addEventListener("click", async function () {
+       notifyButton.addEventListener("click", async function () {
 
-            try {
-                const response = await fetch(
-                    `/api/products/${product.id}/notify`,
-                    { method: "POST" }
-                );
-
-                const data = await response.json();
-
-                displayMessage(
-                    data.message || data.error,
-                    "bot"
-                );
-
-            } catch (error) {
-                console.error("Restock notification error:", error);
-                displayMessage(
-                    "Unable to register your notification request.",
-                    "bot"
-                );
+    try {
+        const response = await fetch(
+            `/api/products/${product.id}/notify`,
+            {
+                method: "POST"
             }
-        });
+        );
 
-         // US-19: Alternative Products
-        const alternativeButton = document.createElement("button");
+        const data = await response.json();
+
+        displayMessage(
+            data.message || data.error,
+            "bot"
+        );
+
+    } catch (error) {
+        console.error("Restock notification error:", error);
+
+        displayMessage(
+            "Unable to register your notification request.",
+            "bot"
+        );
+    }
+});
+        card.appendChild(notifyButton);
+    const alternativeButton = document.createElement("button");
         alternativeButton.textContent = "Find Alternatives";
         alternativeButton.className = "alternative-button";
 
@@ -355,31 +250,47 @@ function displayProductAvailability(product) {
             showSimilarProducts(product.id);
         });
 
-        card.appendChild(notifyButton);
         card.appendChild(alternativeButton);
-    }
+
+    card.appendChild(title);
+    card.appendChild(price);
+    card.appendChild(status);
+    card.appendChild(quantity);
 
     chatMessages.appendChild(card);
+
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-         
+    categoryOptions.addEventListener("click", function (event) {
+
+    if (!event.target.classList.contains("category-btn")) {
+        return;
+    }
+
+    const selectedCategory = event.target.dataset.category;
+
+    userMessage.value = "Show me " + selectedCategory + " products";
+
+    sendMessage();
+});
+
 // SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
 function displayRecommendedProducts(products) {
 
     if (!products || products.length === 0) {
         displayMessage(
-        "I couldn't find any suitable recommendations right now.",
-        "bot"
+            "I couldn't find any suitable recommendations right now.",
+            "bot"
         );
-    return;
+        return;
     }
 
     products.forEach(function (product) {
         if (!viewedProductIds.has(product.id)) {
-          viewedProductIds.add(product.id);
-          recordProductInteraction(product.id, "view");
-        }
+    viewedProductIds.add(product.id);
+    recordProductInteraction(product.id, "view");
+}
 
         const card = document.createElement("div");
         card.className = "availability-card";
@@ -394,9 +305,9 @@ function displayRecommendedProducts(products) {
         stock.textContent = product.stock > 0
             ? "✓ In Stock"
             : "✕ Out of Stock";
-        if (product.stock <= 0) {
-            stock.classList.add("unavailable-message");
-        }
+            if (product.stock <= 0) {
+    stock.classList.add("unavailable-message");
+}
 
         const selectButton = document.createElement("button");
         selectButton.disabled = product.stock <= 0;
@@ -471,8 +382,8 @@ async function recordProductInteraction(productId, interactionType) {
         }
 
         if (interactionType === "like") {
-           displayMessage("Thanks! I've recorded your preference.", "bot");
-        }
+    displayMessage("Thanks! I've recorded your preference.", "bot");
+}
 
     } catch (error) {
         console.error("Interaction error:", error);
@@ -630,74 +541,16 @@ function displayRecommendationOptions() {
     chatMessages.appendChild(section);
 }
 // US-07: HANDLE FEATURE SELECTION
-if (featureOptions) {
+featureOptions.addEventListener("click", function (event) {
 
-    featureOptions.addEventListener("click", function (event) {
+    if (!event.target.classList.contains("feature-btn")) return;
 
-        if (!event.target.classList.contains("feature-btn")) return;
+    const selectedFeature = event.target.dataset.feature;
 
-        const selectedFeature = event.target.dataset.feature;
+    userMessage.value = "Recommend products with " + selectedFeature;
+    sendMessage();
 
-        userMessage.value = "Recommend products with " + selectedFeature;
-        sendMessage();
-
-    });
-
-}
-
-// US-02: HANDLE CATEGORY SELECTION
-if (categoryOptions) {
-
-    categoryOptions.addEventListener("click", function (event) {
-
-        const button = event.target.closest(".category-btn");
-
-        if (!button) return;
-
-        const category = button.dataset.category;
-
-        userMessage.value = "Show me products in " + category;
-
-        sendMessage();
-
-    });
-
-}
-
-// US-21: Price Filter
-if (priceFilterButton && priceFilterInput) {
-
-    priceFilterButton.addEventListener("click", function () {
-
-        const maximumPrice = priceFilterInput.value.trim();
-
-        if (
-            maximumPrice === "" ||
-            !Number.isFinite(Number(maximumPrice)) ||
-            Number(maximumPrice) < 0
-        ) {
-            displayMessage("Please enter a valid maximum price.", "bot");
-            return;
-        }
-
-        userMessage.value = "Show me products under " + maximumPrice;
-        sendMessage();
-
-    });
-
-}
-
-// US-21: Stock Filter
-if (stockFilterButton) {
-
-    stockFilterButton.addEventListener("click", function () {
-
-        userMessage.value = "Show me available products";
-        sendMessage();
-
-    });
-
-}
+});
 
 // HANDLE TEXT MESSAGE
 async function sendMessage() {
@@ -721,6 +574,7 @@ async function sendMessage() {
             headers: {
                 "Content-Type": "application/json"
             },
+            
             body: JSON.stringify({
                 message: message,
                 language: selectedLanguage
@@ -739,11 +593,6 @@ async function sendMessage() {
 
         displayMessage(data.response, "bot");
 
-        // US-18: Display product availability details
-        if (data.product) {
-           displayProductAvailability(data.product);
-}
-
     } catch (error) {
 
         displayMessage(
@@ -756,30 +605,9 @@ async function sendMessage() {
     finally {
         sendButton.disabled = false;
         sendButton.textContent = "Send";
-    }
 }
-
-// US-22: Restore the current conversation on page refresh
-if (currentConversation.length > 0) {
-
-    clearChatMessages();
-
-    currentConversation.forEach(function (item) {
-        displayMessage(item.message, item.sender, false);
-    });
-
 }
-
 displayRecommendationOptions();
-loadServerConversationHistory();
-
-// US-18: Automatically check for restock notifications
-checkRestockNotifications();
-
-setInterval(function () {
-    checkRestockNotifications();
-}, 10000);
-
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
@@ -788,7 +616,7 @@ setInterval(function () {
 
         if (event.key === "Enter") {
             sendMessage();
-        }         
+        }
     });
 
 });

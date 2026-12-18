@@ -302,3 +302,259 @@ body {
     color: white;
 }
 
+/* US-18: Restock Notification Button */
+.notify-button {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.notify-button:hover {
+    background-color: #203d70;
+}
+
+/* US-19: Alternative Products Button */
+.alternative-button {
+    background-color: #ffffff;
+    color: #142b52;
+    border: 1px solid #142b52;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.alternative-button:hover {
+    background-color: #eaf0fa;
+}
+
+/* US-21: Product Filters */
+.filter-section {
+    padding: 15px;
+    margin: 10px;
+    background-color: #f4f6fa;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-heading {
+    color: #142b52;
+    font-weight: bold;
+    margin: 0;
+}
+
+.filter-section input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.filter-section button {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-section button:hover {
+    background-color: #203d70;
+}
+
+/* US-22: Conversation History */
+
+.conversation-history {
+    padding: 10px 15px;
+    background-color: #f4f6fa;
+}
+
+.history-toggle-btn {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+
+.history-toggle-btn:hover {
+    background-color: #203d70;
+}
+
+.history-panel {
+    background-color: white;
+    border: 1px solid #dce2ed;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 8px;
+}
+
+.history-panel h3 {
+    color: #142b52;
+    margin-top: 0;
+}
+
+#conversation-history-list p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* US-25: Preferred Language */
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background-color: #f4f6fa;
+}
+
+.language-selector label {
+    color: #142b52;
+    font-weight: bold;
+}
+
+.language-selector select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    color: #142b52;
+    background-color: white;
+    cursor: pointer;
+}
+
+/* US-18: Notify Me Button */
+.notify-button {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.notify-button:hover {
+    background-color: #203d70;
+}
+
+/* US-19: Alternative Products Button */
+.alternative-button {
+    background-color: white;
+    color: #142b52;
+    border: 1px solid #142b52;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.alternative-button:hover {
+    background-color: #eaf0fa;
+}
+
+/* US-21: Product Filters */
+.filter-section {
+    padding: 15px;
+    margin: 10px;
+    background-color: #f4f6fa;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-heading {
+    color: #142b52;
+    font-weight: bold;
+    margin: 0;
+}
+
+.filter-section input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.filter-section button {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-section button:hover {
+    background-color: #203d70;
+}
+
+/* US-25: Language Selector */
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+
+.language-selector select {
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+}
+
+/* US-22: Conversation History */
+
+.conversation-history {
+    padding: 10px;
+    background-color: #f4f6fa;
+}
+
+.history-toggle-btn {
+    background-color: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.history-toggle-btn:hover {
+    background-color: #203d70;
+}
+
+.history-panel {
+    padding: 15px;
+    margin-top: 10px;
+    background-color: white;
+    border: 1px solid #dce2ec;
+    border-radius: 8px;
+}
+
+.history-panel h3 {
+    color: #142b52;
+}
+
+#conversation-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    padding: 10px;
+    text-align: left;
+    background-color: #eaf0fa;
+    color: #142b52;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
