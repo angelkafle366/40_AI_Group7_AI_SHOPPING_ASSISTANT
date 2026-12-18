@@ -359,6 +359,38 @@ class ChatbotController:
             else:
                 response = "Sorry! No products match your selected filters."
 
+        # US-19: Recommend Alternative Products
+        elif intent == "alternative":
+
+            if product:
+                alternatives = (
+                    RecommendationController.recommend_similar_products(
+                        product["id"]
+                    )
+                )
+
+                if alternatives:
+                    alternative_names = ", ".join(
+                        f"{item['name']} (NPR {item['price']})"
+                        for item in alternatives
+                    )
+
+                    response = (
+                        f"Here are some available alternatives to "
+                        f"{product['name']}: {alternative_names}."
+                    )
+
+                else:
+                    response = (
+                        f"Sorry! I couldn't find available alternatives "
+                        f"to {product['name']}."
+                    )
+
+            else:
+                response = (
+                    "Which product would you like me to find alternatives for?"
+                )
+                
         elif intent == "availability":
 
             if product:
