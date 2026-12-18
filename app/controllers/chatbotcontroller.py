@@ -69,24 +69,27 @@ class ChatbotController:
 
         response = ""
         product_details = None
+        alternatives = []
+        alternative_names = ""
 
         # US-25: Nepali language responses
         nepali_responses = {
             "greeting": "नमस्ते! KINZO मा स्वागत छ। म तपाईंलाई किनमेलमा कसरी मद्दत गर्न सक्छु?",
             "support": "अवश्य! तपाईंलाई के समस्या परेको छ? कृपया बताउनुहोस्।",
-            "price": "यस उत्पादनको मूल्य NPR हो।",
-            "availability": "माफ गर्नुहोस्! कृपया उत्पादनको उपलब्धता जाँच गर्नुहोस्।",
-            "product_info": "यहाँ उत्पादनको थप जानकारी छ।",
-            "features": "यस उत्पादनका विशेषताहरू यहाँ छन्।",
-            "recommendation": "तपाईंका लागि उपलब्ध उत्पादनहरू यी हुन्।",
-            "search": "मैले तपाईंका लागि यी उत्पादनहरू फेला पारेँ।",
-            "comparison": "यहाँ उत्पादनहरूको तुलना छ।",
-            "filter": "तपाईंको छनोटअनुसारका उत्पादनहरू यी हुन्।",
-            "category": "कृपया आफूलाई मनपर्ने उत्पादनको श्रेणी छान्नुहोस्।",
-            "recommendation_explanation": "मैले यो उत्पादन किन सिफारिस गरेँ भन्ने जानकारी यहाँ छ।",
+            "price": "कुन उत्पादनको मूल्य जान्न चाहनुहुन्छ?",
+            "availability": "कुन उत्पादनको उपलब्धता जाँच गर्न चाहनुहुन्छ?",
+            "product_info": "कुन उत्पादनको बारेमा थप जानकारी चाहनुहुन्छ?",
+            "features": "कुन उत्पादनका विशेषताहरू जान्न चाहनुहुन्छ?",
+            "recommendation": "म तपाईंका लागि उपलब्ध उत्पादनहरू सिफारिस गर्न सक्छु।",
+            "search": "म तपाईंका लागि उत्पादन खोज्न सक्छु।",
+            "comparison": "कुन दुई उत्पादनको तुलना गर्न चाहनुहुन्छ?",
+            "filter": "कृपया आफ्नो मूल्य सीमा वा उपलब्धताको अवस्था बताउनुहोस्।",
+            "category": "तपाईं कुन उत्पादन श्रेणी खोज्दै हुनुहुन्छ?",
+            "recommendation_explanation": "तपाईं कुन उत्पादनको सिफारिसको कारण जान्न चाहनुहुन्छ?",
+            "alternative": "कुन उत्पादनका विकल्पहरू खोज्न चाहनुहुन्छ?",
             "unknown": "माफ गर्नुहोस्, मैले तपाईंको अनुरोध बुझ्न सकिनँ। कृपया अर्को तरिकाले सोध्नुहोस्।"
         }
-
+        
         if intent == "greeting":
             response = "Hello! Welcome to KINZO. How can I help you shop today?"
 
@@ -453,10 +456,16 @@ class ChatbotController:
                 "I can help you explore our available categories."
             )
 
-       # US-25: Apply selected language
+        # US-25: Apply selected language
         if language == "ne":
 
-            if intent == "price" and product:
+            if intent == "greeting":
+                response = nepali_responses["greeting"]
+
+            elif intent == "support":
+                response = nepali_responses["support"]
+
+            elif intent == "price" and product:
                 response = (
                     f"{product['name']} को मूल्य "
                     f"NPR {product['price']} हो।"
@@ -468,7 +477,6 @@ class ChatbotController:
                         f"{product['name']} उपलब्ध छ। "
                         f"स्टकमा {product['stock']} वटा छन्।"
                     )
-
                 else:
                     response = (
                         f"माफ गर्नुहोस्! {product['name']} "
@@ -487,23 +495,113 @@ class ChatbotController:
                         "कुनै उपलब्ध विकल्पहरू फेला परेनन्।"
                     )
                 else:
-                    response = "कुन उत्पादनको विकल्प खोज्न चाहनुहुन्छ?"
+                    response = nepali_responses["alternative"]
 
             elif intent == "features" and product:
                 features = ", ".join(product.get("features", []))
                 response = (
-                    f"{product['name']} का विशेषताहरू: {features} हुन्।"
+                    f"{product['name']} का विशेषताहरू: "
+                    f"{features} हुन्।"
                 )
 
             elif intent == "product_info" and product:
                 response = (
                     f"{product['name']}: {product['description']} "
-                    f"मूल्य NPR {product['price']} हो।"
+                    f"मूल्य NPR {product['price']} हो। "
+                    f"विशेषताहरू: "
+                    f"{', '.join(product.get('features', []))}।"
                 )
 
-            else:
-                response = nepali_responses.get(intent, response)
+            elif intent == "recommendation":
+                available_products = [
+                    item for item in ProductModel.get_all_products()
+                    if item["stock"] > 0
+                ]
 
+                if preferences:
+                    available_products = [
+                        item for item in available_products
+                        if all(
+                            preference in [
+                                feature.lower()
+                                for feature in item.get("features", [])
+                            ]
+                            for preference in preferences
+                        )
+                    ]
+
+                if available_products:
+                    names = ", ".join(
+                        f"{item['name']} (NPR {item['price']})"
+                        for item in available_products
+                    )
+                    response = f"तपाईंका लागि यी उत्पादनहरू उपलब्ध छन्: {names}।"
+                else:
+                    response = "माफ गर्नुहोस्! मिल्दो उपलब्ध उत्पादन भेटिएन।"
+
+            elif intent == "search":
+                products = ProductModel.search_products(message)
+                available_products = [
+                    item for item in products if item["stock"] > 0
+                ]
+
+                if available_products:
+                    names = ", ".join(
+                        f"{item['name']} (NPR {item['price']})"
+                        for item in available_products
+                    )
+                    response = f"मैले तपाईंका लागि यी उत्पादनहरू फेला पारेँ: {names}।"
+            elif products:
+                response = "मिल्दो उत्पादन फेला पर्यो, तर हाल स्टकमा छैन।"
+            else:
+                response = "माफ गर्नुहोस्! मिल्दो उत्पादन फेला परेन।"
+
+        elif intent == "comparison":
+            if len(products) >= 2:
+                first = products[0]
+                second = products[1]
+                response = (
+                    f"उत्पादनहरूको तुलना:\n"
+                    f"{first['name']}: NPR {first['price']}, "
+                    f"स्टक: {first['stock']}।\n"
+                    f"{second['name']}: NPR {second['price']}, "
+                    f"स्टक: {second['stock']}।"
+                )
+            else:
+                response = nepali_responses["comparison"]
+
+        elif intent == "filter":
+            if filtered_products:
+                names = ", ".join(
+                    f"{item['name']} (NPR {item['price']})"
+                    for item in filtered_products
+                )
+                response = f"तपाईंको छनोटअनुसारका उत्पादनहरू: {names}।"
+            else:
+                response = "माफ गर्नुहोस्! तपाईंको छनोटअनुसार उत्पादन भेटिएन।"
+
+        elif intent == "category":
+            if category:
+                if products:
+                    names = ", ".join(
+                        item["name"] for item in products
+                    )
+                    response = f"{category} श्रेणीका उत्पादनहरू: {names}।"
+                else:
+                    response = f"{category} श्रेणीमा हाल उत्पादन छैन।"
+            else:
+                response = nepali_responses["category"]
+
+        elif intent == "recommendation_explanation":
+            response = (
+                f"{product['name']} तपाईंका प्राथमिकतासँग "
+                "मेल खाने भएकाले सिफारिस गरिएको हो।"
+                if product else nepali_responses["recommendation_explanation"]
+            )
+
+        else:
+            response = nepali_responses.get(intent, nepali_responses["unknown"])
+        
         return {
             "message": message,
             "intent": intent,
