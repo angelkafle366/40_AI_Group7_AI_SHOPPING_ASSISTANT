@@ -67,6 +67,10 @@ def process_message():
 
     # US-22: Store conversation history
     conversation_history = session.get("conversation_history", [])
+
+    if not isinstance(conversation_history, list):
+        conversation_history = []
+        
     conversation_history.append({
         "user": message,
         "assistant" : result["response"]
