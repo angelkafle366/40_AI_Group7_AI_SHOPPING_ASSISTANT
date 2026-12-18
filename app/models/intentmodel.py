@@ -76,9 +76,11 @@ class IntentModel:
         ]):
             return "category"
 
-        # Nepali search
+        # Nepali product search
         elif any(word in text for word in [
-            "खोज्नु", "खोजिदिनु", "चाहियो"
+            "खोज्नु", "खोजिदिनु", "चाहियो",
+            "मलाई चाहिन्छ", "किन्न चाहन्छु",
+            "देखाउनुहोस्", "खोज्दै छु"
         ]):
             return "search"
 
@@ -92,6 +94,25 @@ class IntentModel:
         )):
             return "greeting"
 
+        # US-22: Nepali follow-up messages
+        elif last_product and any(phrase in text for phrase in [
+            "यसको मूल्य",
+            "यसको मूल्य कति",
+            "यसको स्टक",
+            "यो उपलब्ध छ",
+            "यसको विशेषता",
+            "यसको जानकारी",
+            "यसको बारेमा",
+        ]):
+            if any(word in text for word in ["मूल्य", "कति"]):
+                return "price"
+            elif any(word in text for word in ["स्टक", "उपलब्ध"]):
+                return "availability"
+            elif "विशेषता" in text:
+                return "features"
+            else:
+                return "product_info"
+            
         # US-22: Understand follow-up messages using previous context
         elif last_product and any(phrase in text for phrase in [
             "what about it",
