@@ -90,7 +90,7 @@ class ProductModel:
 
     @classmethod
     def search_products(cls, message):
-        text = message.lower()
+        text = message.lower().strip()
 
         matched_products = []
 
