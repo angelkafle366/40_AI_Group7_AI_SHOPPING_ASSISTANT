@@ -93,39 +93,6 @@ class ChatbotController:
                 "Please describe the issue you're experiencing "
                 "so I can assist you."
             )
-
-                # US-19: Recommend alternative products
-        elif intent == "alternative":
-
-            if product:
-                alternatives = [
-                    item for item in ProductModel.get_all_products()
-                    if item["id"] != product["id"]
-                    and item["stock"] > 0
-                    and item.get("category") == product.get("category")
-                ]
-
-                if alternatives:
-                    recommendations = ", ".join(
-                        f'{item["name"]} (NPR {item["price"]})'
-                        for item in alternatives
-                    )
-
-                    response = (
-                        f"Here are some available alternatives to "
-                        f"{product['name']}: {recommendations}."
-                    )
-                else:
-                    response = (
-                        "Sorry! I couldn't find any available "
-                        "alternative products in this category."
-                    )
-
-            else:
-                response = (
-                    "Which product would you like me to find "
-                    "alternatives for?"
-                )
                 
         elif intent == "recommendation_explanation":
 
@@ -384,7 +351,7 @@ class ChatbotController:
                     response = (
                         f"Sorry! I couldn't find available alternatives "
                         f"to {product['name']}."
-                    )
+                )
 
             else:
                 response = (
