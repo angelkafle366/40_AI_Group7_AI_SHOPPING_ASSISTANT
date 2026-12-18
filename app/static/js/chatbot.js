@@ -15,13 +15,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
 
-    languageSelect.value = selectedLanguage;
+    if (languageSelect) {
+        languageSelect.value = selectedLanguage;
 
-    languageSelect.addEventListener("change", function () {
-    selectedLanguage = languageSelect.value;
-    localStorage.setItem("kinzoLanguage", selectedLanguage);
-});
-    const viewedProductIds = new Set();
+        languageSelect.addEventListener("change", function () {
+            selectedLanguage = languageSelect.value;
+            localStorage.setItem("kinzoLanguage", selectedLanguage);
+        });
+    }
+    
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
@@ -173,24 +175,6 @@ document.addEventListener("DOMContentLoaded", function () {
             conversationHistoryList.appendChild(historyButton);
         });
     }
-
-
-    // Save the current conversation before switching
-    if (currentConversation.length > 0) {
-        conversationHistory.push([...currentConversation]);
-        currentConversation = [];
-        displayConversationHistory();
-    }
-
-    chatMessages.innerHTML = "";
-
-            conversation.forEach(function (item) {
-                displayMessage(item.message, item.sender, false);
-            });
-
-        });
-
-        conversationHistoryList.appendChild(historyButton);
 
    // US-22: TOGGLE CONVERSATION HISTORY
    historyToggleButton.addEventListener("click", function () {
