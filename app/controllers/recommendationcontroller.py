@@ -198,8 +198,9 @@ class RecommendationController:
             score += len(matching_features)
 
             if score > 0:
-                product["recommendation_score"] = score
-                recommendations.append(product)
+                product_copy = product.copy()
+                product_copy["recommendation_score"] = score
+                recommendations.append(product_copy)
 
         recommendations.sort(
             key=lambda item: item["recommendation_score"],
