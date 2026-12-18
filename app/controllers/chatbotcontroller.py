@@ -489,12 +489,16 @@ class ChatbotController:
                         f"स्टकमा {product['stock']} वटा छन्।"
                     )
 
+
             
                 else:
                     response = (
                         f"माफ गर्नुहोस्! {product['name']} "
                         "हाल स्टकमा उपलब्ध छैन।"
                     )
+
+            elif intent == "alternative":
+                response = "माफ गर्नुहोस्! तपाईंले चाहनुभएको उत्पादनको विकल्प खोज्न म मद्दत गर्न सक्छु।"
 
             elif intent == "features" and product:
                 features = ", ".join(product.get("features", []))
