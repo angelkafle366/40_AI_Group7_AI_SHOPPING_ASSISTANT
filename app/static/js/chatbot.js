@@ -124,9 +124,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // US-22: DISPLAY PREVIOUS CONVERSATIONS
     function displayConversationHistory() {
 
-    conversationHistoryList.innerHTML = "";
+       conversationHistoryList.innerHTML = "";
 
-    if (conversationHistory.length === 0) {
+       if (conversationHistory.length === 0) {
         conversationHistoryList.innerHTML =
             "<p>No previous conversations yet.</p>";
         return;
@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         conversationHistoryList.appendChild(historyButton);
-    });
+   
 }
 
    // US-22: TOGGLE CONVERSATION HISTORY
@@ -660,6 +660,7 @@ async function sendMessage() {
 }
 }
 displayRecommendationOptions();
+loadServerConversationHistory();
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
@@ -673,5 +674,3 @@ displayRecommendationOptions();
 
 });
 
-// US-22: Load previous conversations when chatbot opens
-loadServerConversationHistory();
