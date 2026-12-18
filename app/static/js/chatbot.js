@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
             localStorage.setItem("kinzoLanguage", selectedLanguage);
         });
     }
-    
+
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
@@ -176,18 +176,23 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-   // US-22: TOGGLE CONVERSATION HISTORY
-   historyToggleButton.addEventListener("click", function () {
+    // US-22: TOGGLE CONVERSATION HISTORY
+    if (historyToggleButton && historyPanel && conversationHistoryList) {
 
-        historyPanel.hidden = !historyPanel.hidden;
+        historyToggleButton.addEventListener("click", function () {
 
-        if (!historyPanel.hidden) {
-           displayConversationHistory();
-        }
+            historyPanel.hidden = !historyPanel.hidden;
 
-    });
+            if (!historyPanel.hidden) {
+                displayConversationHistory();
+            }
+
+        });
+
+    }
 
     // US-22: START A NEW CONVERSATION
+    if (newConversationButton) {
     newConversationButton.addEventListener("click", async function () {
 
     if (currentConversation.length > 0) {
@@ -211,9 +216,10 @@ document.addEventListener("DOMContentLoaded", function () {
         "bot"
     );
 
-    displayConversationHistory();
-    saveConversationHistory();
-});
+            displayConversationHistory();
+            saveConversationHistory();
+        });
+    }
 
 // US-18: CHECK FOR RESTOCK NOTIFICATIONS
 async function checkRestockNotifications() {
@@ -597,8 +603,8 @@ featureOptions.addEventListener("click", function (event) {
 });
 
 // US-21: Price Filter
-priceFilterButton.addEventListener("click", function () {
-
+if (priceFilterButton && priceFilterInput) {
+    priceFilterButton.addEventListener("click", function () {
     const maximumPrice = priceFilterInput.value.trim();
 
     if (!maximumPrice || Number(maximumPrice) < 0) {
@@ -606,16 +612,19 @@ priceFilterButton.addEventListener("click", function () {
         return;
     }
 
-    userMessage.value = "Show me products under " + maximumPrice;
-    sendMessage();
-});
+        userMessage.value = "Show me products under " + maximumPrice;
+        sendMessage();
+    });
+}
 
 // US-21: Stock Filter
-stockFilterButton.addEventListener("click", function () {
+if (stockFilterButton) {
+    stockFilterButton.addEventListener("click", function () {
 
-    userMessage.value = "Show me available products";
-    sendMessage();
-});
+        userMessage.value = "Show me available products";
+        sendMessage();
+    });
+}
 
 // HANDLE TEXT MESSAGE
 async function sendMessage() {
