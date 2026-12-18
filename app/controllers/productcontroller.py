@@ -126,3 +126,12 @@ class ProductController:
             product_id,
             shopper_id
         )
+
+    # US-18: GET SHOPPER RESTOCK NOTIFICATIONS
+    @staticmethod
+    def get_shopper_notifications(shopper_id):
+
+      if not shopper_id:
+        return []
+
+      return ProductModel.get_shopper_notifications(shopper_id)
