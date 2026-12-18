@@ -68,6 +68,7 @@ class ChatbotController:
                 last_product = product["name"]
 
         response = ""
+        product_details = None
 
         # US-25: Nepali language responses
         nepali_responses = {
@@ -360,6 +361,7 @@ class ChatbotController:
                     "Which product would you like me to find alternatives for?"
                 )
                 
+        
         elif intent == "availability":
 
             if product:
@@ -375,8 +377,17 @@ class ChatbotController:
 
                 last_product = product["name"]
 
+                product_details = {
+                    "id": product["id"],
+                    "name": product["name"],
+                    "price": product["price"],
+                    "stock": product["stock"]
+                }
+
             else:
                 response = "Which product would you like me to check?"
+                product_details = None
+
 
         elif intent == "product_info":
 
@@ -497,6 +508,7 @@ class ChatbotController:
             "message": message,
             "intent": intent,
             "response": response,
+            "product": product_details,
             "last_product": last_product,
             "preferences": preferences
         }
