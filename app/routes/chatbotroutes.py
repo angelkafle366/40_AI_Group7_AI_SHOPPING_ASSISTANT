@@ -29,9 +29,9 @@ def new_conversation():
 @chatbot_bp.route("/message", methods=["POST"])
 def process_message():
 
-    data = request.get_json()
+    data = request.get_json(silent=True)
 
-    if not data or "message" not in data:
+    if not isinstance(data, dict) or "message" not in data:
         return jsonify({"error": "Message is required"}), 400
 
     message = data["message"]
