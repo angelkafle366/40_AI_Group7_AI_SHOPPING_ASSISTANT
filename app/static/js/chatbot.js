@@ -689,6 +689,13 @@ async function sendMessage() {
 }
 displayRecommendationOptions();
 loadServerConversationHistory();
+
+// US-18: Automatically check for restock notifications
+checkRestockNotifications();
+
+setInterval(function () {
+    checkRestockNotifications();
+}, 10000);
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);
 
