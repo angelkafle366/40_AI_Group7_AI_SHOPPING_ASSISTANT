@@ -104,8 +104,15 @@ def subscribe_to_restock(product_id):
             "message": "You will be notified when this product is back in stock."
         }), 201
 
+    product = ProductController.get_product(product_id)
+
+    if not product:
+        return jsonify({
+            "error": "Product not found."
+        }), 404
+
     return jsonify({
-        "error": "Product not found or already in stock."
+        "error": "This product is already in stock."
     }), 400
 
 # US-18: GET SHOPPER RESTOCK NOTIFICATIONS
