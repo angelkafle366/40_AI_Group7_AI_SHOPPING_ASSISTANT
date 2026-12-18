@@ -160,6 +160,14 @@ class ProductModel:
 
         if product:
             cls.products.remove(product)
+
+            # Remove pending restock subscriptions
+            cls.restock_notifications = [
+                notification
+                for notification in cls.restock_notifications
+                if notification["product_id"] != product_id
+            ]
+
             return True
 
         return False
