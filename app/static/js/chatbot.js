@@ -673,6 +673,11 @@ async function sendMessage() {
 
         displayMessage(data.response, "bot");
 
+        // US-18: Display product availability details
+        if (data.product) {
+           displayProductAvailability(data.product);
+}
+
     } catch (error) {
 
         displayMessage(
