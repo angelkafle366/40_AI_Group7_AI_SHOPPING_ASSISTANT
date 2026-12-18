@@ -122,6 +122,11 @@ class ProductController:
         if not shopper_id:
             return None
 
+        product = ProductModel.get_product_by_id(product_id)
+
+        if not product or product["stock"] > 0:
+            return None
+
         return ProductModel.subscribe_to_restock(
             product_id,
             shopper_id
@@ -131,7 +136,7 @@ class ProductController:
     @staticmethod
     def get_shopper_notifications(shopper_id):
 
-      if not shopper_id:
-        return []
+        if not shopper_id:
+            return []
 
-      return ProductModel.get_shopper_notifications(shopper_id)
+        return ProductModel.get_shopper_notifications(shopper_id)
