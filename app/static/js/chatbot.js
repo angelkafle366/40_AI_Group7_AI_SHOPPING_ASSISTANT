@@ -645,6 +645,25 @@ if (featureOptions) {
 
 }
 
+// US-02: HANDLE CATEGORY SELECTION
+if (categoryOptions) {
+
+    categoryOptions.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".category-btn");
+
+        if (!button) return;
+
+        const category = button.dataset.category;
+
+        userMessage.value = "Show me products in " + category;
+
+        sendMessage();
+
+    });
+
+}
+
 // US-21: Price Filter
 if (priceFilterButton && priceFilterInput) {
 
@@ -742,6 +761,8 @@ async function sendMessage() {
 
 // US-22: Restore the current conversation on page refresh
 if (currentConversation.length > 0) {
+
+    clearChatMessages();
 
     currentConversation.forEach(function (item) {
         displayMessage(item.message, item.sender, false);
