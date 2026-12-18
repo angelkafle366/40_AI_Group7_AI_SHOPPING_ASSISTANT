@@ -121,47 +121,59 @@ document.addEventListener("DOMContentLoaded", function () {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
+    
     // US-22: DISPLAY PREVIOUS CONVERSATIONS
     function displayConversationHistory() {
 
-       conversationHistoryList.innerHTML = "";
+        conversationHistoryList.innerHTML = "";
 
-       if (conversationHistory.length === 0) {
-        conversationHistoryList.innerHTML =
-            "<p>No previous conversations yet.</p>";
-        return;
+        if (conversationHistory.length === 0) {
+            conversationHistoryList.innerHTML =
+                "<p>No previous conversations yet.</p>";
+            return;
+        }
+
+        conversationHistory.forEach(function (conversation, index) {
+
+            const historyButton = document.createElement("button");
+            historyButton.className = "history-item";
+            historyButton.textContent =
+                "Conversation " + (index + 1);
+
+            historyButton.addEventListener("click", function () {
+
+                // Do not switch if the selected conversation is already active
+                if (conversation === currentConversation) {
+                    return;
+                }
+
+                // Remove selected conversation from archived history
+                const selectedConversation =
+                    conversationHistory.splice(index, 1)[0];
+
+                // Archive the current conversation
+                if (currentConversation.length > 0) {
+                    conversationHistory.push([...currentConversation]);
+                }
+
+                // Activate selected conversation
+                currentConversation = [...selectedConversation];
+
+                // Display selected messages
+                chatMessages.innerHTML = "";
+
+                currentConversation.forEach(function (item) {
+                    displayMessage(item.message, item.sender, false);
+                });
+
+                saveConversationHistory();
+                displayConversationHistory();
+            });
+
+            conversationHistoryList.appendChild(historyButton);
+        });
     }
 
-    conversationHistory.forEach(function (conversation, index) {
-
-        const historyButton = document.createElement("button");
-        historyButton.className = "history-item";
-        historyButton.textContent =
-            "Conversation " + (index + 1);
-
-        historyButton.addEventListener("click", function () {
-
-          // Save the current conversation before switching
-          if (currentConversation.length > 0) {
-          conversationHistory.push([...currentConversation]);
-    }
-
-    // Make the selected conversation active
-    currentConversation = [...conversation];
-
-    // Remove it from the archived conversations
-    conversationHistory.splice(index, 1);
-
-    // Display the selected conversation
-    chatMessages.innerHTML = "";
-
-    currentConversation.forEach(function (item) {
-        displayMessage(item.message, item.sender, false);
-    });
-
-    saveConversationHistory();
-    displayConversationHistory();
-});
 
     // Save the current conversation before switching
     if (currentConversation.length > 0) {
@@ -179,8 +191,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         conversationHistoryList.appendChild(historyButton);
-   
-}
 
    // US-22: TOGGLE CONVERSATION HISTORY
    historyToggleButton.addEventListener("click", function () {
@@ -671,6 +681,3 @@ loadServerConversationHistory();
             sendMessage();
         }         
     });
-
-});
-
