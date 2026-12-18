@@ -213,7 +213,6 @@ class IntentModel:
             "recommendation",
             "suggest",
             "suggestion",
-            "which should i buy",
             "i want something",
             "i need something",
             "show me recommendations",
@@ -222,7 +221,17 @@ class IntentModel:
             "recommend some products",
             "show me popular products",
             "i am a new customer",
-            "i am new here"
+            "i am new here",
+            "i am looking for something",
+            "i'm looking for something",
+            "i need something for",
+            "i want something for",
+            "something suitable for",
+            "something comfortable",
+            "something affordable",
+            "something lightweight",
+            "help me decide",
+            "what would you suggest"
         ]):
 
          return "recommendation"
