@@ -107,3 +107,20 @@ def subscribe_to_restock(product_id):
     return jsonify({
         "error": "Product not found or already in stock."
     }), 400
+
+# US-18: GET SHOPPER RESTOCK NOTIFICATIONS
+@product_bp.route("/notifications", methods=["GET"])
+def get_shopper_notifications():
+
+    shopper_id = session.get("shopper_id")
+
+    if not shopper_id:
+        return jsonify({"notifications": []}), 200
+
+    notifications = ProductController.get_shopper_notifications(
+        shopper_id
+    )
+
+    return jsonify({
+        "notifications": notifications
+    }), 200
