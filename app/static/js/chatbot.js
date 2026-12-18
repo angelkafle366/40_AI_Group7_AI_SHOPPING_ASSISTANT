@@ -21,14 +21,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
 
-    if (languageSelect) {
-        languageSelect.value = selectedLanguage;
+    // US-25: Update welcome message based on selected language
+    const welcomeMessage = document.getElementById("welcome-message");
 
-        languageSelect.addEventListener("change", function () {
-            selectedLanguage = languageSelect.value;
-            localStorage.setItem("kinzoLanguage", selectedLanguage);
+    function updateWelcomeMessage() {
+      if (!welcomeMessage) return;
+
+      welcomeMessage.textContent = selectedLanguage === "ne"
+        ? "नमस्ते! KINZO मा स्वागत छ। आज म तपाईंलाई कसरी सहयोग गर्न सक्छु?"
+        : "Hello! Welcome to KINZO. How can I help you shop today?";
+}
+
+updateWelcomeMessage();
+
+if (languageSelect) {
+    languageSelect.value = selectedLanguage;
+
+    languageSelect.addEventListener("change", function () {
+        selectedLanguage = languageSelect.value;
+        localStorage.setItem("kinzoLanguage", selectedLanguage);
+
+        updateWelcomeMessage();
         });
     }
+    
+
     
     // US-22: Conversation History
     const historyToggleButton = document.getElementById("history-toggle-btn");
@@ -128,6 +145,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
+    // Clear messages and product cards without removing shopping controls
+function clearChatMessages() {
+    chatMessages.querySelectorAll(
+        ".message, .availability-card"
+    ).forEach(function (element) {
+        element.remove();
+    });
+}
+
 
     
     // US-22: DISPLAY PREVIOUS CONVERSATIONS
@@ -170,12 +196,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 currentConversation = [...selectedConversation];
 
                 // Display selected messages
-                chatMessages.innerHTML = "";
+                // Display selected messages
+               clearChatMessages();
 
-                currentConversation.forEach(function (item) {
-                    displayMessage(item.message, item.sender, false);
-                });
-
+               currentConversation.forEach(function (item) {
+                displayMessage(item.message, item.sender, false);
+               });
                 saveConversationHistory();
                 displayConversationHistory();
             });
@@ -209,6 +235,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       currentConversation = [];
+      saveConversationHistory();
 
       try {
         await fetch("/api/chatbot/new-conversation", {
@@ -218,12 +245,14 @@ document.addEventListener("DOMContentLoaded", function () {
         console.error("Could not start a new conversation:", error);
       }
 
-      chatMessages.innerHTML = "";
+      clearChatMessages();
 
       displayMessage(
-        "Hello! Welcome to KINZO. How can I help you shop today?",
-        "bot"
-      );
+        selectedLanguage === "ne"
+        ? "नमस्ते! KINZO मा स्वागत छ। आज म तपाईंलाई कसरी सहयोग गर्न सक्छु?"
+        : "Hello! Welcome to KINZO. How can I help you shop today?",
+    "bot"
+    );
 
             displayConversationHistory();
             saveConversationHistory();
