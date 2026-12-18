@@ -14,7 +14,8 @@ class ProductModel:
             "features": ["Comfortable", "Lightweight"],
             "keywords": [
                 "sneakers", "shoes", "footwear",
-                "casual shoes", "sports shoes"
+                "casual shoes", "sports shoes",
+                "जुत्ता", "खेलकुद जुत्ता", "आरामदायी जुत्ता"
             ]
         },
         {
@@ -27,7 +28,8 @@ class ProductModel:
             "features": ["UV Protection", "Lightweight"],
             "keywords": [
                 "sunglasses", "glasses", "shades",
-                "sun glasses", "eyewear"
+                "sun glasses", "eyewear",
+                "चस्मा", "घाम चस्मा", "सनग्लास"
             ]
         }
     ]
