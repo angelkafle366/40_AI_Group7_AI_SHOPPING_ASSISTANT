@@ -463,15 +463,18 @@ class ChatbotController:
                     )
 
             elif intent == "alternative":
-                if product:
+                if product and alternatives:
+                    response = (
+                        f"{product['name']} का उपलब्ध विकल्पहरू: "
+                        f"{alternative_names}।"
+                    )
+                elif product:
                     response = (
                         f"माफ गर्नुहोस्! {product['name']} का "
-                        "विकल्पहरू खोज्न म मद्दत गर्न सक्छु।"
+                        "कुनै उपलब्ध विकल्पहरू फेला परेनन्।"
                     )
                 else:
-                    response = (
-                        "कुन उत्पादनको विकल्प खोज्न चाहनुहुन्छ?"
-                    )
+                    response = "कुन उत्पादनको विकल्प खोज्न चाहनुहुन्छ?"
 
             elif intent == "features" and product:
                 features = ", ".join(product.get("features", []))
