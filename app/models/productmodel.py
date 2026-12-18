@@ -34,6 +34,8 @@ class ProductModel:
 
     # US-18: Store restock notification requests
     restock_notifications = []
+    # US-18: Store notifications for shoppers
+    shopper_notifications = []
 
     @classmethod
     def subscribe_to_restock(cls, product_id, shopper_id):
@@ -54,6 +56,25 @@ class ProductModel:
 
         return notification
 
+    # US-18: Get notifications for a shopper
+    @classmethod
+    def get_shopper_notifications(cls, shopper_id):
+
+        notifications = [
+            notification
+            for notification in cls.shopper_notifications
+            if notification["shopper_id"] == shopper_id
+        ]
+
+        # Remove notifications after retrieving them
+        cls.shopper_notifications = [
+            notification
+            for notification in cls.shopper_notifications
+            if notification["shopper_id"] != shopper_id
+        ]
+
+        return notifications
+    
     @classmethod
     def get_all_products(cls):
         return cls.products
@@ -96,6 +117,7 @@ class ProductModel:
 
         return product
 
+    
     @classmethod
     def update_product(cls, product_id, updated_data):
 
@@ -114,18 +136,20 @@ class ProductModel:
 
                     if notification["product_id"] == product_id:
 
-                        print(
-                            f"Restock notification for shopper "
-                            f"{notification['shopper_id']}: "
-                            f"{product['name']} is back in stock!"
-                        )
+                        # Store notification for the shopper
+                        cls.shopper_notifications.append({
+                            "shopper_id": notification["shopper_id"],
+                            "product_id": product_id,
+                            "message": (
+                                f"Good news! {product['name']} is back in stock."
+                            )
+                        })
 
                         cls.restock_notifications.remove(notification)
 
             return product
 
         return None
-
 
 
     @classmethod
