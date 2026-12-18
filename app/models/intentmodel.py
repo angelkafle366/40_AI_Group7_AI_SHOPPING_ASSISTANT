@@ -4,6 +4,83 @@ class IntentModel:
     def detect_intent(message, last_product = None):
 
         text = message.lower().strip()
+        # US-25: Basic Nepali Intent Detection
+
+        # Nepali greeting
+        if any(word in text for word in ["नमस्ते", "नमस्कार"]):
+            return "greeting"
+
+        # Nepali customer support
+        elif any(word in text for word in [
+            "मद्दत", "सहयोग", "समस्या", "गुनासो"
+        ]):
+            return "support"
+
+        # Nepali price questions
+        elif any(word in text for word in [
+            "मूल्य", "कति पर्छ", "कति हो", "कति रुपैयाँ"
+        ]):
+            return "price"
+
+        # Nepali availability questions
+        elif any(word in text for word in [
+            "उपलब्ध", "स्टक", "पाइन्छ"
+        ]):
+            return "availability"
+
+        # Nepali product comparison
+        elif any(word in text for word in [
+            "तुलना", "फरक", "कुन राम्रो"
+        ]):
+            return "comparison"
+
+        # Nepali product filtering
+        elif any(word in text for word in [
+            "भन्दा कम", "भन्दा बढी", "बजेट", "मूल्य सीमा"
+        ]):
+            return "filter"
+
+        # Nepali product features
+        elif any(word in text for word in [
+            "विशेषता", "विशेषताहरू", "फिचर"
+        ]):
+            return "features"
+
+        # Nepali product information
+        elif any(word in text for word in [
+            "जानकारी", "विवरण", "बारेमा"
+        ]):
+            return "product_info"
+
+        # Nepali recommendation explanation
+        elif any(word in text for word in [
+            "किन सिफारिस", "किन सुझाव", "किन छान्नुभयो"
+        ]):
+            return "recommendation_explanation"
+
+        # Nepali recommendations
+        elif any(word in text for word in [
+            "सिफारिस", "सुझाव", "सुझाउनु"
+        ]):
+            return "recommendation"
+
+        # Nepali alternatives
+        elif any(word in text for word in [
+            "विकल्प", "अर्को उत्पादन", "अरू उत्पादन"
+        ]):
+            return "alternative"
+
+        # Nepali category
+        elif any(word in text for word in [
+            "श्रेणी", "क्याटेगोरी"
+        ]):
+            return "category"
+
+        # Nepali search
+        elif any(word in text for word in [
+            "खोज्नु", "खोजिदिनु", "चाहियो"
+        ]):
+            return "search"
 
         # Greeting
         if text in [
