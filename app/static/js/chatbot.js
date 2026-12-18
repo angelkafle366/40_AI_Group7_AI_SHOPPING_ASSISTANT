@@ -231,6 +231,24 @@ document.addEventListener("DOMContentLoaded", function () {
     saveConversationHistory();
 });
 
+// US-18: CHECK FOR RESTOCK NOTIFICATIONS
+async function checkRestockNotifications() {
+
+    try {
+        const response = await fetch("/api/products/notifications");
+        const data = await response.json();
+
+        if (!response.ok) return;
+
+        data.notifications.forEach(function (notification) {
+            displayMessage(notification.message, "bot");
+        });
+
+    } catch (error) {
+        console.error("Could not retrieve restock notifications:", error);
+    }
+}
+
    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
 function displayProductAvailability(product) {
 
