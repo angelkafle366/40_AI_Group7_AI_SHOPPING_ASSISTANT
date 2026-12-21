@@ -291,10 +291,6 @@ class ChatbotController:
                   if item["price"] <= maximum
               ]
 
-            print("DEBUG STOCK BEFORE FILTER:", [
-                (item["name"], item["stock"]) for item in filtered_products
-            ])
-
             # Filter by stock availability
             if any(phrase in text for phrase in [
             "in stock",
@@ -311,13 +307,6 @@ class ChatbotController:
                     item for item in filtered_products
                     if item["stock"] > 0
                 ]
-
-            print("DEBUG MESSAGE:", message)
-            print("DEBUG FILTERED PRODUCTS:", filtered_products)
-
-            print("DEBUG STOCK AFTER FILTER:", [
-                (item["name"], item["stock"]) for item in filtered_products
-            ])
 
            # Prepare response
             if any(phrase in text for phrase in [
