@@ -5,15 +5,23 @@ class LLMService:
 
     @staticmethod
     def generate_response(message, language="en", last_product=None):
-
         if language == "ne":
-            language_instruction = (
-                "Reply in simple, natural Nepali."
-            )
+         language_instruction = """
+         Reply ONLY in natural, simple Nepali.
+
+         Important language rules:
+         1. Always write Nepali using Devanagari script.
+         2. Never reply in Hindi.
+         3. Never use Romanized Nepali in your response.
+         4. Understand Romanized Nepali input.
+         5. Do not mix Hindi and Nepali.
+         6. Use English product names when necessary.
+    """
         else:
-            language_instruction = (
-                "Reply in simple, natural English."
-            )
+     
+                 language_instruction = """
+    Reply in simple, natural English.
+    """
 
         context = ""
 
