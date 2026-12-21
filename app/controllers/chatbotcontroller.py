@@ -291,17 +291,33 @@ class ChatbotController:
                   if item["price"] <= maximum
               ]
 
+            print("DEBUG STOCK BEFORE FILTER:", [
+                (item["name"], item["stock"]) for item in filtered_products
+            ])
+
             # Filter by stock availability
             if any(phrase in text for phrase in [
-                "in stock",
-                "in-stock",
-                "available products",
-                "available items"
+            "in stock",
+            "in-stock",
+            "available products",
+            "available items",
+            "show available products",
+            "show me available products",
+            "show only available products",
+            "show me in-stock products",
+            "show me in stock products"
             ]):
                 filtered_products = [
                     item for item in filtered_products
                     if item["stock"] > 0
                 ]
+
+            print("DEBUG MESSAGE:", message)
+            print("DEBUG FILTERED PRODUCTS:", filtered_products)
+
+            print("DEBUG STOCK AFTER FILTER:", [
+                (item["name"], item["stock"]) for item in filtered_products
+            ])
 
            # Prepare response
             if any(phrase in text for phrase in [
@@ -323,8 +339,15 @@ class ChatbotController:
 
             elif not amounts and not any(
                 phrase in text for phrase in [
-                    "in stock", "in-stock",
-                    "available products", "available items"
+                    "in stock",
+                    "in-stock",
+                    "available products",
+                    "available items",
+                    "show available products",
+                    "show me available products",
+                    "show only available products",
+                    "show me in-stock products",
+                    "show me in stock products"
                 ]
             ):
                 response = "Please provide a price range or stock filter."
@@ -364,6 +387,33 @@ class ChatbotController:
                     "Which product would you like me to find alternatives for?"
                 )
                 
+        # US-18: Restock notification request
+        elif intent == "restock_notification":
+
+            if product:
+                if product["stock"] > 0:
+                    response = (
+                        f"{product['name']} is already in stock! "
+                        f"{product['stock']} units are available."
+                    )
+                else:
+                    response = (
+                        f"Sorry! {product['name']} is currently "
+                        "out of stock. You can subscribe to a "
+                        "restock notification."
+                    )
+
+                product_details = {
+                    "id": product["id"],
+                    "name": product["name"],
+                    "price": product["price"],
+                    "stock": product["stock"]
+                }
+
+                last_product = product["name"]
+
+            else:
+                response = "Which product would you like a restock notification for?"
         
         elif intent == "availability":
 
@@ -474,6 +524,22 @@ class ChatbotController:
                     )
                 else:
                     response = nepali_responses["price"]
+
+            elif intent == "restock_notification":
+                if product:
+                    if product["stock"] > 0:
+                        response = (
+                            f"{product['name']} पहिले नै स्टकमा उपलब्ध छ।"
+                        )
+                    else:
+                        response = (
+                            f"{product['name']} हाल स्टकमा उपलब्ध छैन। "
+                            "स्टकमा आएपछि सूचना पाउन सदस्यता लिनुहोस्।"
+                        )
+                else:
+                    response = (
+                        "कुन उत्पादनको स्टक सूचना चाहनुहुन्छ?"
+                    )
 
             elif intent == "availability":
                 if product:
