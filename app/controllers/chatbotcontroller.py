@@ -4,7 +4,7 @@ from app.controllers.recommendationcontroller import RecommendationController
 from app.models.categorymodel import CategoryModel
 from app.models.intentmodel import IntentModel
 from app.models.productmodel import ProductModel
-
+from app.service.llm_service import LLMService
 
 class ChatbotController:
 
@@ -691,7 +691,18 @@ class ChatbotController:
                     nepali_responses["unknown"]
                 )
 
-        
+        # AI fallback using Ollama
+        if intent == "unknown":
+
+            ai_response = LLMService.generate_response(
+                message,
+                language=language,
+                last_product=last_product
+            )
+
+            if ai_response:
+                response = ai_response
+                
         return {
             "message": message,
             "intent": intent,
