@@ -211,37 +211,44 @@ function displayConversationHistory() {
         quantity.textContent = "Sorry! This product is currently unavailable.";
         quantity.classList.add("unavailable-message");
     }
-    const notifyButton = document.createElement("button");
+    
+    // Show Notify Me button only when product is out of stock
+    if (product.stock <= 0) {
+
+        const notifyButton = document.createElement("button");
         notifyButton.textContent = "Notify Me";
         notifyButton.className = "notify-button";
 
-       notifyButton.addEventListener("click", async function () {
+        notifyButton.addEventListener("click", async function () {
 
-    try {
-        const response = await fetch(
-            `/api/products/${product.id}/notify`,
-            {
-                method: "POST"
+            try {
+                const response = await fetch(
+                    `/api/products/${product.id}/notify`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                const data = await response.json();
+
+                displayMessage(
+                    data.message || data.error,
+                    "bot"
+                );
+
+            } catch (error) {
+                console.error("Restock notification error:", error);
+
+                displayMessage(
+                    "Unable to register your notification request.",
+                    "bot"
+                );
             }
-        );
+        });
 
-        const data = await response.json();
-
-        displayMessage(
-            data.message || data.error,
-            "bot"
-        );
-
-    } catch (error) {
-        console.error("Restock notification error:", error);
-
-        displayMessage(
-            "Unable to register your notification request.",
-            "bot"
-        );
-    }
-});
         card.appendChild(notifyButton);
+    }
+
     const alternativeButton = document.createElement("button");
         alternativeButton.textContent = "Find Alternatives";
         alternativeButton.className = "alternative-button";
@@ -260,6 +267,25 @@ function displayConversationHistory() {
     chatMessages.appendChild(card);
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+    // US-18: Check for restock notifications
+    async function checkRestockNotifications() {
+
+    try {
+        const response = await fetch("/api/products/notifications");
+        const data = await response.json();
+
+        if (!response.ok) return;
+
+        if (Array.isArray(data.notifications)) {
+            data.notifications.forEach(function(notification) {
+                displayMessage(notification.message, "bot");
+            });
+        }
+
+    } catch (error) {
+        console.error("Notification checking error:", error);
+    }
 }
 
     categoryOptions.addEventListener("click", function (event) {
@@ -593,6 +619,15 @@ async function sendMessage() {
 
         displayMessage(data.response, "bot");
 
+        // Display product availability card
+        if (
+        data.product &&
+        (data.intent === "availability" ||
+        data.intent === "restock_notification")
+        ) {
+        displayProductAvailability(data.product);
+        }
+
     } catch (error) {
 
         displayMessage(
@@ -607,6 +642,10 @@ async function sendMessage() {
         sendButton.textContent = "Send";
 }
 }
+
+// Check immediately and then every 10 seconds
+checkRestockNotifications();
+setInterval(checkRestockNotifications, 10000);
 displayRecommendationOptions();
     // SEND BUTTON
     sendButton.addEventListener("click", sendMessage);

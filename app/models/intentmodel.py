@@ -22,6 +22,19 @@ class IntentModel:
         ]):
             return "price"
 
+        # US-18: Restock notification requests
+        if any(phrase in text for phrase in [
+        "notify me",
+        "alert me",
+        "let me know when",
+        "tell me when",
+        "inform me when",
+        "back in stock",
+        "restock notification",
+        "notify me when available",
+        ]):
+            return "restock_notification"
+
         # Nepali availability questions
         elif any(word in text for word in [
             "उपलब्ध", "स्टक", "पाइन्छ"
@@ -191,6 +204,7 @@ class IntentModel:
             "filter by price",
             "filter by stock",
             "show available products",
+            "show me available products", 
             "cheaper than", "maximum price", "max price",
             "in my budget", "show me in-stock products", 
             "show me in stock products",
