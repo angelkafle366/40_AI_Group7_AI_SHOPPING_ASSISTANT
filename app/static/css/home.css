@@ -526,205 +526,234 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
 /* =================================
-   KINZO DEEP EMERALD THEME
+   KINZO GLOWING DEEP EMERALD THEME
 ================================= */
 
-/* Main website */
 body {
-    background: var(--emerald-dark);
-    color: var(--text);
+    background: #00150F;
+    color: #F4F7F4;
 }
 
-/* Navigation */
+/* NAVIGATION */
 .navbar {
-    background: var(--emerald-dark);
-    border-bottom: 1px solid var(--emerald-border);
+    background: rgba(0, 20, 14, 0.96);
+    border-bottom: 1px solid rgba(32, 201, 135, 0.22);
 }
 
 .logo {
-    color: var(--text);
+    color: #F4F7F4;
 }
 
 .logo span {
-    color: var(--emerald-light);
+    color: #20C987;
 }
 
 .nav-links a,
 .login-link {
-    color: var(--text);
+    color: #E2EEE7;
 }
 
 .nav-links a:hover,
 .login-link:hover {
-    color: var(--emerald-light);
+    color: #20C987;
 }
 
-/* Buttons */
+/* GLOWING BUTTONS */
 .nav-button,
 .primary-button {
-    background: var(--blue);
-    color: var(--white);
+    background: linear-gradient(135deg, #20C987, #087A52);
+    color: #FFFFFF;
+    border: 1px solid #32D99B;
+    box-shadow: 0 0 18px rgba(32, 201, 135, 0.25);
 }
 
 .nav-button:hover,
 .primary-button:hover {
-    background: var(--emerald-light);
-    color: var(--emerald-dark);
+    background: linear-gradient(135deg, #48E6AA, #16A875);
+    box-shadow: 0 0 28px rgba(32, 201, 135, 0.5);
+    color: #00150F;
 }
 
 .secondary-button {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--emerald-accent);
+    background: rgba(0, 25, 17, 0.6);
+    color: #F4F7F4;
+    border: 1px solid #35C98D;
 }
 
 .secondary-button:hover {
-    border-color: var(--emerald-light);
-    color: var(--emerald-light);
+    color: #45E5A7;
+    border-color: #45E5A7;
+    box-shadow: 0 0 15px rgba(32, 201, 135, 0.2);
 }
 
-/* Hero */
+/* HERO SECTION */
 .hero {
-    background: var(--emerald-dark);
+    background:
+        radial-gradient(ellipse at 80% 90%,
+            rgba(0, 150, 95, 0.25), transparent 45%),
+        radial-gradient(ellipse at 15% 20%,
+            rgba(0, 100, 65, 0.18), transparent 50%),
+        linear-gradient(120deg, #00150F, #00271B, #00140F);
+    position: relative;
 }
 
 .hero h1 {
-    color: var(--text);
+    color: #F4F7F4;
 }
 
 .hero h1 span,
 .eyebrow {
-    color: var(--emerald-light);
+    color: #39D99B;
 }
 
 .hero-content > p,
 .hero-points {
-    color: var(--muted);
+    color: #B8CFC3;
 }
 
-/* Chatbot preview */
+/* CHATBOT PREVIEW */
 .visual-card {
-    background: var(--emerald-card);
-    border-color: var(--emerald-border);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(145deg, #0B3023, #041B13);
+    border: 1px solid rgba(51, 221, 155, 0.65);
+    box-shadow:
+        0 0 25px rgba(32, 201, 135, 0.15),
+        0 15px 45px rgba(0, 0, 0, 0.4);
 }
 
 .visual-header {
-    border-bottom-color: var(--emerald-border);
+    border-bottom-color: rgba(51, 221, 155, 0.2);
 }
 
 .visual-header h3 {
-    color: var(--text);
+    color: #F4F7F4;
 }
 
 .bot-icon,
 .feature-icon {
-    background: #123C2C;
-    color: var(--emerald-light);
+    background: linear-gradient(145deg, #145C40, #073A29);
+    color: #55E8AA;
+    box-shadow: 0 0 15px rgba(32, 201, 135, 0.15);
+}
+
+.online {
+    color: #45E5A7;
 }
 
 .bot-message {
-    background: #123C2C;
-    color: var(--text);
+    background: #123E2D;
+    color: #F4F7F4;
 }
 
 .user-message,
 .preview-input button {
-    background: var(--blue);
-    color: var(--white);
+    background: linear-gradient(135deg, #20C987, #087A52);
+    color: #FFFFFF;
 }
 
 .preview-input {
-    background: var(--emerald-dark);
-    border-color: var(--emerald-border);
+    background: #031B13;
+    border-color: #216C4C;
 }
 
 .preview-input span,
 .preview-note {
-    color: var(--muted);
+    color: #A5BEB1;
 }
 
-/* General sections */
+/* GENERAL SECTIONS */
 .section {
-    background: var(--emerald-dark);
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(0, 105, 68, 0.12), transparent 65%),
+        #00150F;
 }
 
 .section-heading h2,
 .pricing-section h2 {
-    color: var(--text);
+    color: #F4F7F4;
 }
 
 .section-heading p,
 .pricing-section p {
-    color: var(--muted);
+    color: #B8CFC3;
 }
 
-/* Feature cards */
+/* FEATURE CARDS */
 .feature-card {
-    background: var(--emerald-card);
-    border-color: var(--emerald-border);
+    background: linear-gradient(145deg, #0A3022, #041B13);
+    border: 1px solid rgba(35, 130, 90, 0.5);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 }
 
 .feature-card:hover {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border-color: #35D99B;
+    box-shadow:
+        0 0 22px rgba(32, 201, 135, 0.2),
+        0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .feature-card h3 {
-    color: var(--text);
+    color: #F4F7F4;
 }
 
 .feature-card p {
-    color: var(--muted);
+    color: #B8CFC3;
 }
 
-/* How it works */
+/* HOW IT WORKS */
 .process-section {
-    background: #071F18;
+    background:
+        radial-gradient(ellipse at 50% 50%,
+            rgba(0, 110, 72, 0.16), transparent 70%),
+        #031B13;
 }
 
 .step-card {
-    background: var(--emerald-card);
-    border-color: var(--emerald-border);
+    background: linear-gradient(145deg, #0A3022, #041B13);
+    border: 1px solid rgba(35, 130, 90, 0.5);
 }
 
 .step-number {
-    color: var(--emerald-light);
+    color: #40DFA0;
 }
 
 .step-card h3 {
-    color: var(--text);
+    color: #F4F7F4;
 }
 
 .step-card p {
-    color: var(--muted);
+    color: #B8CFC3;
 }
 
-/* Final CTA */
+/* FINAL CTA */
 .pricing-section {
-    background: var(--emerald-dark);
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(0, 120, 78, 0.18), transparent 65%),
+        #00150F;
 }
 
-/* Footer */
+/* FOOTER */
 .footer {
-    background: #020F0B;
-    color: var(--text);
-    border-top: 1px solid var(--emerald-border);
+    background: #020D09;
+    border-top: 1px solid rgba(32, 201, 135, 0.25);
+    color: #F4F7F4;
 }
 
 .footer .logo {
-    color: var(--text);
+    color: #F4F7F4;
 }
 
 .footer .logo span {
-    color: var(--emerald-light);
+    color: #39D99B;
 }
 
 .footer p {
-    color: var(--muted);
+    color: #B8CFC3;
 }
 
 .footer .copyright {
-    color: #82968B;
+    color: #829C8D;
 }
-
