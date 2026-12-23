@@ -1,0 +1,240 @@
+
+/* KINZO DARK GREEN LAYERED WAVE BACKGROUND */
+
+.features-page {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #000e09;
+    color: #ffffff;
+}
+
+/* Outer lighter green wave */
+.features-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -320px;
+    left: -10%;
+    width: 120%;
+    height: 650px;
+    border-radius: 0 0 50% 50%;
+    transform: rotate(-5deg);
+    background: linear-gradient(
+        180deg,
+        #08734e 0%,
+        #045237 45%,
+        #012b1e 78%,
+        #000e09 100%
+    );
+    filter: blur(35px);
+    opacity: 0.8;
+}
+
+/* Deep emerald inner flowing wave */
+.features-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 120px;
+    left: -15%;
+    width: 130%;
+    height: 650px;
+    border-radius: 48% 52% 42% 58%;
+    transform: rotate(-8deg);
+    background: linear-gradient(
+        135deg,
+        #064a35 0%,
+        #023a2a 35%,
+        #012619 70%,
+        #000e09 100%
+    );
+    filter: blur(55px);
+    opacity: 0.75;
+}
+
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000e09;
+}
+
+/* NAVIGATION */
+.features-navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(80, 220, 155, 0.15);
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    color: #65e6a6;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.features-navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.features-navbar nav a {
+    color: #c1d3ca;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.features-navbar nav a:hover {
+    color: #55e6a0;
+}
+
+.demo-btn {
+    background: #087b50;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.demo-btn:hover {
+    background: #0ba66a;
+    box-shadow: 0 0 20px rgba(20, 220, 135, 0.25);
+}
+
+/* MAIN CONTENT */
+.features-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 25px 90px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: #55e6a0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.features-content h1 {
+    color: #ffffff;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.features-content h1 span {
+    color: #48d995;
+}
+
+.hero-description {
+    color: #a8beb2;
+    max-width: 650px;
+    margin: 22px auto 65px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* FEATURE CARDS */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    text-align: left;
+}
+
+.feature-card {
+    min-height: 215px;
+    padding: 30px;
+    border: 1px solid rgba(77, 210, 145, 0.22);
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg,
+        rgba(9, 55, 39, 0.85),
+        rgba(2, 25, 17, 0.92)
+    );
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: #35c987;
+    box-shadow: 0 12px 35px rgba(0, 180, 105, 0.12);
+}
+
+.feature-number {
+    color: #48d995;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.feature-card h2 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 24px 0 14px;
+}
+
+.feature-card p {
+    color: #a9bdb2;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-navbar {
+        padding: 20px 5%;
+    }
+
+    .features-navbar nav {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .features-navbar nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .features-content {
+        padding-top: 65px;
+    }
+}
