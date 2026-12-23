@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINZO | Your Business AI Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="/" class="logo">KINZO<span>.</span></a>
+
+        <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="{{ url_for('kinzo.chatbot_page') }}"
+               class="login-link">Try Demo</a>
+
+            <a href="#how-it-works" class="nav-button">
+                Get Started
+            </a>
+        </div>
+    </header>
