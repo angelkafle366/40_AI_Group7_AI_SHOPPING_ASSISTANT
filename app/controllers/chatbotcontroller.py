@@ -691,18 +691,7 @@ class ChatbotController:
                     nepali_responses["unknown"]
                 )
 
-        # AI fallback using Ollama
-        if intent == "unknown":
-
-            ai_response = LLMService.generate_response(
-                message,
-                language=language,
-                last_product=last_product
-            )
-
-            if ai_response:
-                response = ai_response
-                
+        
         return {
             "message": message,
             "intent": intent,
