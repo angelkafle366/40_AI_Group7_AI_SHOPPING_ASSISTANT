@@ -4,21 +4,21 @@
 
 :root {
     /* Deep Emerald Theme */
-    --navy: #F4F7F4;
-    --blue: #087A52;
-    --dark-blue: #064D37;
-    --light-blue: #0B2920;
-    --background: #061C15;
-    --text: #F4F7F4;
-    --muted: #B8C8C0;
+    --navy: #061C16;
+    --blue: #10B981;
+    --dark-blue: #092820;
+    --light-blue: #0D3B2E;
+    --background: #061C16;
+    --text: #FFFFFF;
+    --muted: #A7B8AF;
     --white: #FFFFFF;
 
     /* Additional theme colours */
-    --emerald-light: #20C987;
-    --emerald-accent: #65DDA8;
-    --emerald-border: #14583F;
-    --emerald-card: #0B2920;
-    --emerald-dark: #031A14;
+    --emerald-light: #34D399;
+    --emerald-accent: #10B981;
+    --emerald-border: #1A5C48;
+    --emerald-card: #092820;
+    --emerald-dark: #061C16;
 }
 
 * {

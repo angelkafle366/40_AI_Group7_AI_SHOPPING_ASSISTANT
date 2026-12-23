@@ -386,7 +386,7 @@ function displayRecommendedProducts(products) {
             recordProductInteraction(product.id, "view");
         }
 
-        const card = document.createElement("div");
+        const card = document.createElement("div");z
         card.className = "availability-card";
 
         const title = document.createElement("h3");
