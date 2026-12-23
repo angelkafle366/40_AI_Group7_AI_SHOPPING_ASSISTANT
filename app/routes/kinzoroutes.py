@@ -20,3 +20,8 @@ def chatbot_page():
 @kinzo_bp.route("/pricing")
 def pricing():
     return render_template("pricing.html")
+
+# KINZO FEATURES PAGE
+@kinzo_bp.route("/features")
+def features():
+    return render_template("features.html")
