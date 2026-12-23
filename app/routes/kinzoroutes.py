@@ -2,7 +2,7 @@ from flask import Blueprint, render_template
 
 kinzo_bp = Blueprint("kinzo", __name__)
 
-# KINZO HOME PAGE
+# KINZO HOME PAGE.........
 @kinzo_bp.route("/")
 def home():
     return render_template("home.html")
@@ -15,3 +15,8 @@ def product_dashboard():
 @kinzo_bp.route("/chatbot")
 def chatbot_page():
     return render_template("kinzo/chatbot.html")
+
+# KINZO PRICING PAGE
+@kinzo_bp.route("/pricing")
+def pricing():
+    return render_template("pricing.html")
