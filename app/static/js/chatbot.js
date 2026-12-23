@@ -84,28 +84,41 @@ newConversationButton.addEventListener("click", async function () {
 });
 
 // US-22: Display Previous Conversations
+// US-22: Display Previous Conversations
 function displayConversationHistory() {
 
     conversationHistoryList.innerHTML = "";
 
     if (conversationHistory.length === 0) {
-        conversationHistoryList.textContent = "No previous conversations yet.";
+        conversationHistoryList.textContent =
+            "No previous conversations yet.";
         return;
     }
 
-    conversationHistory.forEach(function (conversation, index) {
+    conversationHistory.forEach(function (conversation) {
 
         const button = document.createElement("button");
-
         button.textContent = conversation.title;
-        button.className = "history-toggle-btn";
+        button.className = "history-item";
 
         button.addEventListener("click", function () {
 
-           chatMessages.innerHTML = initialChatContent;
-           currentConversation = [...conversation.messages];
+            chatMessages.innerHTML = initialChatContent;
+            currentConversation = [...conversation.messages];
 
-           conversation.messages.forEach(function (item) {
+            conversation.messages.forEach(function (item) {
+                renderSavedMessage(item);
+            });
+
+            displayRecommendationOptions();
+            historyPanel.hidden = true;
+        });
+
+        conversationHistoryList.appendChild(button);
+    });
+}
+
+function renderSavedMessage(item) {
 
     const messageDiv = document.createElement("div");
     messageDiv.className = "message " + item.sender + "-message";
@@ -126,17 +139,6 @@ function displayConversationHistory() {
     content.appendChild(paragraph);
     messageDiv.appendChild(content);
     chatMessages.appendChild(messageDiv);
-
-});
-
-            displayRecommendationOptions();
-
-            historyPanel.hidden = true;
-        });
-
-        conversationHistoryList.appendChild(button);
-
-    });
 }
     // US-21: Price Filter
     priceFilterButton.addEventListener("click", function () {
