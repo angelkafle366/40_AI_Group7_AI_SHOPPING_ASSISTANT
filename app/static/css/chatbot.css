@@ -384,6 +384,45 @@ select {
     line-height: 1.5;
     margin-top: 8px;
 }
+/* PRODUCT CARD BUTTONS */
+.notify-button,
+.support-button,
+.comparison-button {
+    background: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.notify-button:hover,
+.support-button:hover,
+.comparison-button:hover {
+    background: #203d70;
+}
+
+.alternative-button {
+    background: white;
+    color: #142b52;
+    border: 1px solid #142b52;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.alternative-button:hover {
+    background: #eaf0fa;
+}
+
+.availability-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
 /* CHAT MESSAGES */
 .chatbot-messages {
     flex: 1;
