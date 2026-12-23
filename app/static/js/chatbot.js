@@ -16,7 +16,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const newConversationButton = document.getElementById("new-conversation-btn");
 
     // US-25: Preferred Language
-    const languageSelect = document.getElementById("language-select");
+   // US-26 and US-28: Support form
+    const humanSupportButton = document.getElementById("human-support-btn");
+    const supportModal = document.getElementById("support-modal");
+    const closeSupportModal = document.getElementById("close-support-modal");
+    const supportForm = document.getElementById("support-form");
+    const supportFormStatus = document.getElementById("support-form-status");
 
     // US-22: Store previous conversations
     const conversationHistory = [];
