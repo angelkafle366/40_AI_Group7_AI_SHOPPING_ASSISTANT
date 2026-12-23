@@ -462,3 +462,125 @@ td {
     font-size: 14px;
     font-weight: bold;
 }
+
+/* =================================
+   KINZO PREMIUM EMERALD THEME
+================================= */
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(ellipse at 85% 75%, rgba(52, 211, 153, 0.08), transparent 34%),
+        linear-gradient(135deg, #061C16, #092820 58%, #061C16);
+    color: #FFFFFF;
+}
+
+.navbar {
+    background: rgba(6, 28, 22, 0.96);
+    border-bottom: 1px solid rgba(52, 211, 153, 0.20);
+}
+
+.navbar span,
+.page-heading p,
+.form-section label,
+td,
+#empty-message {
+    color: #A7B8AF;
+}
+
+.page-heading h1,
+.form-section h2,
+.products-section h2,
+th {
+    color: #FFFFFF;
+}
+
+.primary-btn,
+.edit-btn,
+.features-btn {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: #061C16;
+}
+
+.primary-btn:hover,
+.edit-btn:hover,
+.features-btn:hover {
+    background: linear-gradient(135deg, #34D399, #10B981);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.22);
+}
+
+.secondary-btn {
+    background: rgba(9, 40, 32, 0.92);
+    color: #A7F3D0;
+    border: 1px solid rgba(52, 211, 153, 0.42);
+}
+
+.secondary-btn:hover {
+    border-color: #34D399;
+    color: #FFFFFF;
+}
+
+.form-section,
+.products-section,
+.features-modal-content {
+    background: linear-gradient(145deg, #092820, #061C16);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+}
+
+.form-section input,
+.form-section textarea {
+    background: #061C16;
+    color: #FFFFFF;
+    border: 1px solid rgba(52, 211, 153, 0.26);
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+    border-color: #34D399;
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.12);
+}
+
+thead {
+    background: #0D3B2E;
+}
+
+th,
+td {
+    border-bottom-color: rgba(52, 211, 153, 0.14);
+}
+
+.in-stock {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34D399;
+}
+
+.out-of-stock,
+.delete-btn {
+    background: rgba(185, 28, 28, 0.16);
+    color: #FCA5A5;
+}
+
+.features-modal {
+    background: rgba(3, 15, 11, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.close-features-btn {
+    color: #A7B8AF;
+}
+
+.close-features-btn:hover,
+.features-modal-content h2 {
+    color: #FFFFFF;
+}
+
+.features-subtitle,
+.feature-tag {
+    color: #A7B8AF;
+}
+
+.feature-tag {
+    background: #0D3B2E;
+    border: 1px solid rgba(52, 211, 153, 0.24);
+}
