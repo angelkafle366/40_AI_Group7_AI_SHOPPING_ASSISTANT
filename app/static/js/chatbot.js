@@ -555,6 +555,97 @@ function displayRecommendationOptions() {
 
     chatMessages.appendChild(section);
 }
+// --------------------------------------------------
+// US-26: TALK TO A HUMAN
+// --------------------------------------------------
+
+humanSupportButton.addEventListener("click", function () {
+    supportFormStatus.textContent = "";
+    supportFormStatus.className = "form-status";
+    supportModal.hidden = false;
+});
+
+closeSupportModal.addEventListener("click", function () {
+    supportModal.hidden = true;
+});
+
+supportModal.addEventListener("click", function (event) {
+    if (event.target === supportModal) {
+        supportModal.hidden = true;
+    }
+});
+
+// --------------------------------------------------
+// US-28: CONTACT INFORMATION AND CONSENT
+// --------------------------------------------------
+
+supportForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const consent = document.getElementById("contact-consent").checked;
+
+    if (!consent) {
+        supportFormStatus.textContent =
+            "Please provide consent before submitting.";
+        supportFormStatus.className = "form-status error";
+        return;
+    }
+
+    const formData = {
+        name: document.getElementById("contact-name").value.trim(),
+        email: document.getElementById("contact-email").value.trim(),
+        phone: document.getElementById("contact-phone").value.trim(),
+        message: document.getElementById("support-message").value.trim(),
+        consent: consent
+    };
+
+    if (!formData.name || !formData.email) {
+        supportFormStatus.textContent =
+            "Please enter your name and email.";
+        supportFormStatus.className = "form-status error";
+        return;
+    }
+
+    const submitButton = document.getElementById("submit-support-btn");
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const response = await fetch("/api/leads/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to submit your request.");
+        }
+
+        supportFormStatus.textContent =
+            data.message || "Your contact request has been submitted.";
+        supportFormStatus.className = "form-status success";
+
+        displayMessage(
+            data.message || "Your support request has been submitted.",
+            "bot"
+        );
+
+        supportForm.reset();
+
+    } catch (error) {
+        supportFormStatus.textContent = error.message;
+        supportFormStatus.className = "form-status error";
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Request";
+    }
+});
+
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
