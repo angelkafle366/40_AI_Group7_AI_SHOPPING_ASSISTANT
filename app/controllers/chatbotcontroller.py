@@ -14,9 +14,13 @@ class ChatbotController:
         if not message or not message.strip():
             return None
 
-        intent = IntentModel.detect_intent(message, last_product)
-        text = message.lower()
+        intent = LLMService.detect_intent(message, last_product)
 
+        # Fallback to the existing keyword detector if AI detection fails
+        if intent is None:
+          intent = IntentModel.detect_intent(message, last_product)
+
+        text = message.lower()
         # US-11: Remember shopper preferences
         preferences = preferences or []
 
@@ -711,9 +715,7 @@ class ChatbotController:
         if ai_response:
             response = ai_response
 
-
-    
-
+       
         return {
             "message": message,
             "intent": intent,

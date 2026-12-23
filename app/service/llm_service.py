@@ -104,7 +104,8 @@ class LLMService:
                 ],
                 options={
                     "temperature": 0.2
-                }
+                },
+                keep_alive="10m"
             )
 
             return result["message"]["content"].strip()
