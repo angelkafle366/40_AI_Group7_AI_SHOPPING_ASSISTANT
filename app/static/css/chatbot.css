@@ -135,6 +135,79 @@ select {
     color: #142b52;
     margin-bottom: 12px;
 }
+#conversation-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#conversation-history-list p {
+    color: #666;
+    font-size: 14px;
+}
+
+.history-item {
+    padding: 10px;
+    text-align: left;
+    background: #eaf0fa;
+    color: #142b52;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CHAT MESSAGES */
+.chatbot-messages {
+    flex: 1;
+    padding: 22px;
+    overflow-y: auto;
+    background: #f8faff;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: #142b52;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.message-content {
+    background: white;
+    padding: 14px;
+    border-radius: 0 12px 12px 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.message-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #26354b;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .message-content {
+    background: #e3ebf8;
+    border-radius: 12px 0 12px 12px;
+}
 /* CHAT MESSAGES */
 .chatbot-messages {
     flex: 1;
