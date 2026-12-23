@@ -757,3 +757,80 @@ body {
 .footer .copyright {
     color: #829C8D;
 }
+
+
+/* =================================
+   FLOWING EMERALD LIGHT EFFECTS
+================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Large flowing emerald light */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 1250px;
+    height: 650px;
+    top: -170px;
+    left: 35%;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 56%,
+        rgba(16, 190, 120, 0.04) 57%,
+        rgba(32, 201, 135, 0.30) 58%,
+        rgba(64, 235, 165, 0.75) 58.5%,
+        rgba(32, 201, 135, 0.22) 59.2%,
+        transparent 61%
+    );
+
+    transform: rotate(-24deg);
+    filter: drop-shadow(0 0 16px rgba(32, 201, 135, 0.45));
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Second sweeping emerald curve */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 1050px;
+    height: 430px;
+    top: 180px;
+    left: 20%;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 56%,
+        rgba(16, 190, 120, 0.04) 57%,
+        rgba(32, 201, 135, 0.25) 58%,
+        rgba(64, 235, 165, 0.85) 58.5%,
+        rgba(32, 201, 135, 0.18) 59.2%,
+        transparent 61%
+    );
+
+    transform: rotate(-13deg);
+    filter: drop-shadow(0 0 20px rgba(32, 201, 135, 0.5));
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep all hero content above the light effects */
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Subtle emerald glow behind other sections */
+.process-section,
+.section,
+.pricing-section {
+    position: relative;
+    overflow: hidden;
+}
