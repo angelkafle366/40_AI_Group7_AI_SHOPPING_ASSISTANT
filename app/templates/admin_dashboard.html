@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINZO | Business Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/chatbot.css') }}">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <header class="admin-header">
+        <h1>KINZO Business Dashboard</h1>
+        <p>Conversation analytics and knowledge improvement</p>
+    </header>
+
+    <!-- US-29: CONVERSATION ANALYTICS -->
+    <section class="admin-section">
+
+        <h2>Conversation Analytics</h2>
+
+        <button id="refresh-analytics" class="admin-refresh">
+            Refresh Analytics
+        </button>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p>Total Conversations</p>
+                <h3 id="total-conversations">0</h3>
+            </div>
+
+            <div class="analytics-card">
+                <p>Total Messages</p>
+                <h3 id="total-messages">0</h3>
+            </div>
+
+            <div class="analytics-card">
+                <p>Support Escalations</p>
+                <h3 id="total-escalations">0</h3>
+            </div>
+
+            <div class="analytics-card">
+                <p>Contact Requests</p>
+                <h3 id="total-leads">0</h3>
+            </div>
+
+        </div>
+
+        <p id="analytics-status" class="admin-status"></p>
+
+    </section>
+
+    <!-- US-29: POPULAR PRODUCTS -->
+    <section class="admin-section">
+
+        <h2>Popular Products</h2>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Interactions</th>
+                </tr>
+            </thead>
+
+            <tbody id="popular-products-body">
+                <tr>
+                    <td colspan="2">No analytics available.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+    <!-- US-29: COMMON QUESTIONS -->
+    <section class="admin-section">
+
+        <h2>Common Customer Questions</h2>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Question</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+
+            <tbody id="common-questions-body">
+                <tr>
+                    <td colspan="2">No questions available.</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+
+</body>
+</html>
