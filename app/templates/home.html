@@ -10,7 +10,7 @@
 
 <body>
     <header class="navbar">
-        <a href="/" class="logo">KINZO<span>.</span></a>
+        <a href="{{ url_for('kinzo.home') }}" class="logo">KINZO<span>.</span></a>
 
         <button class="menu-toggle"
                 type="button"
@@ -23,6 +23,7 @@
         </button>
 
         <nav class="nav-links" id="main-navigation">
+            <a href="{{ url_for('kinzo.home') }}" class="active" aria-current="page">Home</a>
             <a href="{{ url_for('kinzo.features') }}">Features</a>
             <a href="#how-it-works">How It Works</a>
             <a href="{{ url_for('kinzo.pricing') }}">Pricing</a>
@@ -73,7 +74,7 @@
 
                     <div class="preview-input">
                         <span>Type your message...</span>
-                        <button type="button">Send</button>
+                        <a href="{{ url_for('kinzo.chatbot_page') }}" class="preview-send-button">Send</a>
                     </div>
                     <p class="preview-note">Interactive demo available</p>
                 </div>
@@ -148,7 +149,7 @@
     </main>
 
     <footer class="footer">
-        <a href="/" class="logo">KINZO<span>.</span></a>
+        <a href="{{ url_for('kinzo.home') }}" class="logo">KINZO<span>.</span></a>
         <p>AI shopping assistance for modern businesses.</p>
         <p class="copyright">&copy; 2026 KINZO</p>
     </footer>

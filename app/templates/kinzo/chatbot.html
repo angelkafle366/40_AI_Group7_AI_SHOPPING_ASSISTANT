@@ -24,6 +24,7 @@
         </div>
 
         <span class="online-status">● Online</span>
+        <a class="chatbot-home-link" href="{{ url_for('kinzo.home') }}">Home</a>
     </header>
 
     <!-- PREFERRED LANGUAGE -->
@@ -37,7 +38,9 @@
 
     <!-- CONVERSATION HISTORY -->
     <div class="conversation-history">
-        <button id="history-toggle-btn" class="history-toggle-btn">
+        <button id="history-toggle-btn" class="history-toggle-btn"
+                type="button" aria-expanded="false"
+                aria-controls="conversation-history-panel">
             Conversation History
         </button>
 
@@ -123,22 +126,24 @@
         <input
             type="text"
             id="user-message"
+            aria-label="Message to KINZO"
             placeholder="Tell me what you're looking for..."
         >
 
-        <button id="send-message-btn">Send</button>
+        <button id="send-message-btn" type="button">Send</button>
     </footer>
 
 </div>
 
 <!-- US-26, US-28: SUPPORT AND CONTACT MODAL -->
 <div id="support-modal" class="modal-overlay" hidden>
-    <div class="modal-content">
+    <div class="modal-content" role="dialog" aria-modal="true"
+         aria-labelledby="support-modal-title">
 
         <button type="button" id="close-support-modal"
-                class="modal-close">&times;</button>
+                class="modal-close" aria-label="Close support form">&times;</button>
 
-        <h2>Contact Our Support Team</h2>
+        <h2 id="support-modal-title">Contact Our Support Team</h2>
 
         <p>Leave your details and our team can follow up with you.</p>
 
