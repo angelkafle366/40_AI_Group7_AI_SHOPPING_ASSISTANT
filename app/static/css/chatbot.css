@@ -13,14 +13,6 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    color: #26354b;
-}
-
-button,
-input,
-textarea,
-select {
-    font-family: inherit;
 }
 
 /* CHATBOT CONTAINER */
