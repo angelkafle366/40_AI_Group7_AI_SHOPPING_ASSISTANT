@@ -248,6 +248,16 @@ select {
     color: white;
     border-color: #142b52;
 }
+/* FEATURE SUGGESTIONS */
+.feature-section {
+    padding: 15px;
+}
+
+.feature-btn {
+    border-color: #263b68;
+    color: #263b68;
+}
+
 /* CHAT MESSAGES */
 .chatbot-messages {
     flex: 1;
