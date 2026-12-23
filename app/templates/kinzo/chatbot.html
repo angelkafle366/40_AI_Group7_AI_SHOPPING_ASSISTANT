@@ -11,157 +11,98 @@
 
 <body>
 
-    <div class="chatbot-container">
+<div class="chatbot-container">
 
-        <!- CHATBOT HEADERss ->
-        <header class="chatbot-header">
-            <div class="brand">
-                <div class="brand-logo">K</div>
-                <div>
-                    <h2>KINZO </h2>
-                    <p>Your's AI Shopping Assistant</p>
-                </div>
+    <!-- CHATBOT HEADER -->
+    <header class="chatbot-header">
+        <div class="brand">
+            <div class="brand-logo">K</div>
+            <div>
+                <h2>KINZO</h2>
+                <p>Your AI Shopping Assistant</p>
             </div>
-
-            <span class="online-status">● Online</span>
-        </header>
-
-        <!-- US-25: Preferred Language -->
-        <div class="language-selector">
-
-            <label for="language-select">Language:</label>
-
-            <select id="language-select">
-                <option value="en">English</option>
-                <option value="ne">नेपाली (Nepali)</option>
-            </select>
-
         </div>
 
-    <!-- US-22: Conversation History -->
-<div class="conversation-history">
+        <span class="online-status">● Online</span>
+    </header>
 
-    <button id="history-toggle-btn" class="history-toggle-btn">
-        Conversation History
-    </button>
+    <!-- PREFERRED LANGUAGE -->
+    <div class="language-selector">
+        <label for="language-select">Language:</label>
+        <select id="language-select">
+            <option value="en">English</option>
+            <option value="ne">नेपाली (Nepali)</option>
+        </select>
+    </div>
 
-    <div id="conversation-history-panel" class="history-panel" hidden>
-
-        <h3>Previous Conversations</h3>
-
-        <button id="new-conversation-btn" class="history-toggle-btn">
-            + New Conversation
+    <!-- CONVERSATION HISTORY -->
+    <div class="conversation-history">
+        <button id="history-toggle-btn" class="history-toggle-btn">
+            Conversation History
         </button>
 
-        <div id="conversation-history-list">
-            <p>No previous conversations yet.</p>
-        </div>
+        <div id="conversation-history-panel" class="history-panel" hidden>
+            <h3>Previous Conversations</h3>
 
+            <button id="new-conversation-btn" class="history-toggle-btn">
+                + New Conversation
+            </button>
+
+            <div id="conversation-history-list">
+                <p>No previous conversations yet.</p>
+            </div>
+        </div>
     </div>
 
-</div>   
+    <!-- CHAT MESSAGES -->
+    <main class="chatbot-messages" id="chat-messages">
 
-        <!-- CHAT MESSAGES -->
-        <main class="chatbot-messages" id="chat-messages">
-
-            <div class="message bot-message">
-                <div class="message-avatar">K</div>
-
-                <div class="message-content">
-                    <p>Hello! Welcome to KINZO. How can I help you shop today?</p>
-                </div>
+        <div class="message bot-message">
+            <div class="message-avatar">K</div>
+            <div class="message-content">
+                <p>Hello! Welcome to KINZO. How can I help you shop today?</p>
             </div>
-
-           <!-- CATEGORY OPTIONS -->
-            <div class="category-section">
-                <p class="category-heading">Explore product categories</p>
-
-                <div class="category-options" id="category-options">
-                    <button class="category-btn" data-category="Fashion">
-                        Fashion
-                    </button>
-
-                    <button class="category-btn" data-category="Electronics">
-                        Electronics
-                    </button>
-
-                    <button class="category-btn" data-category="Beauty">
-                        Beauty
-                    </button>
-
-                    <button class="category-btn" data-category="Home & Living">
-                        Home & Living
-                    </button>
-
-                    <button class="category-btn" data-category="Sports">
-                        Sports
-                    </button>
-                </div>
-            </div>
-
-            <!-- FEATURE SUGGESTIONS - US-07 -->
-    <div class="feature-section">
-
-        <p class="feature-heading">
-            What features are you looking for?
-        </p>
-
-        <div class="feature-options" id="feature-options">
-
-            <button class="feature-btn" data-feature="Comfortable">
-                Comfortable
-            </button>
-
-            <button class="feature-btn" data-feature="Lightweight">
-                Lightweight
-            </button>
-
-            <button class="feature-btn" data-feature="UV Protection">
-                UV Protection
-            </button>
-
         </div>
 
-    </div>
+        <!-- PRODUCT CATEGORIES -->
+        <div class="category-section">
+            <p class="category-heading">Explore product categories</p>
 
-    <!-- US-21: PRODUCT FILTERS -->
-            <div class="filter-section">
-
-                <p class="filter-heading">Filter Products</p>
-
-                <input
-                    type="number"
-                    id="filter-price"
-                    placeholder="Enter maximum price (NPR)"
-                    min="0"
-                >
-
-                <button id="filter-price-btn">
-                    Apply Price Filter
-                </button>
-
-                <button id="filter-stock-btn">
-                    Show In-Stock Products
-                </button>
-
+            <div class="category-options" id="category-options">
+                <button class="category-btn" data-category="Fashion">Fashion</button>
+                <button class="category-btn" data-category="Electronics">Electronics</button>
+                <button class="category-btn" data-category="Beauty">Beauty</button>
+                <button class="category-btn" data-category="Home & Living">Home & Living</button>
+                <button class="category-btn" data-category="Sports">Sports</button>
             </div>
+        </div>
 
-        </main>
+        <!-- FEATURE SUGGESTIONS -->
+        <div class="feature-section">
+            <p class="feature-heading">What features are you looking for?</p>
 
-        <!-- MESSAGE INPUT -->
-        <footer class="chatbot-input-area">
+            <div class="feature-options" id="feature-options">
+                <button class="feature-btn" data-feature="Comfortable">Comfortable</button>
+                <button class="feature-btn" data-feature="Lightweight">Lightweight</button>
+                <button class="feature-btn" data-feature="UV Protection">UV Protection</button>
+            </div>
+        </div>
+
+        <!-- PRODUCT FILTERS -->
+        <div class="filter-section">
+            <p class="filter-heading">Filter Products</p>
+
             <input
-                type="text"
-                id="user-message"
-                placeholder="Tell me what you're looking for..."
+                type="number"
+                id="filter-price"
+                placeholder="Enter maximum price (NPR)"
+                min="0"
             >
 
-            <button id="send-message-btn">Send</button>
-        </footer>
-
-    </div>
-
-    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+            <button id="filter-price-btn">Apply Price Filter</button>
+            <button id="filter-stock-btn">Show In-Stock Products</button>
+        </div>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
 
 </body>
 </html>
