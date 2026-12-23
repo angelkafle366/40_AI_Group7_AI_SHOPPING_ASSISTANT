@@ -140,19 +140,31 @@ function renderSavedMessage(item) {
     messageDiv.appendChild(content);
     chatMessages.appendChild(messageDiv);
 }
-    // US-21: Price Filter
-    priceFilterButton.addEventListener("click", function () {
+// --------------------------------------------------
+// US-21: PRODUCT FILTERS
+// --------------------------------------------------
 
-        const maximumPrice = priceFilterInput.value.trim();
+priceFilterButton.addEventListener("click", function () {
 
-        if (!maximumPrice || Number(maximumPrice) < 0) {
-            displayMessage("Please enter a valid maximum price.", "bot");
-            return;
-        }
+    const maximumPrice = priceFilterInput.value.trim();
 
-        userMessage.value = "Show me products under " + maximumPrice;
-        sendMessage();
-    });
+    if (
+        !maximumPrice ||
+        !Number.isFinite(Number(maximumPrice)) ||
+        Number(maximumPrice) < 0
+    ) {
+        displayMessage("Please enter a valid maximum price.", "bot");
+        return;
+    }
+
+    userMessage.value = "Show me products under NPR " + maximumPrice;
+    sendMessage();
+});
+
+stockFilterButton.addEventListener("click", function () {
+    userMessage.value = "Show me available products";
+    sendMessage();
+});
 
 
     // US-21: Stock Filter
