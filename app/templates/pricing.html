@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINZO | Pricing Plans</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/pricing.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="pricing-navbar">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">K</span>
+            <span>KINZO</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#features">Features</a>
+            <a href="/#how-it-works">How It Works</a>
+            <a href="{{ url_for('kinzo.pricing') }}" class="active">Pricing</a>
+        </nav>
+
+        <a href="{{ url_for('kinzo.chatbot_page') }}"
+           class="nav-cta">
+            Try KINZO →
+        </a>
+
+    </header>
+
+
+    <!-- PRICING HERO -->
+    <main class="pricing-main">
+
+        <section class="pricing-heading">
+
+            <span class="pricing-label">
+                ✦ &nbsp; Simple & Transparent Pricing
+            </span>
+
+            <h1>
+                Choose the <span>Perfect</span> Plan
+            </h1>
+
+            <p>
+                Start free, upgrade anytime. Get more power for your AI chatbot.
+            </p>
+
+        </section>
+
+
+        <!-- PRICING CARDS -->
+        <section class="pricing-cards" id="plans">
+
+
+            <!-- FREE PLAN -->
+            <div class="price-card">
+
+                <div class="plan-heading">
+
+                    <div class="plan-icon">♔</div>
+
+                    <div>
+                        <h2>Free Plan</h2>
+                        <p>Perfect for trying out KINZO</p>
+                    </div>
+
+                </div>
+
+                <div class="price">
+                    <strong>$0</strong>
+                    <span>/ month</span>
+                </div>
+
+                <div class="card-divider"></div>
+
+                <ul class="features-list">
+                    <li>1 Chatbot</li>
+                    <li>Up to 1,000 messages/month</li>
+                    <li>Basic customization</li>
+                    <li>Standard support</li>
+                </ul>
+
+                <a href="{{ url_for('kinzo.chatbot_page') }}"
+                   class="plan-button outline">
+                    Start Free &nbsp; →
+                </a>
+
+            </div>
+
+
+            <!-- PRO PLAN -->
+            <div class="price-card popular">
+
+                <div class="popular-badge">
+                    ★ &nbsp; Most Popular
+                </div>
+
+                <div class="plan-heading">
+
+                    <div class="plan-icon">♛</div>
+
+                    <div>
+                        <h2>Pro Plan</h2>
+                        <p>For growing businesses</p>
+                    </div>
+
+                </div>
+
+                <div class="price">
+                    <strong>$19</strong>
+                    <span>/ month</span>
+                </div>
+
+                <div class="card-divider"></div>
+
+                <ul class="features-list">
+                    <li>Up to 3 Chatbots</li>
+                    <li>Up to 10,000 messages/month</li>
+                    <li>Advanced customization</li>
+                    <li>Upload PDF, CSV, Excel</li>
+                    <li>Priority support</li>
+                </ul>
+
+                <a href="{{ url_for('kinzo.chatbot_page') }}"
+                   class="plan-button filled">
+                    Get Started &nbsp; →
+                </a>
+
+            </div>
+
+
+            <!-- BUSINESS PLAN -->
+            <div class="price-card">
+
+                <div class="plan-heading">
+
+                    <div class="plan-icon">▣</div>
+
+                    <div>
+                        <h2>Business Plan</h2>
+                        <p>For large teams & enterprises</p>
+                    </div>
+
+                </div>
+
+                <div class="price">
+                    <strong>$49</strong>
+                    <span>/ month</span>
+                </div>
+
+                <div class="card-divider"></div>
+
+                <ul class="features-list">
+                    <li>Unlimited Chatbots</li>
+                    <li>Up to 100,000 messages/month</li>
+                    <li>Full customization</li>
+                    <li>RAG with multiple sources</li>
+                    <li>Dedicated support & analytics</li>
+                </ul>
+
+                <a href="{{ url_for('kinzo.chatbot_page') }}"
+                   class="plan-button outline">
+                    Contact Sales &nbsp; →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- BENEFITS -->
+        <section class="benefits">
+
+            <div>
+                <span>ϟ</span>
+                Instant Setup
+            </div>
+
+            <div>
+                <span>♢</span>
+                Secure & Reliable
+            </div>
+
+            <div>
+                <span>♧</span>
+                24/7 Support
+            </div>
+
+            <div>
+                <span>▥</span>
+                Powerful Analytics
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
