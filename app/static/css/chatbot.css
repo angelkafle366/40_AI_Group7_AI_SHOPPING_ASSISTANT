@@ -741,3 +741,233 @@ select {
         min-width: 550px;
     }
 }
+
+/* =================================
+   KINZO PREMIUM EMERALD THEME
+================================= */
+
+body {
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(16, 185, 129, 0.16), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(52, 211, 153, 0.10), transparent 32%),
+        linear-gradient(135deg, #061C16, #092820 52%, #061C16);
+    color: #FFFFFF;
+}
+
+.chatbot-container {
+    background: linear-gradient(145deg, rgba(9, 40, 32, 0.98), rgba(6, 28, 22, 0.98));
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42), 0 0 30px rgba(16, 185, 129, 0.08);
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, #0D3B2E, #092820);
+    border-bottom: 1px solid rgba(52, 211, 153, 0.20);
+}
+
+.brand-logo,
+.message-avatar {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: #061C16;
+}
+
+.brand p,
+.online-status,
+#conversation-history-list p {
+    color: #A7B8AF;
+}
+
+.language-selector,
+.conversation-history,
+.filter-section {
+    background: rgba(6, 28, 22, 0.78);
+}
+
+.language-selector label,
+.filter-heading,
+.history-panel h3 {
+    color: #A7F3D0;
+}
+
+.language-selector select,
+.filter-section input,
+.chatbot-input-area input {
+    background: #092820;
+    color: #FFFFFF;
+    border-color: rgba(52, 211, 153, 0.28);
+}
+
+.history-panel {
+    background: #092820;
+    border-color: rgba(52, 211, 153, 0.20);
+}
+
+.history-toggle-btn,
+.filter-section button,
+.chatbot-input-area button,
+.notify-button,
+.support-button,
+.comparison-button {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: #061C16;
+}
+
+.history-toggle-btn:hover,
+.filter-section button:hover,
+.chatbot-input-area button:hover,
+.notify-button:hover,
+.support-button:hover,
+.comparison-button:hover {
+    background: linear-gradient(135deg, #34D399, #10B981);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
+}
+
+.history-item {
+    background: #0D3B2E;
+    color: #A7F3D0;
+    border: 1px solid rgba(52, 211, 153, 0.16);
+}
+
+.chatbot-messages {
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(16, 185, 129, 0.07), transparent 45%),
+        #061C16;
+}
+
+.message-content,
+.availability-card,
+.comparison-card,
+.modal-content {
+    background: linear-gradient(145deg, #092820, #071F18);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.message-content p,
+.availability-card p,
+.comparison-card p,
+.availability-quantity,
+.comparison-table td {
+    color: #A7B8AF;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, #10B981, #0D8A64);
+    border: none;
+}
+
+.user-message .message-content p {
+    color: #FFFFFF;
+}
+
+.category-btn,
+.feature-btn,
+.alternative-button {
+    background: rgba(9, 40, 32, 0.92);
+    color: #A7F3D0;
+    border: 1px solid rgba(52, 211, 153, 0.48);
+}
+
+.category-btn:hover,
+.feature-btn:hover,
+.alternative-button:hover {
+    background: #0D3B2E;
+    color: #FFFFFF;
+    border-color: #34D399;
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.16);
+}
+
+.in-stock {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34D399;
+}
+
+.out-of-stock,
+.unavailable-message {
+    color: #FCA5A5;
+}
+
+.out-of-stock {
+    background: rgba(185, 28, 28, 0.18);
+}
+
+.comparison-table th,
+.comparison-table td {
+    border-bottom-color: rgba(52, 211, 153, 0.14);
+}
+
+.comparison-table th {
+    background: #0D3B2E;
+    color: #A7F3D0;
+}
+
+.modal-overlay {
+    background: rgba(3, 15, 11, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content h2,
+.availability-card h3,
+.comparison-card h3 {
+    color: #FFFFFF;
+}
+
+.modal-content > p,
+.support-description,
+.support-heading,
+.support-section,
+.form-status {
+    color: #A7B8AF;
+}
+
+.support-section {
+    background: #092820;
+    border: 1px solid rgba(52, 211, 153, 0.16);
+}
+
+/* ADMIN DASHBOARD */
+.admin-header,
+.admin-section,
+.analytics-card {
+    background: linear-gradient(145deg, #092820, #061C16);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+.admin-header {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28), 0 0 24px rgba(16, 185, 129, 0.08);
+}
+
+.admin-header h1,
+.admin-section h2,
+.analytics-card h3 {
+    color: #FFFFFF;
+}
+
+.admin-header p,
+.analytics-card p,
+.admin-status,
+.admin-table td {
+    color: #A7B8AF;
+}
+
+.admin-table th,
+.admin-table td {
+    border-bottom-color: rgba(52, 211, 153, 0.14);
+}
+
+.admin-table th {
+    background: #0D3B2E;
+    color: #A7F3D0;
+}
+
+.admin-refresh,
+.admin-table button {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: #061C16;
+}
+
+.admin-refresh:hover,
+.admin-table button:hover {
+    background: linear-gradient(135deg, #34D399, #10B981);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
+}
