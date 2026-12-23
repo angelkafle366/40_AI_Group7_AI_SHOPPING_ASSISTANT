@@ -1,0 +1,55 @@
+
+/* KINZO DARK GREEN LAYERED WAVE BACKGROUND */
+
+.features-page {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #000e09;
+    color: #ffffff;
+}
+
+/* Outer lighter green wave */
+.features-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -320px;
+    left: -10%;
+    width: 120%;
+    height: 650px;
+    border-radius: 0 0 50% 50%;
+    transform: rotate(-5deg);
+    background: linear-gradient(
+        180deg,
+        #08734e 0%,
+        #045237 45%,
+        #012b1e 78%,
+        #000e09 100%
+    );
+    filter: blur(35px);
+    opacity: 0.8;
+}
+
+/* Deep emerald inner flowing wave */
+.features-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 120px;
+    left: -15%;
+    width: 130%;
+    height: 650px;
+    border-radius: 48% 52% 42% 58%;
+    transform: rotate(-8deg);
+    background: linear-gradient(
+        135deg,
+        #064a35 0%,
+        #023a2a 35%,
+        #012619 70%,
+        #000e09 100%
+    );
+    filter: blur(55px);
+    opacity: 0.75;
+}
