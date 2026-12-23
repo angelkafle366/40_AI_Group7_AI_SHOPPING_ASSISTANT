@@ -3,14 +3,22 @@
 ================================= */
 
 :root {
-    --navy: #102a56;
-    --blue: #3167d5;
-    --dark-blue: #173b70;
-    --light-blue: #eaf1ff;
-    --background: #f8faff;
-    --text: #1d2b43;
-    --muted: #68778d;
-    --white: #ffffff;
+    /* Deep Emerald Theme */
+    --navy: #F4F7F4;
+    --blue: #087A52;
+    --dark-blue: #064D37;
+    --light-blue: #0B2920;
+    --background: #061C15;
+    --text: #F4F7F4;
+    --muted: #B8C8C0;
+    --white: #FFFFFF;
+
+    /* Additional theme colours */
+    --emerald-light: #20C987;
+    --emerald-accent: #65DDA8;
+    --emerald-border: #14583F;
+    --emerald-card: #0B2920;
+    --emerald-dark: #031A14;
 }
 
 * {
@@ -517,5 +525,206 @@ a {
     .steps-grid {
         grid-template-columns: 1fr;
     }
+}
+/* =================================
+   KINZO DEEP EMERALD THEME
+================================= */
+
+/* Main website */
+body {
+    background: var(--emerald-dark);
+    color: var(--text);
+}
+
+/* Navigation */
+.navbar {
+    background: var(--emerald-dark);
+    border-bottom: 1px solid var(--emerald-border);
+}
+
+.logo {
+    color: var(--text);
+}
+
+.logo span {
+    color: var(--emerald-light);
+}
+
+.nav-links a,
+.login-link {
+    color: var(--text);
+}
+
+.nav-links a:hover,
+.login-link:hover {
+    color: var(--emerald-light);
+}
+
+/* Buttons */
+.nav-button,
+.primary-button {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.nav-button:hover,
+.primary-button:hover {
+    background: var(--emerald-light);
+    color: var(--emerald-dark);
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--emerald-accent);
+}
+
+.secondary-button:hover {
+    border-color: var(--emerald-light);
+    color: var(--emerald-light);
+}
+
+/* Hero */
+.hero {
+    background: var(--emerald-dark);
+}
+
+.hero h1 {
+    color: var(--text);
+}
+
+.hero h1 span,
+.eyebrow {
+    color: var(--emerald-light);
+}
+
+.hero-content > p,
+.hero-points {
+    color: var(--muted);
+}
+
+/* Chatbot preview */
+.visual-card {
+    background: var(--emerald-card);
+    border-color: var(--emerald-border);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.visual-header {
+    border-bottom-color: var(--emerald-border);
+}
+
+.visual-header h3 {
+    color: var(--text);
+}
+
+.bot-icon,
+.feature-icon {
+    background: #123C2C;
+    color: var(--emerald-light);
+}
+
+.bot-message {
+    background: #123C2C;
+    color: var(--text);
+}
+
+.user-message,
+.preview-input button {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.preview-input {
+    background: var(--emerald-dark);
+    border-color: var(--emerald-border);
+}
+
+.preview-input span,
+.preview-note {
+    color: var(--muted);
+}
+
+/* General sections */
+.section {
+    background: var(--emerald-dark);
+}
+
+.section-heading h2,
+.pricing-section h2 {
+    color: var(--text);
+}
+
+.section-heading p,
+.pricing-section p {
+    color: var(--muted);
+}
+
+/* Feature cards */
+.feature-card {
+    background: var(--emerald-card);
+    border-color: var(--emerald-border);
+}
+
+.feature-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card h3 {
+    color: var(--text);
+}
+
+.feature-card p {
+    color: var(--muted);
+}
+
+/* How it works */
+.process-section {
+    background: #071F18;
+}
+
+.step-card {
+    background: var(--emerald-card);
+    border-color: var(--emerald-border);
+}
+
+.step-number {
+    color: var(--emerald-light);
+}
+
+.step-card h3 {
+    color: var(--text);
+}
+
+.step-card p {
+    color: var(--muted);
+}
+
+/* Final CTA */
+.pricing-section {
+    background: var(--emerald-dark);
+}
+
+/* Footer */
+.footer {
+    background: #020F0B;
+    color: var(--text);
+    border-top: 1px solid var(--emerald-border);
+}
+
+.footer .logo {
+    color: var(--text);
+}
+
+.footer .logo span {
+    color: var(--emerald-light);
+}
+
+.footer p {
+    color: var(--muted);
+}
+
+.footer .copyright {
+    color: #82968B;
 }
 
