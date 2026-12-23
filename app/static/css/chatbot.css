@@ -257,7 +257,40 @@ select {
     border-color: #263b68;
     color: #263b68;
 }
+/* PRODUCT FILTERS */
+.filter-section {
+    padding: 15px;
+    margin: 10px;
+    background: #f4f6fa;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
+.filter-heading {
+    color: #142b52;
+    font-weight: bold;
+}
+
+.filter-section input {
+    padding: 10px;
+    border: 1px solid #ccd6e6;
+    border-radius: 6px;
+}
+
+.filter-section button {
+    background: #142b52;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-section button:hover {
+    background: #203d70;
+}
 /* CHAT MESSAGES */
 .chatbot-messages {
     flex: 1;
