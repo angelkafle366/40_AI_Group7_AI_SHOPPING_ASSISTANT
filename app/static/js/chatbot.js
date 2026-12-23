@@ -658,29 +658,70 @@ featureOptions.addEventListener("click", function (event) {
 
 });
 
-// HANDLE TEXT MESSAGE
+// --------------------------------------------------
+// US-27: ESCALATION DISPLAY
+// --------------------------------------------------
+
+function displayEscalationStatus(data) {
+
+    if (!data || !data.escalated) {
+        return;
+    }
+
+    const message = data.message ||
+        "Your question has been sent for further review.";
+
+    displayMessage(message, "bot");
+}
+
+// --------------------------------------------------
+// US-18: RESTOCK NOTIFICATIONS
+// --------------------------------------------------
+
+async function checkRestockNotifications() {
+
+    try {
+        const response = await fetch("/api/products/notifications");
+        const data = await response.json();
+
+        if (!response.ok || !Array.isArray(data.notifications)) {
+            return;
+        }
+
+        data.notifications.forEach(function (notification) {
+            displayMessage(notification.message, "bot");
+        });
+
+    } catch (error) {
+        console.error("Notification checking error:", error);
+    }
+}
+
+// --------------------------------------------------
+// SEND CHAT MESSAGE
+// --------------------------------------------------
+
 async function sendMessage() {
 
     const message = userMessage.value.trim();
 
-    if (message === "") return;
+    if (!message || sendButton.disabled) {
+        return;
+    }
 
     displayMessage(message, "user");
 
     sendButton.disabled = true;
     sendButton.textContent = "Sending...";
-       
+
     userMessage.value = "";
-    userMessage.focus();
 
     try {
-
         const response = await fetch("/api/chatbot/message", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            
             body: JSON.stringify({
                 message: message,
                 language: selectedLanguage
@@ -697,32 +738,60 @@ async function sendMessage() {
             return;
         }
 
-        displayMessage(data.response, "bot");
+        displayMessage(
+            data.response || "I couldn't generate a response.",
+            "bot"
+        );
+
+        if (
+            data.product &&
+            (
+                data.intent === "availability" ||
+                data.intent === "restock_notification"
+            )
+        ) {
+            displayProductAvailability(data.product);
+        }
+
+        if (data.comparison && Array.isArray(data.comparison)) {
+            displayComparison(data.comparison);
+        } else if (
+            data.intent === "comparison" &&
+            Array.isArray(data.products)
+        ) {
+            displayComparison(data.products);
+        }
+
+        displayEscalationStatus(data);
 
     } catch (error) {
-
+        console.error("Chatbot error:", error);
         displayMessage(
             "Sorry! Unable to connect to KINZO. Please try again.",
             "bot"
         );
-
-        console.error("Chatbot error:", error);
-    }
-    finally {
+    } finally {
         sendButton.disabled = false;
         sendButton.textContent = "Send";
+        userMessage.focus();
+    }
 }
-}
+
+// --------------------------------------------------
+// INITIALISE CHATBOT
+// --------------------------------------------------
+
+checkRestockNotifications();
+setInterval(checkRestockNotifications, 10000);
+
 displayRecommendationOptions();
-    // SEND BUTTON
-    sendButton.addEventListener("click", sendMessage);
 
-    // ENTER KEY
-    userMessage.addEventListener("keydown", function (event) {
+sendButton.addEventListener("click", sendMessage);
 
-        if (event.key === "Enter") {
-            sendMessage();
-        }
-    });
+userMessage.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
 
 });
