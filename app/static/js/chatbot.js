@@ -30,8 +30,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const viewedProductIds = new Set();
 
     // US-25: Save selected language
-    let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
+  let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
 
+  if (!["en", "ne"].includes(selectedLanguage)) {
+    selectedLanguage = "en";
+}
     languageSelect.value = selectedLanguage;
 
     languageSelect.addEventListener("change", function () {
@@ -52,7 +55,7 @@ historyToggleButton.addEventListener("click", function () {
 });
 
 // US-22: Start a New Conversation
-newConversationButton.addEventListener("click", function () {
+newConversationButton.addEventListener("click", async function () {
 
     if (currentConversation.length > 0) {
         conversationHistory.push({
@@ -63,15 +66,21 @@ newConversationButton.addEventListener("click", function () {
         });
     }
 
+    try {
+        await fetch("/api/chatbot/new-conversation", {
+            method: "POST"
+        });
+    } catch (error) {
+        console.error("New conversation error:", error);
+    }
+
     currentConversation = [];
     chatMessages.innerHTML = initialChatContent;
 
     displayRecommendationOptions();
-
     displayConversationHistory();
 
     historyPanel.hidden = true;
-
 });
 
 // US-22: Display Previous Conversations
