@@ -169,9 +169,8 @@ stockFilterButton.addEventListener("click", function () {
 
     // US-21: Stock Filter
     stockFilterButton.addEventListener("click", function () {
-
-         userMessage.value = "Show me available products";
-         sendMessage();
+    userMessage.value = "Show me available products";
+    sendMessage();
     });
 
     // DISPLAY A MESSAGE
