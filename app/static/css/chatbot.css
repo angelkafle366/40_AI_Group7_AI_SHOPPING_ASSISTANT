@@ -13,6 +13,14 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    color: #26354b;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
 }
 
 /* CHATBOT CONTAINER */
@@ -72,6 +80,83 @@ body {
     color: #9ee6b1;
 }
 
+/* LANGUAGE SELECTOR */
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #f4f6fa;
+}
+
+.language-selector label {
+    color: #142b52;
+    font-weight: bold;
+}
+
+.language-selector select {
+    padding: 8px 12px;
+    border: 1px solid #ccd6e6;
+    border-radius: 6px;
+    color: #142b52;
+    background: white;
+    cursor: pointer;
+}
+/* CONVERSATION HISTORY */
+.conversation-history {
+    padding: 10px 15px;
+    background: #f4f6fa;
+}
+
+.history-toggle-btn {
+    background: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+
+.history-toggle-btn:hover {
+    background: #203d70;
+}
+
+.history-panel {
+    background: white;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 8px;
+}
+
+.history-panel h3 {
+    color: #142b52;
+    margin-bottom: 12px;
+}
+#conversation-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#conversation-history-list p {
+    color: #666;
+    font-size: 14px;
+}
+
+.history-item {
+    padding: 10px;
+    text-align: left;
+    background: #eaf0fa;
+    color: #142b52;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
 /* CHAT MESSAGES */
 .chatbot-messages {
     flex: 1;
@@ -106,51 +191,106 @@ body {
     border-radius: 0 12px 12px 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     max-width: 85%;
+    overflow-wrap: anywhere;
 }
 
 .message-content p {
     font-size: 14px;
     line-height: 1.6;
     color: #26354b;
-    margin-bottom: 5px;
 }
 
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .message-content {
+    background: #e3ebf8;
+    border-radius: 12px 0 12px 12px;
+}
 /* CATEGORY OPTIONS */
 .category-section {
     margin-left: 42px;
     margin-top: 5px;
+    margin-bottom: 18px;
 }
 
-.category-heading {
+.category-heading,
+.feature-heading {
     font-size: 13px;
     font-weight: bold;
     color: #142b52;
     margin-bottom: 12px;
 }
 
-.category-options {
+.category-options,
+.feature-options {
     display: flex;
     flex-wrap: wrap;
     gap: 9px;
 }
 
-.category-btn {
+.category-btn,
+.feature-btn {
     background: white;
     color: #193f80;
     border: 1px solid #cbd8ed;
-    padding: 10px 15px;
+    padding: 9px 14px;
     border-radius: 20px;
     cursor: pointer;
     font-size: 13px;
     transition: 0.2s;
 }
 
-.category-btn:hover {
+.category-btn:hover,
+.feature-btn:hover {
     background: #142b52;
     color: white;
     border-color: #142b52;
 }
+/* FEATURE SUGGESTIONS */
+.feature-section {
+    padding: 15px;
+}
 
+.feature-btn {
+    border-color: #263b68;
+    color: #263b68;
+}
+/* PRODUCT FILTERS */
+.filter-section {
+    padding: 15px;
+    margin: 10px;
+    background: #f4f6fa;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-heading {
+    color: #142b52;
+    font-weight: bold;
+}
+
+.filter-section input {
+    padding: 10px;
+    border: 1px solid #ccd6e6;
+    border-radius: 6px;
+}
+
+.filter-section button {
+    background: #142b52;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-section button:hover {
+    background: #203d70;
+}
 /* CHAT INPUT */
 .chatbot-input-area {
     display: flex;
@@ -187,40 +327,27 @@ body {
 .chatbot-input-area button:hover {
     background: #142b52;
 }
-
-/* MOBILE RESPONSIVENESS */
-@media (max-width: 500px) {
-    .chatbot-container {
-        height: 90vh;
-    }
-
-    .chatbot-header {
-        padding: 15px;
-    }
-
-    .chatbot-messages {
-        padding: 15px;
-    }
-}
-
-/* PRODUCT AVAILABILITY CARD */
-.availability-card {
-    background: #ffffff;
+/* PRODUCT AVAILABILITY AND RECOMMENDATION CARDS */
+.availability-card,
+.comparison-card {
+    background: white;
     border: 1px solid #dce5f2;
     border-radius: 12px;
     padding: 15px;
     margin: 12px 0 15px 42px;
-    max-width: 320px;
+    max-width: 340px;
     box-shadow: 0 3px 10px rgba(20, 43, 82, 0.06);
 }
 
-.availability-card h3 {
+.availability-card h3,
+.comparison-card h3 {
     color: #142b52;
     font-size: 15px;
     margin-bottom: 10px;
 }
 
-.availability-card p {
+.availability-card p,
+.comparison-card p {
     color: #52627a;
     font-size: 13px;
     margin-bottom: 8px;
@@ -235,12 +362,12 @@ body {
     margin-bottom: 8px;
 }
 
-.availability-status.in-stock {
+.in-stock {
     background: #dff5e7;
     color: #18733b;
 }
 
-.availability-status.out-of-stock {
+.out-of-stock {
     background: #fde4e4;
     color: #b42323;
 }
@@ -250,16 +377,6 @@ body {
     color: #718096;
 }
 
-/* AVAILABILITY CARD RESPONSIVENESS */
-@media (max-width: 500px) {
-    .availability-card {
-        margin-left: 0;
-        max-width: 100%;
-    }
-}
-
-/* US-17: OUT-OF-STOCK MESSAGE */
-
 .unavailable-message {
     color: #b42323;
     font-weight: 600;
@@ -267,294 +384,590 @@ body {
     line-height: 1.5;
     margin-top: 8px;
 }
-
-/* US-07: FEATURE SUGGESTIONS */
-
-.feature-section {
-    padding: 15px;
-}
-
-.feature-heading {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    color: #263b68;
-}
-
-.feature-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.feature-btn {
-    padding: 9px 15px;
-    border: 1px solid #263b68;
-    border-radius: 20px;
-    background-color: white;
-    color: #263b68;
+/* PRODUCT CARD BUTTONS */
+.notify-button,
+.support-button,
+.comparison-button {
+    background: #142b52;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
     cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.notify-button:hover,
+.support-button:hover,
+.comparison-button:hover {
+    background: #203d70;
+}
+
+.alternative-button {
+    background: white;
+    color: #142b52;
+    border: 1px solid #142b52;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+.alternative-button:hover {
+    background: #eaf0fa;
+}
+
+.availability-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* PRODUCT COMPARISON */
+.comparison-card {
+    max-width: 100%;
+    margin-left: 0;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 13px;
 }
 
-.feature-btn:hover {
-    background-color: #263b68;
-    color: white;
+.comparison-table th,
+.comparison-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #e5eaf2;
+    text-align: left;
+    vertical-align: top;
 }
 
-/* US-18: Restock Notification Button */
-.notify-button {
-    background-color: #142b52;
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.notify-button:hover {
-    background-color: #203d70;
-}
-
-/* US-19: Alternative Products Button */
-.alternative-button {
-    background-color: #ffffff;
+.comparison-table th {
     color: #142b52;
-    border: 1px solid #142b52;
-    padding: 10px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
+    background: #f4f6fa;
 }
 
-.alternative-button:hover {
-    background-color: #eaf0fa;
+.comparison-table td {
+    color: #52627a;
 }
 
-/* US-21: Product Filters */
-.filter-section {
+/* HUMAN SUPPORT */
+.support-section {
+    margin: 12px;
     padding: 15px;
-    margin: 10px;
-    background-color: #f4f6fa;
+    background: #eef3fb;
     border-radius: 8px;
+}
+
+.support-heading {
+    font-size: 14px;
+    font-weight: bold;
+    color: #142b52;
+    margin-bottom: 8px;
+}
+
+.support-description {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #52627a;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(10, 25, 50, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    color: #142b52;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.modal-content > p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #52627a;
+    margin-bottom: 15px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #52627a;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.modal-content form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
 }
 
-.filter-heading {
+.modal-content label {
     color: #142b52;
+    font-size: 13px;
     font-weight: bold;
-    margin: 0;
 }
 
-.filter-section input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-}
-
-.filter-section button {
-    background-color: #142b52;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.filter-section button:hover {
-    background-color: #203d70;
-}
-
-/* US-22: Conversation History */
-
-.conversation-history {
-    padding: 10px 15px;
-    background-color: #f4f6fa;
-}
-
-.history-toggle-btn {
-    background-color: #142b52;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 6px;
-    cursor: pointer;
+.modal-content input:not([type="checkbox"]),
+.modal-content textarea {
     width: 100%;
-    text-align: left;
-}
-
-.history-toggle-btn:hover {
-    background-color: #203d70;
-}
-
-.history-panel {
-    background-color: white;
-    border: 1px solid #dce2ed;
+    padding: 11px;
+    border: 1px solid #ccd6e6;
     border-radius: 6px;
-    padding: 15px;
-    margin-top: 8px;
+    font-size: 13px;
 }
 
-.history-panel h3 {
-    color: #142b52;
-    margin-top: 0;
+.modal-content textarea {
+    resize: vertical;
 }
 
-#conversation-history-list p {
-    color: #666;
+.consent-label {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    line-height: 1.5;
+    font-weight: normal !important;
+    margin: 8px 0;
+}
+
+.consent-label input {
+    margin-top: 3px;
+}
+
+.modal-content form button {
+    background: #142b52;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.modal-content form button:hover {
+    background: #203d70;
+}
+
+.form-status {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-status.success {
+    color: #18733b;
+}
+
+.form-status.error {
+    color: #b42323;
+}
+/* ADMIN DASHBOARD */
+.admin-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.admin-header {
+    background: #142b52;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.admin-header h1 {
+    margin-bottom: 8px;
+}
+
+.admin-header p {
+    color: #d5deee;
     font-size: 14px;
 }
 
-/* US-25: Preferred Language */
-.language-selector {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 15px;
-    background-color: #f4f6fa;
+.admin-section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(20, 43, 82, 0.07);
 }
 
-.language-selector label {
+.admin-section h2 {
     color: #142b52;
-    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 19px;
 }
 
-.language-selector select {
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+}
+
+.analytics-card {
+    padding: 20px;
+    background: #f0f4fb;
+    border-radius: 9px;
+}
+
+.analytics-card p {
+    color: #52627a;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.analytics-card h3 {
+    color: #142b52;
+    font-size: 27px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+.admin-table th {
+    background: #f0f4fb;
+    color: #142b52;
+}
+
+.admin-table button {
+    background: #142b52;
+    color: white;
+    border: none;
+    border-radius: 5px;
     padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    color: #142b52;
-    background-color: white;
     cursor: pointer;
 }
 
-/* US-18: Notify Me Button */
-.notify-button {
-    background-color: #142b52;
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
-    cursor: pointer;
+.admin-table button:hover {
+    background: #203d70;
+}
+
+.admin-status {
+    font-size: 13px;
+    color: #52627a;
     margin-top: 10px;
 }
 
-.notify-button:hover {
-    background-color: #203d70;
-}
-
-/* US-19: Alternative Products Button */
-.alternative-button {
-    background-color: white;
-    color: #142b52;
-    border: 1px solid #142b52;
-    padding: 10px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.alternative-button:hover {
-    background-color: #eaf0fa;
-}
-
-/* US-21: Product Filters */
-.filter-section {
-    padding: 15px;
-    margin: 10px;
-    background-color: #f4f6fa;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.filter-heading {
-    color: #142b52;
-    font-weight: bold;
-    margin: 0;
-}
-
-.filter-section input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-}
-
-.filter-section button {
-    background-color: #142b52;
+.admin-refresh {
+    background: #142b52;
     color: white;
     border: none;
-    padding: 10px;
     border-radius: 6px;
-    cursor: pointer;
-}
-
-.filter-section button:hover {
-    background-color: #203d70;
-}
-
-/* US-25: Language Selector */
-.language-selector {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: white;
-}
-
-.language-selector select {
-    padding: 6px;
-    border-radius: 6px;
-    border: none;
-}
-
-/* US-22: Conversation History */
-
-.conversation-history {
-    padding: 10px;
-    background-color: #f4f6fa;
-}
-
-.history-toggle-btn {
-    background-color: #142b52;
-    color: white;
-    border: none;
     padding: 10px 15px;
-    border-radius: 6px;
     cursor: pointer;
+    margin-bottom: 15px;
+}
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .chatbot-container {
+        max-width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .chatbot-header {
+        padding: 15px;
+    }
+
+    .chatbot-messages {
+        padding: 15px;
+    }
+
+    .availability-card {
+        margin-left: 0;
+        max-width: 100%;
+    }
+
+    .comparison-card {
+        margin-left: 0;
+    }
+
+    .admin-container {
+        padding: 12px;
+        margin: 10px auto;
+    }
+
+    .admin-section {
+        padding: 14px;
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        min-width: 550px;
+    }
 }
 
-.history-toggle-btn:hover {
-    background-color: #203d70;
+/* =================================
+   KINZO PREMIUM EMERALD THEME
+================================= */
+
+body {
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(16, 185, 129, 0.16), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(52, 211, 153, 0.10), transparent 32%),
+        linear-gradient(135deg, #061C16, #092820 52%, #061C16);
+    color: #FFFFFF;
+}
+
+.chatbot-container {
+    background: linear-gradient(145deg, rgba(9, 40, 32, 0.98), rgba(6, 28, 22, 0.98));
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42), 0 0 30px rgba(16, 185, 129, 0.08);
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, #0D3B2E, #092820);
+    border-bottom: 1px solid rgba(52, 211, 153, 0.20);
+}
+
+.brand-logo,
+.message-avatar {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: #061C16;
+}
+
+.brand p,
+.online-status,
+#conversation-history-list p {
+    color: #A7B8AF;
+}
+
+.language-selector,
+.conversation-history,
+.filter-section {
+    background: rgba(6, 28, 22, 0.78);
+}
+
+.language-selector label,
+.filter-heading,
+.history-panel h3 {
+    color: #A7F3D0;
+}
+
+.language-selector select,
+.filter-section input,
+.chatbot-input-area input {
+    background: #092820;
+    color: #FFFFFF;
+    border-color: rgba(52, 211, 153, 0.28);
 }
 
 .history-panel {
-    padding: 15px;
-    margin-top: 10px;
-    background-color: white;
-    border: 1px solid #dce2ec;
-    border-radius: 8px;
+    background: #092820;
+    border-color: rgba(52, 211, 153, 0.20);
 }
 
-.history-panel h3 {
-    color: #142b52;
+.history-toggle-btn,
+.filter-section button,
+.chatbot-input-area button,
+.notify-button,
+.support-button,
+.comparison-button {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: #061C16;
 }
 
-#conversation-history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.history-toggle-btn:hover,
+.filter-section button:hover,
+.chatbot-input-area button:hover,
+.notify-button:hover,
+.support-button:hover,
+.comparison-button:hover {
+    background: linear-gradient(135deg, #34D399, #10B981);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
 }
 
 .history-item {
-    padding: 10px;
-    text-align: left;
-    background-color: #eaf0fa;
-    color: #142b52;
+    background: #0D3B2E;
+    color: #A7F3D0;
+    border: 1px solid rgba(52, 211, 153, 0.16);
+}
+
+.chatbot-messages {
+    background:
+        radial-gradient(ellipse at 80% 20%, rgba(16, 185, 129, 0.07), transparent 45%),
+        #061C16;
+}
+
+.message-content,
+.availability-card,
+.comparison-card,
+.modal-content {
+    background: linear-gradient(145deg, #092820, #071F18);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.message-content p,
+.availability-card p,
+.comparison-card p,
+.availability-quantity,
+.comparison-table td {
+    color: #A7B8AF;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, #10B981, #0D8A64);
     border: none;
-    border-radius: 6px;
-    cursor: pointer;
+}
+
+.user-message .message-content p {
+    color: #FFFFFF;
+}
+
+.category-btn,
+.feature-btn,
+.alternative-button {
+    background: rgba(9, 40, 32, 0.92);
+    color: #A7F3D0;
+    border: 1px solid rgba(52, 211, 153, 0.48);
+}
+
+.category-btn:hover,
+.feature-btn:hover,
+.alternative-button:hover {
+    background: #0D3B2E;
+    color: #FFFFFF;
+    border-color: #34D399;
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.16);
+}
+
+.in-stock {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34D399;
+}
+
+.out-of-stock,
+.unavailable-message {
+    color: #FCA5A5;
+}
+
+.out-of-stock {
+    background: rgba(185, 28, 28, 0.18);
+}
+
+.comparison-table th,
+.comparison-table td {
+    border-bottom-color: rgba(52, 211, 153, 0.14);
+}
+
+.comparison-table th {
+    background: #0D3B2E;
+    color: #A7F3D0;
+}
+
+.modal-overlay {
+    background: rgba(3, 15, 11, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content h2,
+.availability-card h3,
+.comparison-card h3 {
+    color: #FFFFFF;
+}
+
+.modal-content > p,
+.support-description,
+.support-heading,
+.support-section,
+.form-status {
+    color: #A7B8AF;
+}
+
+.support-section {
+    background: #092820;
+    border: 1px solid rgba(52, 211, 153, 0.16);
+}
+
+/* ADMIN DASHBOARD */
+.admin-header,
+.admin-section,
+.analytics-card {
+    background: linear-gradient(145deg, #092820, #061C16);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+}
+
+.admin-header {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28), 0 0 24px rgba(16, 185, 129, 0.08);
+}
+
+.admin-header h1,
+.admin-section h2,
+.analytics-card h3 {
+    color: #FFFFFF;
+}
+
+.admin-header p,
+.analytics-card p,
+.admin-status,
+.admin-table td {
+    color: #A7B8AF;
+}
+
+.admin-table th,
+.admin-table td {
+    border-bottom-color: rgba(52, 211, 153, 0.14);
+}
+
+.admin-table th {
+    background: #0D3B2E;
+    color: #A7F3D0;
+}
+
+.admin-refresh,
+.admin-table button {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    color: #061C16;
+}
+
+.admin-refresh:hover,
+.admin-table button:hover {
+    background: linear-gradient(135deg, #34D399, #10B981);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
 }
