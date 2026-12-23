@@ -21,5 +21,5 @@ def create_app():
 
     from app.routes.interactionroutes import interaction_bp
     app.register_blueprint(interaction_bp)
-    
+
     return app
