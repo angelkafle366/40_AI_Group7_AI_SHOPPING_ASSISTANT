@@ -291,6 +291,43 @@ select {
 .filter-section button:hover {
     background: #203d70;
 }
+/* CHAT INPUT */
+.chatbot-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    background: white;
+    border-top: 1px solid #e5eaf2;
+}
+
+.chatbot-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    border: 1px solid #d5deeb;
+    border-radius: 25px;
+    outline: none;
+    font-size: 13px;
+}
+
+.chatbot-input-area input:focus {
+    border-color: #2455a4;
+}
+
+.chatbot-input-area button {
+    background: #2455a4;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.chatbot-input-area button:hover {
+    background: #142b52;
+}
+
 /* CHAT MESSAGES */
 .chatbot-messages {
     flex: 1;
