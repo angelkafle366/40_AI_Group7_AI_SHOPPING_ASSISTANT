@@ -208,6 +208,46 @@ select {
     background: #e3ebf8;
     border-radius: 12px 0 12px 12px;
 }
+/* CATEGORY OPTIONS */
+.category-section {
+    margin-left: 42px;
+    margin-top: 5px;
+    margin-bottom: 18px;
+}
+
+.category-heading,
+.feature-heading {
+    font-size: 13px;
+    font-weight: bold;
+    color: #142b52;
+    margin-bottom: 12px;
+}
+
+.category-options,
+.feature-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.category-btn,
+.feature-btn {
+    background: white;
+    color: #193f80;
+    border: 1px solid #cbd8ed;
+    padding: 9px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.category-btn:hover,
+.feature-btn:hover {
+    background: #142b52;
+    color: white;
+    border-color: #142b52;
+}
 /* CHAT MESSAGES */
 .chatbot-messages {
     flex: 1;
