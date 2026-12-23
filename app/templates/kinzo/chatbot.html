@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINZO | AI Shopping Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/chatbot.css') }}">
+</head>
+
+<body>
+
+<div class="chatbot-container">
+
+    <!-- CHATBOT HEADER -->
+    <header class="chatbot-header">
+        <div class="brand">
+            <div class="brand-logo">K</div>
+            <div>
+                <h2>KINZO</h2>
+                <p>Your AI Shopping Assistant</p>
+            </div>
+        </div>
+
+        <span class="online-status">● Online</span>
+    </header>
+
+    <!-- PREFERRED LANGUAGE -->
+    <div class="language-selector">
+        <label for="language-select">Language:</label>
+        <select id="language-select">
+            <option value="en">English</option>
+            <option value="ne">नेपाली (Nepali)</option>
+        </select>
+    </div>
+
+    <!-- CONVERSATION HISTORY -->
+    <div class="conversation-history">
+        <button id="history-toggle-btn" class="history-toggle-btn">
+            Conversation History
+        </button>
+
+        <div id="conversation-history-panel" class="history-panel" hidden>
+            <h3>Previous Conversations</h3>
+
+            <button id="new-conversation-btn" class="history-toggle-btn">
+                + New Conversation
+            </button>
+
+            <div id="conversation-history-list">
+                <p>No previous conversations yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT MESSAGES -->
+    <main class="chatbot-messages" id="chat-messages">
+
+        <div class="message bot-message">
+            <div class="message-avatar">K</div>
+            <div class="message-content">
+                <p>Hello! Welcome to KINZO. How can I help you shop today?</p>
+            </div>
+        </div>
+
+        <!-- PRODUCT CATEGORIES -->
+        <div class="category-section">
+            <p class="category-heading">Explore product categories</p>
+
+            <div class="category-options" id="category-options">
+                <button class="category-btn" data-category="Fashion">Fashion</button>
+                <button class="category-btn" data-category="Electronics">Electronics</button>
+                <button class="category-btn" data-category="Beauty">Beauty</button>
+                <button class="category-btn" data-category="Home & Living">Home & Living</button>
+                <button class="category-btn" data-category="Sports">Sports</button>
+            </div>
+        </div>
+
+        <!-- FEATURE SUGGESTIONS -->
+        <div class="feature-section">
+            <p class="feature-heading">What features are you looking for?</p>
+
+            <div class="feature-options" id="feature-options">
+                <button class="feature-btn" data-feature="Comfortable">Comfortable</button>
+                <button class="feature-btn" data-feature="Lightweight">Lightweight</button>
+                <button class="feature-btn" data-feature="UV Protection">UV Protection</button>
+            </div>
+        </div>
+
+        <!-- PRODUCT FILTERS -->
+        <div class="filter-section">
+            <p class="filter-heading">Filter Products</p>
+
+            <input
+                type="number"
+                id="filter-price"
+                placeholder="Enter maximum price (NPR)"
+                min="0"
+            >
+
+            <button id="filter-price-btn">Apply Price Filter</button>
+            <button id="filter-stock-btn">Show In-Stock Products</button>
+        </div>
+
+        <!-- SPRINT 5: HUMAN SUPPORT -->
+        <div class="support-section">
+            <p class="support-heading">Need additional help?</p>
+
+            <p class="support-description">
+                You can request assistance from our support team.
+            </p>
+
+            <button id="human-support-btn" class="support-button">
+                Talk to a Human
+            </button>
+        </div>
+
+    </main>
+
+    <!-- MESSAGE INPUT -->
+    <footer class="chatbot-input-area">
+        <input
+            type="text"
+            id="user-message"
+            placeholder="Tell me what you're looking for..."
+        >
+
+        <button id="send-message-btn">Send</button>
+    </footer>
+
+</div>
+
+<!-- US-26, US-28: SUPPORT AND CONTACT MODAL -->
+<div id="support-modal" class="modal-overlay" hidden>
+    <div class="modal-content">
+
+        <button type="button" id="close-support-modal"
+                class="modal-close">&times;</button>
+
+        <h2>Contact Our Support Team</h2>
+
+        <p>Leave your details and our team can follow up with you.</p>
+
+        <form id="support-form">
+
+            <label for="contact-name">Name</label>
+            <input
+                type="text"
+                id="contact-name"
+                name="name"
+                maxlength="100"
+                required
+                placeholder="Your name"
+            >
+
+            <label for="contact-email">Email</label>
+            <input
+                type="email"
+                id="contact-email"
+                name="email"
+                maxlength="150"
+                required
+                placeholder="Your email address"
+            >
+
+            <label for="contact-phone">Phone (optional)</label>
+            <input
+                type="tel"
+                id="contact-phone"
+                name="phone"
+                maxlength="25"
+                placeholder="Your phone number"
+            >
+
+            <label for="support-message">How can we help?</label>
+            <textarea
+                id="support-message"
+                name="message"
+                maxlength="1000"
+                rows="4"
+                placeholder="Describe your question..."
+            ></textarea>
+
+            <label class="consent-label">
+                <input type="checkbox" id="contact-consent" required>
+                I agree to share my contact information so the support team
+                can respond to my request.
+            </label>
+
+            <button type="submit" id="submit-support-btn">
+                Submit Request
+            </button>
+
+        </form>
+
+        <p id="support-form-status" class="form-status"></p>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+</html>
