@@ -228,12 +228,15 @@ function displayProductAvailability(product) {
             "Sorry! This product is currently unavailable.";
         quantity.classList.add("unavailable-message");
 <<<<<<< HEAD
+<<<<<<< HEAD
     }
     
     // Show Notify Me button only when product is out of stock
     if (product.stock <= 0) {
 =======
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 
         const notifyButton = document.createElement("button");
         notifyButton.textContent = "Notify Me";
@@ -245,37 +248,50 @@ function displayProductAvailability(product) {
                 const response = await fetch(
                     `/api/products/${product.id}/notify`,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     {
                         method: "POST"
                     }
 =======
                     { method: "POST" }
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+                    { method: "POST" }
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
                 );
 
                 const data = await response.json();
 
                 displayMessage(
 <<<<<<< HEAD
+<<<<<<< HEAD
                     data.message || data.error,
 =======
                     data.message || data.error ||
                     "Your notification request has been processed.",
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+                    data.message || data.error ||
+                    "Your notification request has been processed.",
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
                     "bot"
                 );
 
             } catch (error) {
                 console.error("Restock notification error:", error);
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
                 displayMessage(
                     "Unable to register your notification request.",
                     "bot"
                 );
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
         });
 
@@ -290,6 +306,8 @@ function displayProductAvailability(product) {
             showSimilarProducts(product.id);
 =======
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
         });
 
         card.appendChild(notifyButton);
@@ -313,6 +331,7 @@ function displayProductAvailability(product) {
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
     // US-18: Check for restock notifications
     async function checkRestockNotifications() {
 
@@ -335,6 +354,8 @@ function displayProductAvailability(product) {
 
 =======
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
     categoryOptions.addEventListener("click", function (event) {
 
     if (!event.target.classList.contains("category-btn")) {
@@ -907,15 +928,6 @@ async function sendMessage() {
 
         displayEscalationStatus(data);
 
-        // Display product availability card
-        if (
-        data.product &&
-        (data.intent === "availability" ||
-        data.intent === "restock_notification")
-        ) {
-        displayProductAvailability(data.product);
-        }
-
     } catch (error) {
         console.error("Chatbot error:", error);
         displayMessage(
@@ -929,12 +941,15 @@ async function sendMessage() {
     }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 }
 
 // Check immediately and then every 10 seconds
 checkRestockNotifications();
 setInterval(checkRestockNotifications, 10000);
 =======
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 
 // --------------------------------------------------
 // INITIALISE CHATBOT
@@ -943,7 +958,10 @@ setInterval(checkRestockNotifications, 10000);
 checkRestockNotifications();
 setInterval(checkRestockNotifications, 10000);
 
+<<<<<<< HEAD
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 displayRecommendationOptions();
 
 sendButton.addEventListener("click", sendMessage);

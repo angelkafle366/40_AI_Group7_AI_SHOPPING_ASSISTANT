@@ -3,16 +3,6 @@
 ================================= */
 
 :root {
-<<<<<<< HEAD
-    --navy: #102a56;
-    --blue: #3167d5;
-    --dark-blue: #173b70;
-    --light-blue: #eaf1ff;
-    --background: #f8faff;
-    --text: #1d2b43;
-    --muted: #68778d;
-    --white: #ffffff;
-=======
     /* Deep Emerald Theme */
     --navy: #061C16;
     --blue: #10B981;
@@ -25,6 +15,7 @@
 
     /* Additional theme colours */
 <<<<<<< HEAD
+<<<<<<< HEAD
     --emerald-light: #20C987;
     --emerald-accent: #65DDA8;
     --emerald-border: #14583F;
@@ -32,12 +23,17 @@
     --emerald-dark: #031A14;
 >>>>>>> frontend
 =======
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
     --emerald-light: #34D399;
     --emerald-accent: #10B981;
     --emerald-border: #1A5C48;
     --emerald-card: #092820;
     --emerald-dark: #061C16;
+<<<<<<< HEAD
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 }
 
 * {
@@ -672,8 +668,6 @@ a {
     }
 }
 
-<<<<<<< HEAD
-=======
 /* =================================
    KINZO GLOWING DEEP EMERALD THEME
 ================================= */
@@ -982,8 +976,11 @@ body {
     overflow: hidden;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> frontend
 =======
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 
 /* =================================
    PROFESSIONAL GLASSMorphism
@@ -1124,4 +1121,7 @@ body {
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 }
+<<<<<<< HEAD
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
+=======
+>>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
