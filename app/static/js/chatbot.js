@@ -16,7 +16,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const newConversationButton = document.getElementById("new-conversation-btn");
 
     // US-25: Preferred Language
-   // US-26 and US-28: Support form
+    const languageSelect = document.getElementById("language-select");
+
+    // US-26 and US-28: Support form
     const humanSupportButton = document.getElementById("human-support-btn");
     const supportModal = document.getElementById("support-modal");
     const closeSupportModal = document.getElementById("close-support-modal");
@@ -46,13 +48,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
  // US-22: Open and Close Conversation History
-historyToggleButton.addEventListener("click", function () {
-
-    displayConversationHistory();
-
-    historyPanel.hidden = !historyPanel.hidden;
-
-});
+ historyToggleButton.addEventListener("click", function () {
+     displayConversationHistory();
+     historyPanel.hidden = !historyPanel.hidden;
+ });
 
 // US-22: Start a New Conversation
 newConversationButton.addEventListener("click", async function () {
@@ -83,7 +82,6 @@ newConversationButton.addEventListener("click", async function () {
     historyPanel.hidden = true;
 });
 
-// US-22: Display Previous Conversations
 // US-22: Display Previous Conversations
 function displayConversationHistory() {
 
@@ -166,12 +164,6 @@ stockFilterButton.addEventListener("click", function () {
     sendMessage();
 });
 
-
-    // US-21: Stock Filter
-    stockFilterButton.addEventListener("click", function () {
-    userMessage.value = "Show me available products";
-    sendMessage();
-    });
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender) {
