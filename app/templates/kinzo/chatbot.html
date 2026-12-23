@@ -115,7 +115,87 @@
                 Talk to a Human
             </button>
         </div>
+
     </main>
+
+    <!-- MESSAGE INPUT -->
+    <footer class="chatbot-input-area">
+        <input
+            type="text"
+            id="user-message"
+            placeholder="Tell me what you're looking for..."
+        >
+
+        <button id="send-message-btn">Send</button>
+    </footer>
+
+</div>
+
+<!-- US-26, US-28: SUPPORT AND CONTACT MODAL -->
+<div id="support-modal" class="modal-overlay" hidden>
+    <div class="modal-content">
+
+        <button type="button" id="close-support-modal"
+                class="modal-close">&times;</button>
+
+        <h2>Contact Our Support Team</h2>
+
+        <p>Leave your details and our team can follow up with you.</p>
+
+        <form id="support-form">
+
+            <label for="contact-name">Name</label>
+            <input
+                type="text"
+                id="contact-name"
+                name="name"
+                maxlength="100"
+                required
+                placeholder="Your name"
+            >
+
+            <label for="contact-email">Email</label>
+            <input
+                type="email"
+                id="contact-email"
+                name="email"
+                maxlength="150"
+                required
+                placeholder="Your email address"
+            >
+
+            <label for="contact-phone">Phone (optional)</label>
+            <input
+                type="tel"
+                id="contact-phone"
+                name="phone"
+                maxlength="25"
+                placeholder="Your phone number"
+            >
+
+            <label for="support-message">How can we help?</label>
+            <textarea
+                id="support-message"
+                name="message"
+                maxlength="1000"
+                rows="4"
+                placeholder="Describe your question..."
+            ></textarea>
+
+            <label class="consent-label">
+                <input type="checkbox" id="contact-consent" required>
+                I agree to share my contact information so the support team
+                can respond to my request.
+            </label>
+
+            <button type="submit" id="submit-support-btn">
+                Submit Request
+            </button>
+
+        </form>
+
+        <p id="support-form-status" class="form-status"></p>
+
     </div>
 </div>
 
