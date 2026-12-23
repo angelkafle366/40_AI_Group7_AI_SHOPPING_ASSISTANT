@@ -290,10 +290,88 @@ function displayProductAvailability(product) {
     sendMessage();
 });
 
-// SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
+// --------------------------------------------------
+// US-06: PRODUCT COMPARISON
+// --------------------------------------------------
+
+function displayComparison(products) {
+
+    if (!Array.isArray(products) || products.length < 2) {
+        return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "comparison-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Product Comparison";
+    card.appendChild(heading);
+
+    const table = document.createElement("table");
+    table.className = "comparison-table";
+
+    const header = document.createElement("tr");
+
+    ["Details", ...products.map(product => product.name)]
+        .forEach(function (headingText) {
+            const th = document.createElement("th");
+            th.textContent = headingText;
+            header.appendChild(th);
+        });
+
+    table.appendChild(header);
+
+    const rows = [
+        {
+            label: "Price",
+            value: product => "NPR " + product.price
+        },
+        {
+            label: "Stock",
+            value: product => Number(product.stock) > 0
+                ? product.stock + " available"
+                : "Out of stock"
+        },
+        {
+            label: "Category",
+            value: product => product.category || "Not specified"
+        },
+        {
+            label: "Features",
+            value: product => Array.isArray(product.features)
+                ? product.features.join(", ")
+                : "Not specified"
+        }
+    ];
+
+    rows.forEach(function (row) {
+        const tr = document.createElement("tr");
+
+        const labelCell = document.createElement("th");
+        labelCell.textContent = row.label;
+        tr.appendChild(labelCell);
+
+        products.forEach(function (product) {
+            const td = document.createElement("td");
+            td.textContent = row.value(product);
+            tr.appendChild(td);
+        });
+
+        table.appendChild(tr);
+    });
+
+    card.appendChild(table);
+    chatMessages.appendChild(card);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// --------------------------------------------------
+// SPRINT 3: RECOMMENDED PRODUCTS
+// --------------------------------------------------
+
 function displayRecommendedProducts(products) {
 
-    if (!products || products.length === 0) {
+    if (!Array.isArray(products) || products.length === 0) {
         displayMessage(
             "I couldn't find any suitable recommendations right now.",
             "bot"
@@ -302,10 +380,11 @@ function displayRecommendedProducts(products) {
     }
 
     products.forEach(function (product) {
+
         if (!viewedProductIds.has(product.id)) {
-    viewedProductIds.add(product.id);
-    recordProductInteraction(product.id, "view");
-}
+            viewedProductIds.add(product.id);
+            recordProductInteraction(product.id, "view");
+        }
 
         const card = document.createElement("div");
         card.className = "availability-card";
@@ -314,36 +393,41 @@ function displayRecommendedProducts(products) {
         title.textContent = product.name;
 
         const price = document.createElement("p");
-        price.textContent = "Rs. " + product.price;
+        price.textContent = "NPR " + product.price;
 
         const stock = document.createElement("p");
-        stock.textContent = product.stock > 0
+        stock.textContent = Number(product.stock) > 0
             ? "✓ In Stock"
             : "✕ Out of Stock";
-            if (product.stock <= 0) {
-    stock.classList.add("unavailable-message");
-}
+
+        if (Number(product.stock) <= 0) {
+            stock.classList.add("unavailable-message");
+        }
 
         const selectButton = document.createElement("button");
-        selectButton.disabled = product.stock <= 0;
-selectButton.textContent = "Select Product";
+        selectButton.className = "notify-button";
+        selectButton.textContent = "Select Product";
+        selectButton.disabled = Number(product.stock) <= 0;
 
-selectButton.addEventListener("click", function () {
-    recordProductInteraction(product.id, "select");
-    displayMessage(
-        "You selected " + product.name + ".",
-        "bot"
-    );
-});
+        selectButton.addEventListener("click", function () {
+            recordProductInteraction(product.id, "select");
+            displayMessage(
+                "You selected " + product.name + ".",
+                "bot"
+            );
+        });
 
         const likeButton = document.createElement("button");
-        likeButton.textContent = "♥️ Like";
-        likeButton.disabled = product.stock <= 0;
+        likeButton.className = "alternative-button";
+        likeButton.textContent = "♥ Like";
+        likeButton.disabled = Number(product.stock) <= 0;
 
         likeButton.addEventListener("click", function () {
             recordProductInteraction(product.id, "like");
         });
-         const explainButton = document.createElement("button");
+
+        const explainButton = document.createElement("button");
+        explainButton.className = "alternative-button";
         explainButton.textContent = "Why recommended?";
 
         explainButton.addEventListener("click", function () {
@@ -351,6 +435,7 @@ selectButton.addEventListener("click", function () {
         });
 
         const similarButton = document.createElement("button");
+        similarButton.className = "alternative-button";
         similarButton.textContent = "Similar products";
 
         similarButton.addEventListener("click", function () {
@@ -359,8 +444,8 @@ selectButton.addEventListener("click", function () {
 
         card.appendChild(title);
         card.appendChild(price);
-        card.appendChild(selectButton);
         card.appendChild(stock);
+        card.appendChild(selectButton);
         card.appendChild(likeButton);
         card.appendChild(explainButton);
         card.appendChild(similarButton);
