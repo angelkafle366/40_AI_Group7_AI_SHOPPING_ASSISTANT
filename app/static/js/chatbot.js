@@ -206,8 +206,11 @@ stockFilterButton.addEventListener("click", function () {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
-    function displayProductAvailability(product) {
+    // --------------------------------------------------
+// PRODUCT AVAILABILITY
+// --------------------------------------------------
+
+function displayProductAvailability(product) {
 
     const card = document.createElement("div");
     card.className = "availability-card";
@@ -216,79 +219,72 @@ stockFilterButton.addEventListener("click", function () {
     title.textContent = product.name;
 
     const price = document.createElement("p");
-    price.textContent = "Rs. " + product.price;
+    price.textContent = "NPR " + product.price;
 
     const status = document.createElement("span");
-
     const quantity = document.createElement("p");
     quantity.className = "availability-quantity";
 
-    if (product.stock > 0) {
-
+    if (Number(product.stock) > 0) {
         status.textContent = "✓ In Stock";
         status.className = "availability-status in-stock";
-
         quantity.textContent = product.stock + " units available";
-
     } else {
-
         status.textContent = "✕ Out of Stock";
         status.className = "availability-status out-of-stock";
-
-        quantity.textContent = "Sorry! This product is currently unavailable.";
+        quantity.textContent =
+            "Sorry! This product is currently unavailable.";
         quantity.classList.add("unavailable-message");
-    }
-    const notifyButton = document.createElement("button");
+
+        const notifyButton = document.createElement("button");
         notifyButton.textContent = "Notify Me";
         notifyButton.className = "notify-button";
 
-       notifyButton.addEventListener("click", async function () {
+        notifyButton.addEventListener("click", async function () {
 
-    try {
-        const response = await fetch(
-            `/api/products/${product.id}/notify`,
-            {
-                method: "POST"
+            try {
+                const response = await fetch(
+                    `/api/products/${product.id}/notify`,
+                    { method: "POST" }
+                );
+
+                const data = await response.json();
+
+                displayMessage(
+                    data.message || data.error ||
+                    "Your notification request has been processed.",
+                    "bot"
+                );
+
+            } catch (error) {
+                console.error("Restock notification error:", error);
+                displayMessage(
+                    "Unable to register your notification request.",
+                    "bot"
+                );
             }
-        );
-
-        const data = await response.json();
-
-        displayMessage(
-            data.message || data.error,
-            "bot"
-        );
-
-    } catch (error) {
-        console.error("Restock notification error:", error);
-
-        displayMessage(
-            "Unable to register your notification request.",
-            "bot"
-        );
-    }
-});
-        card.appendChild(notifyButton);
-    const alternativeButton = document.createElement("button");
-        alternativeButton.textContent = "Find Alternatives";
-        alternativeButton.className = "alternative-button";
-
-        alternativeButton.addEventListener("click", function () {
-            showSimilarProducts(product.id);
         });
 
-        card.appendChild(alternativeButton);
+        card.appendChild(notifyButton);
+    }
+
+    const alternativeButton = document.createElement("button");
+    alternativeButton.textContent = "Find Alternatives";
+    alternativeButton.className = "alternative-button";
+
+    alternativeButton.addEventListener("click", function () {
+        showSimilarProducts(product.id);
+    });
 
     card.appendChild(title);
     card.appendChild(price);
     card.appendChild(status);
     card.appendChild(quantity);
+    card.appendChild(alternativeButton);
 
     chatMessages.appendChild(card);
-
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
-
     categoryOptions.addEventListener("click", function (event) {
 
     if (!event.target.classList.contains("category-btn")) {
