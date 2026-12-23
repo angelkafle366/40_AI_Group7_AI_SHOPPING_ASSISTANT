@@ -704,6 +704,18 @@ class ChatbotController:
                 last_product=last_product
             )
 
+<<<<<<< HEAD
+=======
+            if ai_response:
+                response = ai_response
+        # Automatically match the user's language and writing style
+        if intent == "unknown":
+            ai_response = LLMService.generate_response(
+                message,
+                last_product=last_product
+            )
+
+>>>>>>> 27a51926a01820b1d4af6e594fe05860c606999b
         else:
             ai_response = LLMService.generate_response(
                 message,
@@ -714,8 +726,12 @@ class ChatbotController:
         # Keep the original Python response if Ollama fails
         if ai_response:
             response = ai_response
+<<<<<<< HEAD
 
        
+=======
+                 
+>>>>>>> 27a51926a01820b1d4af6e594fe05860c606999b
         return {
             "message": message,
             "intent": intent,

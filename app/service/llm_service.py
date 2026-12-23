@@ -4,6 +4,83 @@ import ollama
 class LLMService:
 
     @staticmethod
+    def detect_intent(message, last_product=None):
+
+        allowed_intents = [
+            "greeting",
+            "support",
+            "recommendation_explanation",
+            "price",
+            "recommendation",
+            "search",
+            "comparison",
+            "filter",
+            "alternative",
+            "restock_notification",
+            "availability",
+            "product_info",
+            "features",
+            "category",
+            "unknown"
+        ]
+
+        system_prompt = f"""
+You are the intent detection system for KINZO,
+an AI shopping assistant.
+
+Identify what the customer wants from their message.
+
+Possible intents:
+{", ".join(allowed_intents)}
+
+Previous product in conversation: {last_product}
+
+Rules:
+- Understand natural language, not just keywords.
+- Understand English, Nepali and Roman Nepali.
+- Consider the previous conversation when identifying follow-ups.
+- Return exactly ONE intent from the allowed list.
+- Do not explain your answer.
+- Do not return anything except the intent name.
+"""
+
+        try:
+            result = ollama.chat(
+                model="llama3.2",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": system_prompt
+                    },
+                    {
+                        "role": "user",
+                        "content": message
+                    }
+                ],
+                options={
+                    "temperature": 0
+                },
+                keep_alive="10m"
+            )
+
+            detected_intent = (
+                result["message"]["content"]
+                .strip()
+                .lower()
+                .split()[0]
+                .strip(".,:;\"'")
+            )
+
+            if detected_intent in allowed_intents:
+                return detected_intent
+
+            return None
+
+        except Exception as error:
+            print("Intent detection error:", error)
+            return None
+
+    @staticmethod
     def generate_response(
         message,
         language=None,
