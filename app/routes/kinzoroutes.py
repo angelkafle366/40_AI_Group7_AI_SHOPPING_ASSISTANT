@@ -2,6 +2,10 @@ from flask import Blueprint, render_template
 
 kinzo_bp = Blueprint("kinzo", __name__)
 
+# KINZO HOME PAGE
+@kinzo_bp.route("/")
+def home():
+    return render_template("home.html")
 
 @kinzo_bp.route("/admin/products")
 def product_dashboard():
