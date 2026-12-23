@@ -99,6 +99,35 @@
 
     </section>
 
+    <!-- US-30: KNOWLEDGE GAPS -->
+    <section class="admin-section">
+
+        <h2>Knowledge Gaps</h2>
+
+        <p class="admin-status">
+            Review questions the chatbot could not answer confidently.
+        </p>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Customer Question</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="knowledge-gaps-body">
+                <tr>
+                    <td colspan="3">No knowledge gaps available.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p id="knowledge-status" class="admin-status"></p>
+
+    </section>
+
 </div>
 
 <script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
