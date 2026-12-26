@@ -1,0 +1,147 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #061C16;
+    color: #F4FFF9;
+    font-family: Arial, sans-serif;
+}
+
+.logo {
+    position: absolute;
+    top: 30px;
+    left: 7%;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #10B981;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 40px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px;
+    background: #092820;
+    border: 1px solid #164B3A;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.eyebrow {
+    color: #34D399;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.auth-heading h1 {
+    margin-top: 14px;
+    font-size: 30px;
+}
+
+.auth-heading p {
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: #A7B8AF;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+form label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+form input {
+    width: 100%;
+    padding: 14px;
+    background: #061C16;
+    border: 1px solid #285342;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+form input:focus {
+    border-color: #10B981;
+}
+
+form input::placeholder {
+    color: #71877C;
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 26px;
+    padding: 15px;
+    background: #10B981;
+    border: none;
+    border-radius: 7px;
+    color: #041B13;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background: #34D399;
+}
+
+.auth-switch {
+    margin-top: 24px;
+    text-align: center;
+    color: #A7B8AF;
+    font-size: 13px;
+}
+
+.auth-switch a {
+    color: #34D399;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    color: #A7B8AF;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.auth-message {
+    margin-top: 12px;
+    color: #34D399;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .logo {
+        left: 25px;
+    }
+}
