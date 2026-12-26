@@ -13,10 +13,8 @@
 
 <body>
 
-    <!-- NAVBAR -->
     <header class="pricing-navbar">
-
-        <a href="/" class="brand">
+        <a href="{{ url_for('kinzo.home') }}" class="brand">
             <span class="brand-icon">K</span>
             <span>KINZO</span>
         </a>
@@ -25,22 +23,19 @@
             <a href="{{ url_for('kinzo.home') }}">Home</a>
             <a href="{{ url_for('kinzo.home') }}#features">Features</a>
             <a href="{{ url_for('kinzo.home') }}#how-it-works">How It Works</a>
-            <a href="{{ url_for('kinzo.pricing') }}" class="active" aria-current="page">Pricing</a>
+            <a href="{{ url_for('kinzo.pricing') }}" class="active">Pricing</a>
         </nav>
 
-        <a href="{{ url_for('kinzo.chatbot_page') }}"
-           class="nav-cta">
-            Try KINZO →
-        </a>
-
+        <div class="nav-actions">
+            <a href="/login" class="login-link">Login</a>
+            <a href="/register" class="register-link">Register</a>
+        </div>
     </header>
 
 
-    <!-- PRICING HERO -->
     <main class="pricing-main">
 
         <section class="pricing-heading">
-
             <span class="pricing-label">
                 ✦ &nbsp; Simple & Transparent Pricing
             </span>
@@ -52,26 +47,21 @@
             <p>
                 Start free, upgrade anytime. Get more power for your AI chatbot.
             </p>
-
         </section>
 
 
-        <!-- PRICING CARDS -->
         <section class="pricing-cards" id="plans">
 
-
             <!-- FREE PLAN -->
-            <div class="price-card">
+            <article class="price-card">
 
                 <div class="plan-heading">
-
                     <div class="plan-icon">♔</div>
 
                     <div>
                         <h2>Free Plan</h2>
                         <p>Perfect for trying out KINZO</p>
                     </div>
-
                 </div>
 
                 <div class="price">
@@ -87,28 +77,29 @@
                     <li>Basic customization</li>
                     <li>Standard support</li>
                 </ul>
-               <a href="/register?plan=free"
-                class="plan-button outline">
 
-            </div>
+                <a href="/register?plan=free"
+                   class="plan-button outline">
+                    Get Started <span>→</span>
+                </a>
+
+            </article>
 
 
             <!-- PRO PLAN -->
-            <div class="price-card popular">
+            <article class="price-card popular">
 
                 <div class="popular-badge">
                     ★ &nbsp; Most Popular
                 </div>
 
                 <div class="plan-heading">
-
                     <div class="plan-icon">♛</div>
 
                     <div>
                         <h2>Pro Plan</h2>
                         <p>For growing businesses</p>
                     </div>
-
                 </div>
 
                 <div class="price">
@@ -127,25 +118,23 @@
                 </ul>
 
                 <a href="/register?plan=pro"
-                 class="plan-button filled">
-                    Get Started &nbsp; →
+                   class="plan-button filled">
+                    Get Started <span>→</span>
                 </a>
 
-            </div>
+            </article>
 
 
             <!-- BUSINESS PLAN -->
-            <div class="price-card">
+            <article class="price-card">
 
                 <div class="plan-heading">
-
                     <div class="plan-icon">▣</div>
 
                     <div>
                         <h2>Business Plan</h2>
                         <p>For large teams & enterprises</p>
                     </div>
-
                 </div>
 
                 <div class="price">
@@ -163,19 +152,17 @@
                     <li>Dedicated support & analytics</li>
                 </ul>
 
-                <a href="{{ url_for('kinzo.chatbot_page') }}"
+                <a href="/contact-sales"
                    class="plan-button outline">
-                    Contact Sales &nbsp; →
+                    Contact Us <span>→</span>
                 </a>
 
-            </div>
+            </article>
 
         </section>
 
 
-        <!-- BENEFITS -->
         <section class="benefits">
-
             <div>
                 <span>ϟ</span>
                 Instant Setup
@@ -195,7 +182,6 @@
                 <span>▥</span>
                 Powerful Analytics
             </div>
-
         </section>
 
     </main>
