@@ -25,4 +25,7 @@ def create_app():
     from app.routes.userroutes import user_bp
     app.register_blueprint(user_bp)
 
+    from app.routes.dashboardroutes import dashboard_api_bp
+    app.register_blueprint(dashboard_api_bp)
+
     return app
