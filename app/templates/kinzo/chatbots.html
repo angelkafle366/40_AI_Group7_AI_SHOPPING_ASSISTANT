@@ -29,10 +29,12 @@
 
         <div class="workspace-switcher">
             <div class="workspace-avatar">W</div>
+
             <div class="workspace-details">
                 <strong>My Workspace</strong>
                 <span>Business Workspace</span>
             </div>
+
         </div>
 
         <nav class="sidebar-nav">
@@ -81,6 +83,7 @@
                 <span class="plan-tag">YOUR PLAN</span>
                 <h3>Free Plan</h3>
                 <p>Manage your AI assistants in one place.</p>
+
                 <a href="{{ url_for('kinzo.pricing') }}">
                     Explore Plans →
                 </a>
@@ -100,7 +103,8 @@
 
         <header class="dashboard-topbar">
 
-            <button class="menu-toggle" id="menu-toggle"
+            <button class="menu-toggle"
+                    id="menu-toggle"
                     aria-label="Toggle navigation">
                 ☰
             </button>
@@ -111,17 +115,20 @@
             </div>
 
             <div class="topbar-actions">
+
                 <a href="/chatbot" class="demo-link">
                     Open Demo Chatbot ↗
                 </a>
 
                 <div class="user-profile">
                     <div class="user-avatar">U</div>
+
                     <div class="user-details">
                         <strong>My Account</strong>
                         <span>Workspace Owner</span>
                     </div>
                 </div>
+
             </div>
 
         </header>
@@ -145,7 +152,9 @@
                     </p>
                 </div>
 
-                <button class="primary-button" id="create-chatbot-btn">
+                <button type="button"
+                        class="primary-button"
+                        id="create-chatbot-btn">
                     ＋ Create Chatbot
                 </button>
 
@@ -168,9 +177,9 @@
                 </article>
 
                 <article class="chatbot-stat">
-                    <span>Draft Chatbots</span>
-                    <strong id="draft-chatbots">0</strong>
-                    <small>Not activated yet</small>
+                    <span>Inactive Chatbots</span>
+                    <strong id="inactive-chatbots">0</strong>
+                    <small>Not currently active</small>
                 </article>
 
             </section>
@@ -190,25 +199,28 @@
                     >
                 </div>
 
-                <select id="filter-status" aria-label="Filter chatbots">
+                <select id="filter-status"
+                        aria-label="Filter by status">
+
                     <option value="all">All Statuses</option>
                     <option value="active">Active</option>
-                    <option value="draft">Draft</option>
-                    <option value="paused">Paused</option>
+                    <option value="inactive">Inactive</option>
+
                 </select>
 
             </section>
 
 
-            <!-- ERROR MESSAGE -->
+            <!-- API MESSAGE -->
             <div id="chatbot-message"
                  class="chatbot-message"
                  role="status"
                  aria-live="polite"
-                 hidden></div>
+                 hidden>
+            </div>
 
 
-            <!-- CHATBOT CARDS -->
+            <!-- CHATBOT LIST -->
             <section id="chatbot-list" class="chatbot-grid"></section>
 
 
@@ -221,10 +233,11 @@
 
                 <p>
                     Create your first AI assistant and start
-                    managing customer conversations.
+                    managing your customer conversations.
                 </p>
 
-                <button class="primary-button"
+                <button type="button"
+                        class="primary-button"
                         id="empty-create-btn">
                     ＋ Create Your First Chatbot
                 </button>
@@ -247,10 +260,15 @@
 <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
 
-<!-- CREATE AND EDIT MODAL -->
-<div class="chatbot-modal" id="chatbot-modal">
+<!-- CREATE / EDIT MODAL -->
+<div class="chatbot-modal"
+     id="chatbot-modal"
+     aria-hidden="true">
 
-    <div class="modal-box">
+    <div class="modal-box"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-title">
 
         <div class="modal-header">
 
@@ -259,7 +277,8 @@
                 <h2 id="modal-title">Create New Chatbot</h2>
             </div>
 
-            <button type="button" id="close-modal"
+            <button type="button"
+                    id="close-modal"
                     class="modal-close"
                     aria-label="Close">
                 &times;
@@ -278,7 +297,7 @@
                 <input
                     type="text"
                     id="chatbot-name"
-                    maxlength="150"
+                    maxlength="100"
                     placeholder="Example: Customer Support Bot"
                     required
                 >
@@ -299,12 +318,14 @@
 
             <div class="modal-actions">
 
-                <button type="button" id="cancel-modal"
+                <button type="button"
+                        id="cancel-modal"
                         class="cancel-button">
                     Cancel
                 </button>
 
-                <button type="submit" id="save-chatbot"
+                <button type="submit"
+                        id="save-chatbot"
                         class="save-button">
                     Create Chatbot
                 </button>

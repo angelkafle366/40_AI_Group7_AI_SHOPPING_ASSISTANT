@@ -20,7 +20,9 @@ document.addEventListener("DOMContentLoaded", function () {
     let chatbots = [];
 
 
-    // SIDEBAR
+    // =====================================
+    // MOBILE SIDEBAR
+    // =====================================
 
     const sidebar = document.getElementById("sidebar");
     const menuToggle = document.getElementById("menu-toggle");
@@ -39,7 +41,9 @@ document.addEventListener("DOMContentLoaded", function () {
     overlay?.addEventListener("click", closeSidebar);
 
 
+    // =====================================
     // API HELPER
+    // =====================================
 
     async function apiRequest(url, options = {}) {
 
@@ -78,10 +82,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // =====================================
     // HELPERS
+    // =====================================
 
     function escapeHTML(value) {
+
         return String(value ?? "").replace(/[&<>"']/g, function (character) {
+
             return {
                 "&": "&amp;",
                 "<": "&lt;",
@@ -89,21 +97,28 @@ document.addEventListener("DOMContentLoaded", function () {
                 '"': "&quot;",
                 "'": "&#039;"
             }[character];
+
         });
     }
+
 
     function showMessage(text) {
         messageBox.textContent = text;
         messageBox.hidden = false;
     }
 
+
     function hideMessage() {
         messageBox.textContent = "";
         messageBox.hidden = true;
     }
 
+
     function formatDate(value) {
-        if (!value) return "Date unavailable";
+
+        if (!value) {
+            return "Date unavailable";
+        }
 
         const date = new Date(value);
 
@@ -119,7 +134,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // MODAL
+    // =====================================
+    // CREATE / EDIT MODAL
+    // =====================================
 
     function openModal(bot = null) {
 
@@ -128,6 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
         idInput.value = "";
 
         if (bot) {
+
             document.getElementById("modal-title").textContent =
                 "Edit Chatbot";
 
@@ -138,6 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
             descriptionInput.value = bot.description || "";
 
         } else {
+
             document.getElementById("modal-title").textContent =
                 "Create New Chatbot";
 
@@ -145,37 +164,66 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+
         nameInput.focus();
     }
 
+
     function closeModal() {
+
         modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+
         form.reset();
         formError.textContent = "";
     }
 
+
     document.getElementById("create-chatbot-btn")
-        .addEventListener("click", () => openModal());
+        .addEventListener("click", function () {
+            openModal();
+        });
+
 
     document.getElementById("empty-create-btn")
-        .addEventListener("click", () => openModal());
+        .addEventListener("click", function () {
+            openModal();
+        });
+
 
     document.getElementById("close-modal")
         .addEventListener("click", closeModal);
 
+
     document.getElementById("cancel-modal")
         .addEventListener("click", closeModal);
 
+
     modal.addEventListener("click", function (event) {
-        if (event.target === modal) closeModal();
+
+        if (event.target === modal) {
+            closeModal();
+        }
+
     });
+
 
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") closeModal();
+
+        if (
+            event.key === "Escape" &&
+            modal.classList.contains("open")
+        ) {
+            closeModal();
+        }
+
     });
 
 
-    // STATISTICS
+    // =====================================
+    // UPDATE STATISTICS
+    // =====================================
 
     function updateStats() {
 
@@ -183,14 +231,20 @@ document.addEventListener("DOMContentLoaded", function () {
             chatbots.length;
 
         document.getElementById("active-chatbots").textContent =
-            chatbots.filter(bot => bot.status === "active").length;
+            chatbots.filter(function (bot) {
+                return bot.status === "active";
+            }).length;
 
-        document.getElementById("draft-chatbots").textContent =
-            chatbots.filter(bot => bot.status === "draft").length;
+        document.getElementById("inactive-chatbots").textContent =
+            chatbots.filter(function (bot) {
+                return bot.status === "inactive";
+            }).length;
     }
 
 
+    // =====================================
     // DISPLAY CHATBOTS
+    // =====================================
 
     function displayChatbots() {
 
@@ -203,7 +257,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const description = (bot.description || "").toLowerCase();
 
             const matchesSearch =
-                name.includes(query) || description.includes(query);
+                name.includes(query) ||
+                description.includes(query);
 
             const matchesStatus =
                 selectedStatus === "all" ||
@@ -211,6 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             return matchesSearch && matchesStatus;
         });
+
 
         grid.replaceChildren();
 
@@ -224,24 +280,28 @@ document.addEventListener("DOMContentLoaded", function () {
         emptyState.querySelector("p").textContent =
             chatbots.length === 0
                 ? "Create your first AI assistant and start managing customer conversations."
-                : "Try another search or status filter.";
+                : "Try changing your search or status filter.";
 
         document.getElementById("empty-create-btn").hidden =
             chatbots.length > 0;
+
 
         filtered.forEach(function (bot) {
 
             const id = escapeHTML(bot.chatbot_id);
             const name = escapeHTML(bot.name || "Untitled Chatbot");
+
             const description = escapeHTML(
                 bot.description || "No description provided."
             );
 
-            const status = ["active", "draft", "paused"].includes(bot.status)
+            const status = ["active", "inactive"].includes(bot.status)
                 ? bot.status
-                : "draft";
+                : "inactive";
+
 
             const card = document.createElement("article");
+
             card.className = "chatbot-card";
 
             card.innerHTML = `
@@ -250,12 +310,15 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="chatbot-card-icon">◈</div>
 
                     <div class="chatbot-card-info">
+
                         <h3>${name}</h3>
+
                         <p>${description}</p>
+
                     </div>
 
                     <span class="chatbot-status ${status}">
-                        ${escapeHTML(status)}
+                        ${status}
                     </span>
 
                 </div>
@@ -268,15 +331,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <div class="chatbot-actions">
 
-                        <button data-action="edit" data-id="${id}">
+                        <button type="button"
+                                data-action="edit"
+                                data-id="${id}">
                             Edit
                         </button>
 
-                        <button data-action="toggle" data-id="${id}">
-                            ${status === "active" ? "Pause" : "Activate"}
+                        <button type="button"
+                                data-action="toggle"
+                                data-id="${id}">
+                            ${status === "active" ? "Deactivate" : "Activate"}
                         </button>
 
-                        <button class="delete-btn"
+                        <button type="button"
+                                class="delete-btn"
                                 data-action="delete"
                                 data-id="${id}">
                             Delete
@@ -288,13 +356,16 @@ document.addEventListener("DOMContentLoaded", function () {
             `;
 
             grid.appendChild(card);
+
         });
 
         updateStats();
     }
 
 
+    // =====================================
     // LOAD CHATBOTS
+    // =====================================
 
     async function loadChatbots() {
 
@@ -322,16 +393,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // CREATE AND EDIT
+    // =====================================
+    // CREATE AND EDIT CHATBOT
+    // =====================================
 
     form.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
         const name = nameInput.value.trim();
+        const description = descriptionInput.value.trim();
 
         if (!name) {
-            formError.textContent = "Please enter a chatbot name.";
+
+            formError.textContent =
+                "Please enter a chatbot name.";
+
+            return;
+        }
+
+        if (name.length > 100) {
+
+            formError.textContent =
+                "Chatbot name cannot exceed 100 characters.";
+
             return;
         }
 
@@ -344,6 +429,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const method = id ? "PUT" : "POST";
 
         saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
 
         try {
 
@@ -351,11 +437,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 method: method,
                 body: JSON.stringify({
                     name: name,
-                    description: descriptionInput.value.trim()
+                    description: description
                 })
             });
 
             closeModal();
+
             await loadChatbots();
 
         } catch (error) {
@@ -365,13 +452,17 @@ document.addEventListener("DOMContentLoaded", function () {
         } finally {
 
             saveButton.disabled = false;
+
             saveButton.textContent =
                 id ? "Save Changes" : "Create Chatbot";
         }
+
     });
 
 
-    // EDIT, ACTIVATE, PAUSE AND DELETE
+    // =====================================
+    // EDIT / ACTIVATE / DEACTIVATE / DELETE
+    // =====================================
 
     grid.addEventListener("click", async function (event) {
 
@@ -382,23 +473,30 @@ document.addEventListener("DOMContentLoaded", function () {
         const id = button.dataset.id;
         const action = button.dataset.action;
 
-        const bot = chatbots.find(
-            item => String(item.chatbot_id) === String(id)
-        );
+        const bot = chatbots.find(function (item) {
+            return String(item.chatbot_id) === String(id);
+        });
 
         if (!bot) return;
 
+
         try {
 
+            // EDIT
             if (action === "edit") {
+
                 openModal(bot);
                 return;
             }
 
+
+            // ACTIVATE / DEACTIVATE
             if (action === "toggle") {
 
                 const newStatus =
-                    bot.status === "active" ? "paused" : "active";
+                    bot.status === "active"
+                        ? "inactive"
+                        : "active";
 
                 await apiRequest(
                     `/api/chatbots/${encodeURIComponent(id)}/status`,
@@ -411,35 +509,47 @@ document.addEventListener("DOMContentLoaded", function () {
                 );
             }
 
+
+            // DELETE
             if (action === "delete") {
 
-                if (!window.confirm(
-                    `Delete "${bot.name}"? This cannot be undone.`
-                )) {
-                    return;
-                }
+                const confirmed = window.confirm(
+                    `Delete "${bot.name}"? This action cannot be undone.`
+                );
+
+                if (!confirmed) return;
 
                 await apiRequest(
                     `/api/chatbots/${encodeURIComponent(id)}`,
-                    { method: "DELETE" }
+                    {
+                        method: "DELETE"
+                    }
                 );
             }
+
 
             await loadChatbots();
 
         } catch (error) {
+
             showMessage(error.message);
         }
+
     });
 
 
+    // =====================================
     // SEARCH AND FILTER
+    // =====================================
 
     searchInput.addEventListener("input", displayChatbots);
+
     filterInput.addEventListener("change", displayChatbots);
 
 
+    // =====================================
     // INITIAL LOAD
+    // =====================================
 
     loadChatbots();
 
