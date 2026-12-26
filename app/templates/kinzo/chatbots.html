@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINZO | My Chatbots</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/chatbots.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="{{ url_for('kinzo.home') }}" class="brand">
+            <span class="brand-icon">K</span>
+            KINZO
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <div class="workspace-switcher">
+            <div class="workspace-avatar">W</div>
+            <div class="workspace-details">
+                <strong>My Workspace</strong>
+                <span>Business Workspace</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">GENERAL</p>
+
+            <a href="/dashboard" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="/chatbots" class="nav-link active">
+                <span class="nav-icon">◈</span>
+                My Chatbots
+            </a>
+
+            <a href="/knowledge" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Knowledge Base
+            </a>
+
+            <p class="nav-heading">CONFIGURATION</p>
+
+            <a href="/customization" class="nav-link">
+                <span class="nav-icon">◐</span>
+                Customization
+            </a>
+
+            <a href="/publishing" class="nav-link">
+                <span class="nav-icon">⇧</span>
+                Publishing
+            </a>
+
+            <p class="nav-heading">INSIGHTS</p>
+
+            <a href="/analytics" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="plan-card">
+                <span class="plan-tag">YOUR PLAN</span>
+                <h3>Free Plan</h3>
+                <p>Manage your AI assistants in one place.</p>
+                <a href="{{ url_for('kinzo.pricing') }}">
+                    Explore Plans →
+                </a>
+            </div>
+
+            <a href="{{ url_for('kinzo.home') }}" class="sidebar-home">
+                ← Back to Website
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                <span>WORKSPACE / CHATBOTS</span>
+                <h2>My Chatbots</h2>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="/chatbot" class="demo-link">
+                    Open Demo Chatbot ↗
+                </a>
+
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <strong>My Account</strong>
+                        <span>Workspace Owner</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-content chatbot-content">
+
+            <!-- HEADING -->
+            <section class="chatbot-heading">
+
+                <div>
+                    <span class="welcome-label">
+                        AI ASSISTANT MANAGEMENT
+                    </span>
+
+                    <h1>Manage Your <span>Chatbots</span></h1>
+
+                    <p>
+                        Create and manage independent AI assistants
+                        for your business.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="create-chatbot-btn">
+                    ＋ Create Chatbot
+                </button>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="chatbot-stats">
+
+                <article class="chatbot-stat">
+                    <span>Total Chatbots</span>
+                    <strong id="total-chatbots">0</strong>
+                    <small>All assistants</small>
+                </article>
+
+                <article class="chatbot-stat">
+                    <span>Active Chatbots</span>
+                    <strong id="active-chatbots">0</strong>
+                    <small>Currently active</small>
+                </article>
+
+                <article class="chatbot-stat">
+                    <span>Draft Chatbots</span>
+                    <strong id="draft-chatbots">0</strong>
+                    <small>Not activated yet</small>
+                </article>
+
+            </section>
+
+
+            <!-- SEARCH AND FILTER -->
+            <section class="chatbot-toolbar">
+
+                <div class="chatbot-search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="search-chatbots"
+                        placeholder="Search your chatbots..."
+                        aria-label="Search chatbots"
+                    >
+                </div>
+
+                <select id="filter-status" aria-label="Filter chatbots">
+                    <option value="all">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="draft">Draft</option>
+                    <option value="paused">Paused</option>
+                </select>
+
+            </section>
+
+
+            <!-- ERROR MESSAGE -->
+            <div id="chatbot-message"
+                 class="chatbot-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden></div>
+
+
+            <!-- CHATBOT CARDS -->
+            <section id="chatbot-list" class="chatbot-grid"></section>
+
+
+            <!-- EMPTY STATE -->
+            <section id="empty-state" class="chatbot-empty">
+
+                <div class="empty-icon">◈</div>
+
+                <h2>No Chatbots Yet</h2>
+
+                <p>
+                    Create your first AI assistant and start
+                    managing customer conversations.
+                </p>
+
+                <button class="primary-button"
+                        id="empty-create-btn">
+                    ＋ Create Your First Chatbot
+                </button>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <span>© 2026 KINZO. All rights reserved.</span>
+                <span>Smarter Conversations. Powered by AI.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+
+<!-- CREATE AND EDIT MODAL -->
+<div class="chatbot-modal" id="chatbot-modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="welcome-label">CHATBOT SETTINGS</span>
+                <h2 id="modal-title">Create New Chatbot</h2>
+            </div>
+
+            <button type="button" id="close-modal"
+                    class="modal-close"
+                    aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="chatbot-form">
+
+            <input type="hidden" id="chatbot-id">
+
+            <div class="form-field">
+                <label for="chatbot-name">Chatbot Name</label>
+
+                <input
+                    type="text"
+                    id="chatbot-name"
+                    maxlength="150"
+                    placeholder="Example: Customer Support Bot"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="chatbot-description">Description</label>
+
+                <textarea
+                    id="chatbot-description"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="What will this chatbot help your customers with?"
+                ></textarea>
+            </div>
+
+            <p id="form-error" class="form-error"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancel-modal"
+                        class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="submit" id="save-chatbot"
+                        class="save-button">
+                    Create Chatbot
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/chatbots.js') }}"></script>
+
+</body>
+</html>
