@@ -11,12 +11,11 @@
           href="{{ url_for('static', filename='css/pricing.css') }}">
 </head>
 
-<body>
+<body class="pricing-page">
 
-    <!-- NAVBAR -->
     <header class="pricing-navbar">
 
-        <a href="/" class="brand">
+        <a href="{{ url_for('kinzo.home') }}" class="brand">
             <span class="brand-icon">K</span>
             <span>KINZO</span>
         </a>
@@ -25,18 +24,15 @@
             <a href="{{ url_for('kinzo.home') }}">Home</a>
             <a href="{{ url_for('kinzo.home') }}#features">Features</a>
             <a href="{{ url_for('kinzo.home') }}#how-it-works">How It Works</a>
-            <a href="{{ url_for('kinzo.pricing') }}" class="active" aria-current="page">Pricing</a>
+            <a href="{{ url_for('kinzo.pricing') }}" class="active">Pricing</a>
         </nav>
 
-        <a href="{{ url_for('kinzo.chatbot_page') }}"
-           class="nav-cta">
+        <a href="{{ url_for('kinzo.chatbot_page') }}" class="nav-cta">
             Try KINZO →
         </a>
 
     </header>
 
-
-    <!-- PRICING HERO -->
     <main class="pricing-main">
 
         <section class="pricing-heading">
@@ -55,23 +51,18 @@
 
         </section>
 
-
-        <!-- PRICING CARDS -->
         <section class="pricing-cards" id="plans">
 
-
             <!-- FREE PLAN -->
-            <div class="price-card">
+            <article class="price-card">
 
                 <div class="plan-heading">
-
                     <div class="plan-icon">♔</div>
 
                     <div>
                         <h2>Free Plan</h2>
                         <p>Perfect for trying out KINZO</p>
                     </div>
-
                 </div>
 
                 <div class="price">
@@ -87,28 +78,28 @@
                     <li>Basic customization</li>
                     <li>Standard support</li>
                 </ul>
-               <a href="/register?plan=free"
-                class="plan-button outline">
 
-            </div>
+                <a href="/register?plan=free"
+                   class="plan-button outline">
+                    Start Free <span>→</span>
+                </a>
 
+            </article>
 
             <!-- PRO PLAN -->
-            <div class="price-card popular">
+            <article class="price-card popular">
 
                 <div class="popular-badge">
                     ★ &nbsp; Most Popular
                 </div>
 
                 <div class="plan-heading">
-
                     <div class="plan-icon">♛</div>
 
                     <div>
                         <h2>Pro Plan</h2>
                         <p>For growing businesses</p>
                     </div>
-
                 </div>
 
                 <div class="price">
@@ -127,25 +118,22 @@
                 </ul>
 
                 <a href="/register?plan=pro"
-                 class="plan-button filled">
-                    Get Started &nbsp; →
+                   class="plan-button filled">
+                    Get Started <span>→</span>
                 </a>
 
-            </div>
-
+            </article>
 
             <!-- BUSINESS PLAN -->
-            <div class="price-card">
+            <article class="price-card">
 
                 <div class="plan-heading">
-
                     <div class="plan-icon">▣</div>
 
                     <div>
                         <h2>Business Plan</h2>
                         <p>For large teams & enterprises</p>
                     </div>
-
                 </div>
 
                 <div class="price">
@@ -165,15 +153,13 @@
 
                 <a href="{{ url_for('kinzo.chatbot_page') }}"
                    class="plan-button outline">
-                    Contact Sales &nbsp; →
+                    Contact Sales <span>→</span>
                 </a>
 
-            </div>
+            </article>
 
         </section>
 
-
-        <!-- BENEFITS -->
         <section class="benefits">
 
             <div>
