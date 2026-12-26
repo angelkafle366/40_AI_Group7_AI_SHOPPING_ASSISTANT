@@ -1,17 +1,4 @@
 
-<<<<<<< HEAD
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background: #031A13;
-    color: #F4FFF9;
-    font-family: Arial, Helvetica, sans-serif;
-=======
 /* =====================================
    KINZO PRICING PAGE
 ===================================== */
@@ -29,26 +16,15 @@ body {
     background:
         radial-gradient(ellipse at 50% 48%, rgba(0,112,68,.20), transparent 55%),
         linear-gradient(115deg, #001B13, #00291D 55%, #00180F);
->>>>>>> frontend
     overflow-x: hidden;
     position: relative;
 }
 
-<<<<<<< HEAD
-body::before {
-=======
 .pricing-page::before {
->>>>>>> frontend
     content: "";
     position: fixed;
     inset: 0;
-    background:
-        radial-gradient(ellipse at 5% 15%, rgba(16, 185, 129, 0.15), transparent 32%),
-        radial-gradient(ellipse at 95% 70%, rgba(16, 185, 129, 0.10), transparent 30%);
     pointer-events: none;
-<<<<<<< HEAD
-    z-index: -1;
-=======
     z-index: 0;
     background:
         radial-gradient(ellipse at 8% 20%, rgba(0,180,103,.18), transparent 35%),
@@ -57,22 +33,12 @@ body::before {
 
 .pricing-page a {
     -webkit-tap-highlight-color: transparent;
->>>>>>> frontend
 }
 
 /* NAVBAR */
 
 .pricing-navbar {
     width: 100%;
-<<<<<<< HEAD
-    min-height: 72px;
-    padding: 0 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(52, 211, 153, 0.13);
-    background: rgba(2, 20, 14, 0.88);
-=======
     min-height: 78px;
     padding: 12px 5%;
     display: flex;
@@ -84,17 +50,12 @@ body::before {
     border-bottom: 1px solid rgba(190,255,222,.19);
     background: rgba(0,20,14,.75);
     backdrop-filter: blur(15px);
->>>>>>> frontend
 }
 
 .pricing-navbar .brand {
     display: flex;
     align-items: center;
-<<<<<<< HEAD
-    gap: 10px;
-=======
     gap: 12px;
->>>>>>> frontend
     color: #FFFFFF;
     text-decoration: none;
     font-size: 25px;
@@ -103,94 +64,16 @@ body::before {
     flex-shrink: 0;
 }
 
-<<<<<<< HEAD
-.brand-icon {
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #031A13;
-    background: #34D399;
-    border-radius: 9px;
-    font-size: 21px;
-=======
 .pricing-navbar .brand-icon {
     color: #48E99A;
     font-size: 38px;
     font-weight: 900;
     text-shadow: 0 0 20px rgba(43,255,157,.45);
->>>>>>> frontend
 }
 
 .pricing-navbar .nav-links {
     display: flex;
     align-items: center;
-<<<<<<< HEAD
-    gap: 36px;
-}
-
-.nav-links a {
-    color: #D0DED7;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 27px 0 23px;
-    transition: 0.2s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #34D399;
-}
-
-.nav-links a.active {
-    border-bottom: 2px solid #34D399;
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.login-link,
-.register-link {
-    padding: 11px 23px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.2s;
-}
-
-.login-link {
-    color: #FFFFFF;
-    border: 1px solid #10B981;
-}
-
-.login-link:hover {
-    background: rgba(16, 185, 129, 0.15);
-}
-
-.register-link {
-    color: #032016;
-    background: #34D399;
-}
-
-.register-link:hover {
-    background: #6EE7B7;
-}
-
-
-/* PRICING MAIN */
-
-.pricing-main {
-    width: 100%;
-    max-width: 1390px;
-    margin: 0 auto;
-    padding: 50px 45px 35px;
-=======
     justify-content: center;
     gap: 35px;
 }
@@ -238,31 +121,17 @@ body::before {
     padding: 48px 35px 30px;
     position: relative;
     z-index: 1;
->>>>>>> frontend
 }
+
+/* HEADING */
 
 .pricing-heading {
     text-align: center;
-<<<<<<< HEAD
-    margin-bottom: 54px;
-=======
     margin-bottom: 65px;
->>>>>>> frontend
 }
 
 .pricing-label {
     display: inline-block;
-<<<<<<< HEAD
-    margin-bottom: 15px;
-    color: #6EE7B7;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-}
-
-.pricing-heading h1 {
-    font-size: clamp(34px, 4vw, 52px);
-=======
     color: #E5FFF1;
     background: rgba(13,105,69,.30);
     border: 1px solid rgba(56,226,146,.30);
@@ -275,71 +144,28 @@ body::before {
 .pricing-heading h1 {
     margin: 17px 0 12px;
     font-size: clamp(36px, 4vw, 58px);
->>>>>>> frontend
     font-weight: 800;
-    letter-spacing: -1.5px;
+    letter-spacing: -2px;
 }
 
 .pricing-heading h1 span {
-<<<<<<< HEAD
-    color: #34D399;
-=======
     color: #55E9A0;
->>>>>>> frontend
     font-style: italic;
 }
 
 .pricing-heading p {
-<<<<<<< HEAD
-    margin-top: 13px;
-    color: #B5C9BF;
-=======
     margin: 0;
     color: #D1E1D9;
->>>>>>> frontend
     font-size: 17px;
     line-height: 1.6;
 }
 
-<<<<<<< HEAD
-
-/* PRICING CARDS */
-=======
 /* PRICING GRID */
->>>>>>> frontend
 
 .pricing-cards {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-<<<<<<< HEAD
-    align-items: stretch;
-    gap: 35px;
-}
-
-.price-card {
-    position: relative;
-    min-width: 0;
-    min-height: 435px;
-    padding: 32px 30px 25px;
-    display: flex;
-    flex-direction: column;
-    background: rgba(3, 31, 22, 0.92);
-    border: 1px solid #087B57;
-    border-radius: 22px;
-    transition: transform 0.25s, border-color 0.25s;
-}
-
-.price-card:hover {
-    transform: translateY(-5px);
-    border-color: #34D399;
-}
-
-.price-card.popular {
-    border: 2px solid #34D399;
-    box-shadow: 0 0 25px rgba(16, 185, 129, 0.22);
-    background: rgba(4, 43, 29, 0.96);
-=======
     gap: 26px;
     align-items: stretch;
 }
@@ -375,16 +201,10 @@ body::before {
     box-shadow:
         0 0 12px rgba(47,255,157,.35),
         0 0 30px rgba(24,220,127,.18);
->>>>>>> frontend
 }
 
 .popular-badge {
     position: absolute;
-<<<<<<< HEAD
-    top: -17px;
-    left: 50%;
-    transform: translateX(-50%);
-=======
     top: -18px;
     left: 50%;
     transform: translateX(-50%);
@@ -392,59 +212,18 @@ body::before {
     color: #002C1B;
     padding: 10px 23px;
     border-radius: 30px;
->>>>>>> frontend
     white-space: nowrap;
-    padding: 10px 24px;
-    color: #032016;
-    background: #4FE6AB;
-    border-radius: 30px;
-    font-size: 13px;
     font-weight: 800;
-<<<<<<< HEAD
-}
-
-
-=======
     font-size: 13px;
     box-shadow: 0 0 20px rgba(68,239,155,.30);
 }
 
->>>>>>> frontend
 /* PLAN HEADING */
 
 .pricing-cards .plan-heading {
     width: 100%;
     display: flex;
     align-items: center;
-<<<<<<< HEAD
-    gap: 18px;
-    min-height: 76px;
-}
-
-.plan-icon {
-    width: 76px;
-    height: 76px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #6EE7B7;
-    background: linear-gradient(145deg, #075B40, #063A2B);
-    border: 1px solid #087B57;
-    border-radius: 19px;
-    font-size: 36px;
-}
-
-.plan-heading h2 {
-    color: #F5FFF9;
-    font-size: 23px;
-    margin-bottom: 8px;
-}
-
-.plan-heading p {
-    color: #B5C9BF;
-    font-size: 14px;
-=======
     gap: 15px;
     margin-bottom: 22px;
 }
@@ -472,32 +251,14 @@ body::before {
     margin: 0;
     color: #D4E2DA;
     font-size: 13px;
->>>>>>> frontend
     line-height: 1.5;
 }
-
 
 /* PRICE */
 
 .pricing-cards .price {
     display: flex;
     align-items: baseline;
-<<<<<<< HEAD
-    gap: 10px;
-    margin-top: 25px;
-}
-
-.price strong {
-    color: #FFFFFF;
-    font-size: 53px;
-    font-weight: 800;
-    letter-spacing: -2px;
-}
-
-.price span {
-    color: #C3D5CC;
-    font-size: 17px;
-=======
     flex-wrap: wrap;
     gap: 9px;
     margin: 8px 0 20px;
@@ -513,49 +274,26 @@ body::before {
 .pricing-cards .price span {
     color: #DCE9E2;
     font-size: 15px;
->>>>>>> frontend
 }
 
 .pricing-cards .card-divider {
     width: 100%;
-<<<<<<< HEAD
-    background: rgba(52, 211, 153, 0.45);
-    margin: 18px 0 20px;
-=======
     height: 1px;
     flex-shrink: 0;
     margin-bottom: 22px;
     background: rgba(198,239,216,.29);
->>>>>>> frontend
 }
-
 
 /* FEATURES */
 
 .pricing-cards .features-list {
     width: 100%;
     list-style: none;
-<<<<<<< HEAD
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    margin-bottom: 28px;
-}
-
-.features-list li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #E4F3EB;
-    font-size: 14px;
-    line-height: 1.45;
-=======
     margin: 0 0 25px;
     padding: 0;
     display: flex;
     flex-direction: column;
     gap: 13px;
->>>>>>> frontend
 }
 
 .pricing-cards .features-list li {
@@ -570,17 +308,6 @@ body::before {
 
 .pricing-cards .features-list li::before {
     content: "✓";
-<<<<<<< HEAD
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    color: #032016;
-    background: #4FE6AB;
-=======
     width: 19px;
     height: 19px;
     flex: 0 0 19px;
@@ -589,63 +316,19 @@ body::before {
     color: #003A25;
     background: #50E9A0;
     border-radius: 50%;
->>>>>>> frontend
     font-size: 12px;
     font-weight: 900;
 }
 
-
-/* BUTTONS */
+/* PLAN BUTTONS */
 
 .pricing-cards .plan-button {
     width: 100%;
-<<<<<<< HEAD
-    min-height: 48px;
-    margin-top: auto;
-    padding: 13px 18px;
-=======
     min-height: 49px;
     margin-top: auto;
     padding: 12px 16px;
->>>>>>> frontend
     display: flex;
     align-items: center;
-<<<<<<< HEAD
-    gap: 12px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 700;
-    transition: 0.2s;
-}
-
-.plan-button span {
-    font-size: 19px;
-}
-
-.plan-button.outline {
-    color: #FFFFFF;
-    border: 1.5px solid #34D399;
-    background: transparent;
-}
-
-.plan-button.outline:hover {
-    color: #032016;
-    background: #34D399;
-}
-
-.plan-button.filled {
-    color: #032016;
-    border: 1.5px solid #4FE6AB;
-    background: linear-gradient(90deg, #34D399, #6EE7B7);
-}
-
-.plan-button.filled:hover {
-    background: #6EE7B7;
-    box-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
-}
-
-=======
     justify-content: center;
     gap: 9px;
     border-radius: 40px;
@@ -680,61 +363,24 @@ body::before {
 .pricing-cards .plan-button.filled:hover {
     box-shadow: 0 0 30px rgba(50,255,157,.45);
 }
->>>>>>> frontend
 
 /* BENEFITS */
 
 .benefits {
-    margin-top: 42px;
-    padding: 24px 10px;
+    max-width: 1100px;
+    margin: 45px auto 0;
+    padding: 22px 0;
     display: flex;
+    justify-content: space-around;
     align-items: center;
-<<<<<<< HEAD
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 55px;
-    border-top: 1px solid rgba(52, 211, 153, 0.15);
-=======
     flex-wrap: wrap;
     gap: 15px;
     border-top: 1px solid rgba(163,230,192,.20);
->>>>>>> frontend
 }
 
 .benefits div {
     display: flex;
     align-items: center;
-<<<<<<< HEAD
-    gap: 10px;
-    color: #C8DAD1;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.benefits span {
-    color: #4FE6AB;
-    font-size: 22px;
-}
-
-
-/* TABLET */
-
-@media (max-width: 1050px) {
-    .pricing-main {
-        padding: 45px 25px 30px;
-    }
-
-    .pricing-cards {
-        gap: 20px;
-    }
-
-    .price-card {
-        padding: 28px 21px 23px;
-    }
-
-    .plan-heading {
-        gap: 12px;
-=======
     gap: 11px;
     color: #E1EEE6;
     font-size: 14px;
@@ -772,70 +418,12 @@ body::before {
 
     .pricing-main {
         padding: 38px 22px 25px;
->>>>>>> frontend
-    }
-
-    .plan-icon {
-        width: 62px;
-        height: 62px;
-    }
-
-<<<<<<< HEAD
-    .plan-heading h2 {
-        font-size: 20px;
-    }
-
-    .price strong {
-        font-size: 45px;
-    }
-
-    .nav-links {
-        gap: 20px;
-    }
-}
-
-
-/* MOBILE */
-
-@media (max-width: 760px) {
-    .pricing-navbar {
-        padding: 15px 20px;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-    .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .nav-links a {
-        padding: 5px 0;
-        font-size: 12px;
-    }
-
-    .nav-actions {
-        gap: 8px;
-    }
-
-    .login-link,
-    .register-link {
-        padding: 9px 15px;
-        font-size: 12px;
-    }
-
-    .pricing-main {
-        padding: 40px 20px 25px;
     }
 
     .pricing-heading {
-        margin-bottom: 38px;
+        margin-bottom: 45px;
     }
 
-=======
     .pricing-cards {
         max-width: 520px;
         margin: 0 auto;
@@ -876,7 +464,6 @@ body::before {
         font-size: 12px;
     }
 
->>>>>>> frontend
     .pricing-heading h1 {
         font-size: 34px;
     }
@@ -885,51 +472,6 @@ body::before {
         font-size: 14px;
     }
 
-<<<<<<< HEAD
-    .pricing-cards {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        max-width: 480px;
-        margin: 0 auto;
-    }
-
-    .price-card {
-        min-height: 420px;
-        padding: 30px 25px 25px;
-    }
-
-    .price-card.popular {
-        margin-top: 10px;
-    }
-
-    .benefits {
-        gap: 20px;
-        justify-content: flex-start;
-        padding-left: 10px;
-    }
-
-    .benefits div {
-        width: calc(50% - 10px);
-        font-size: 12px;
-    }
-}
-
-@media (max-width: 400px) {
-    .brand {
-        font-size: 21px;
-    }
-
-    .pricing-heading h1 {
-        font-size: 29px;
-    }
-
-    .plan-heading h2 {
-        font-size: 19px;
-    }
-
-    .price strong {
-        font-size: 43px;
-=======
     .pricing-cards .price-card {
         padding: 25px 22px;
     }
@@ -956,6 +498,5 @@ body::before {
     .pricing-page *::before,
     .pricing-page *::after {
         transition: none !important;
->>>>>>> frontend
     }
 }
