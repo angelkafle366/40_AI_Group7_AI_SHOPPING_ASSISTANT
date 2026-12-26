@@ -28,4 +28,7 @@ def create_app():
     from app.routes.dashboardroutes import dashboard_api_bp
     app.register_blueprint(dashboard_api_bp)
 
+    from app.routes.chatbotmanagementroutes import chatbot_management_bp
+    app.register_blueprint(chatbot_management_bp)
+    
     return app

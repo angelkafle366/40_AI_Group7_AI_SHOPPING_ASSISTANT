@@ -47,3 +47,11 @@ def dashboard():
         return redirect(url_for("kinzo.login_page"))
 
     return render_template("dashboard.html")
+
+@kinzo_bp.route("/chatbots")
+def chatbot_management_page():
+
+    if "user_id" not in session:
+        return redirect(url_for("kinzo.login_page"))
+
+    return render_template("kinzo/chatbots.html")
