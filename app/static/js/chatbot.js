@@ -243,16 +243,6 @@ function displayProductAvailability(product) {
         quantity.textContent =
             "Sorry! This product is currently unavailable.";
         quantity.classList.add("unavailable-message");
-<<<<<<< HEAD
-<<<<<<< HEAD
-    }
-    
-    // Show Notify Me button only when product is out of stock
-    if (product.stock <= 0) {
-=======
->>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
-=======
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 
         const notifyButton = document.createElement("button");
         notifyButton.textContent = "Notify Me";
@@ -263,67 +253,24 @@ function displayProductAvailability(product) {
             try {
                 const response = await fetch(
                     `/api/products/${product.id}/notify`,
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    {
-                        method: "POST"
-                    }
-=======
                     { method: "POST" }
->>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
-=======
-                    { method: "POST" }
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
                 );
 
                 const data = await readApiResponse(response);
 
                 displayMessage(
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    data.message || data.error,
-=======
                     data.message || data.error ||
                     "Your notification request has been processed.",
->>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
-=======
-                    data.message || data.error ||
-                    "Your notification request has been processed.",
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
                     "bot"
                 );
 
             } catch (error) {
                 console.error("Restock notification error:", error);
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
-=======
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
                 displayMessage(
                     "Unable to register your notification request.",
                     "bot"
                 );
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-        });
-
-        card.appendChild(notifyButton);
-    }
-
-    const alternativeButton = document.createElement("button");
-        alternativeButton.textContent = "Find Alternatives";
-        alternativeButton.className = "alternative-button";
-
-        alternativeButton.addEventListener("click", function () {
-            showSimilarProducts(product.id);
-=======
->>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
-=======
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
         });
 
         card.appendChild(notifyButton);
@@ -346,32 +293,6 @@ function displayProductAvailability(product) {
     chatMessages.appendChild(card);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // US-18: Check for restock notifications
-    async function checkRestockNotifications() {
-
-    try {
-        const response = await fetch("/api/products/notifications");
-        const data = await response.json();
-
-        if (!response.ok) return;
-
-        if (Array.isArray(data.notifications)) {
-            data.notifications.forEach(function(notification) {
-                displayMessage(notification.message, "bot");
-            });
-        }
-
-    } catch (error) {
-        console.error("Notification checking error:", error);
-    }
-}
-
-=======
->>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
-=======
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
     categoryOptions.addEventListener("click", function (event) {
 
     if (!event.target.classList.contains("category-btn")) {
@@ -984,16 +905,6 @@ async function sendMessage() {
         userMessage.focus();
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-}
-
-// Check immediately and then every 10 seconds
-checkRestockNotifications();
-setInterval(checkRestockNotifications, 10000);
-=======
-=======
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 
 // --------------------------------------------------
 // INITIALISE CHATBOT
@@ -1002,10 +913,6 @@ setInterval(checkRestockNotifications, 10000);
 checkRestockNotifications();
 setInterval(checkRestockNotifications, 10000);
 
-<<<<<<< HEAD
->>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
-=======
->>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
 displayRecommendationOptions();
 
 sendButton.addEventListener("click", sendMessage);
