@@ -971,3 +971,126 @@ body {
     background: linear-gradient(135deg, #34D399, #10B981);
     box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
 }
+
+.admin-status.error {
+    color: #FCA5A5;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.chatbot-container {
+    width: min(100%, 760px);
+    height: min(850px, calc(100dvh - 48px));
+    min-height: 560px;
+    border-radius: 22px;
+    backdrop-filter: blur(18px) saturate(120%);
+}
+
+.chatbot-header {
+    gap: 12px;
+}
+
+.chatbot-home-link,
+.admin-nav a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border: 1px solid rgba(167, 243, 208, 0.24);
+    border-radius: 10px;
+    color: #A7F3D0;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.chatbot-home-link:hover,
+.admin-nav a:hover {
+    border-color: rgba(167, 243, 208, 0.55);
+    background: rgba(52, 211, 153, 0.12);
+}
+
+.chatbot-home-link:focus-visible,
+.admin-nav a:focus-visible,
+.chatbot-container button:focus-visible,
+.admin-container button:focus-visible {
+    outline: 2px solid #A7F3D0;
+    outline-offset: 3px;
+}
+
+.chatbot-input-area {
+    background: rgba(6, 28, 22, 0.94);
+    border-top-color: rgba(52, 211, 153, 0.18);
+}
+
+.category-heading,
+.feature-heading,
+.filter-heading {
+    color: #A7F3D0;
+}
+
+.chatbot-input-area input,
+.language-selector select,
+.filter-section input,
+.modal-content input,
+.modal-content textarea {
+    border-radius: 10px;
+}
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-section {
+    backdrop-filter: blur(14px);
+}
+
+.analytics-card {
+    border-radius: 14px;
+}
+
+@media (max-width: 700px) {
+    .chatbot-container {
+        width: 100%;
+        min-height: 0;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+    }
+
+    .chatbot-header {
+        flex-wrap: wrap;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-nav {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

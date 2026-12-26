@@ -578,7 +578,7 @@ a {
         overflow: hidden;
         opacity: 0;
         visibility: hidden;
-        transform: scale(1.03);
+        transform: translateY(14px);
         pointer-events: none;
         padding: 88px 8% 34px;
         border: none;
@@ -599,7 +599,7 @@ a {
     .nav-links.menu-open {
         opacity: 1;
         visibility: visible;
-        transform: scale(1);
+        transform: translateY(0);
         pointer-events: auto;
     }
 
@@ -1122,6 +1122,78 @@ body {
     -webkit-backdrop-filter: blur(18px);
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 44f333832646c9285942f749e6b6ad71b7db0c53
 =======
 >>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
+=======
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+    color: #A7F3D0;
+}
+
+.nav-links a.active::after,
+.nav-links a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10B981, #A7F3D0);
+}
+
+.nav-links a {
+    position: relative;
+}
+
+.preview-send-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border: 1px solid rgba(167, 243, 208, 0.3);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #10B981, #087A52);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.preview-send-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(16, 185, 129, 0.2);
+}
+
+.navbar a:focus-visible,
+.footer a:focus-visible,
+.preview-send-button:focus-visible,
+.hero a:focus-visible {
+    outline: 2px solid #A7F3D0;
+    outline-offset: 4px;
+}
+
+#features,
+#how-it-works {
+    scroll-margin-top: 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+>>>>>>> frontend

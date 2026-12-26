@@ -1,5 +1,18 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    async function readApiResponse(response) {
+        const contentType = response.headers.get("content-type") || "";
+
+        if (!contentType.toLowerCase().includes("application/json")) {
+            throw new Error(
+                "The server returned an unexpected response (HTTP " +
+                response.status + ")."
+            );
+        }
+
+        return response.json();
+    }
+
     const chatMessages = document.getElementById("chat-messages");
     const userMessage = document.getElementById("user-message");
     const sendButton = document.getElementById("send-message-btn");
@@ -51,6 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
  historyToggleButton.addEventListener("click", function () {
      displayConversationHistory();
      historyPanel.hidden = !historyPanel.hidden;
+     historyToggleButton.setAttribute("aria-expanded", String(!historyPanel.hidden));
  });
 
 // US-22: Start a New Conversation
@@ -80,6 +94,7 @@ newConversationButton.addEventListener("click", async function () {
     displayConversationHistory();
 
     historyPanel.hidden = true;
+    historyToggleButton.setAttribute("aria-expanded", "false");
 });
 
 // US-22: Display Previous Conversations
@@ -110,6 +125,7 @@ function displayConversationHistory() {
 
             displayRecommendationOptions();
             historyPanel.hidden = true;
+            historyToggleButton.setAttribute("aria-expanded", "false");
         });
 
         conversationHistoryList.appendChild(button);
@@ -260,7 +276,7 @@ function displayProductAvailability(product) {
 >>>>>>> a83d6c110a1037f8afd6d6893f2b51f3088d891c
                 );
 
-                const data = await response.json();
+                const data = await readApiResponse(response);
 
                 displayMessage(
 <<<<<<< HEAD
@@ -465,7 +481,7 @@ function displayRecommendedProducts(products) {
             recordProductInteraction(product.id, "view");
         }
 
-        const card = document.createElement("div");z
+        const card = document.createElement("div");
         card.className = "availability-card";
 
         const title = document.createElement("h3");
@@ -550,7 +566,7 @@ async function recordProductInteraction(productId, interactionType) {
             })
         });
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -578,7 +594,7 @@ async function explainRecommendedProduct(productId) {
     `/api/interactions/recommendations/explain/${productId}`
 );
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -609,7 +625,7 @@ async function showSimilarProducts(productId) {
     `/api/interactions/recommendations/similar-products/${productId}`
 );
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -646,7 +662,7 @@ async function loadRecommendations(type) {
     try {
 
         const response = await fetch(endpoints[type]);
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -727,15 +743,25 @@ humanSupportButton.addEventListener("click", function () {
     supportFormStatus.textContent = "";
     supportFormStatus.className = "form-status";
     supportModal.hidden = false;
+    document.getElementById("contact-name").focus();
 });
 
-closeSupportModal.addEventListener("click", function () {
+function closeSupportDialog() {
     supportModal.hidden = true;
-});
+    humanSupportButton.focus();
+}
+
+closeSupportModal.addEventListener("click", closeSupportDialog);
 
 supportModal.addEventListener("click", function (event) {
     if (event.target === supportModal) {
-        supportModal.hidden = true;
+        closeSupportDialog();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !supportModal.hidden) {
+        closeSupportDialog();
     }
 });
 
@@ -784,7 +810,7 @@ supportForm.addEventListener("submit", async function (event) {
             body: JSON.stringify(formData)
         });
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             throw new Error(data.error || "Unable to submit your request.");
@@ -842,13 +868,31 @@ function displayEscalationStatus(data) {
 // US-18: RESTOCK NOTIFICATIONS
 // --------------------------------------------------
 
+let restockNotificationPollingEnabled = true;
+
 async function checkRestockNotifications() {
+
+    if (!restockNotificationPollingEnabled) {
+        return;
+    }
 
     try {
         const response = await fetch("/api/products/notifications");
-        const data = await response.json();
 
-        if (!response.ok || !Array.isArray(data.notifications)) {
+        if (response.status === 404) {
+            restockNotificationPollingEnabled = false;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                "Restock notification request failed with status " +
+                response.status
+            );
+        }
+
+        const data = await readApiResponse(response);
+
+        if (!Array.isArray(data.notifications)) {
             return;
         }
 
@@ -892,7 +936,7 @@ async function sendMessage() {
             })
         });
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(

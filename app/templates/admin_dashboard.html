@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,8 +15,15 @@
 <div class="admin-container">
 
     <header class="admin-header">
-        <h1>KINZO Business Dashboard</h1>
-        <p>Conversation analytics and knowledge improvement</p>
+        <div>
+            <h1>KINZO Business Dashboard</h1>
+            <p>Conversation analytics and knowledge improvement</p>
+        </div>
+
+        <nav class="admin-nav" aria-label="Main navigation">
+            <a href="{{ url_for('kinzo.home') }}">Home</a>
+            <a href="{{ url_for('kinzo.product_dashboard') }}">Manage Products</a>
+        </nav>
     </header>
 
     <!-- US-29: CONVERSATION ANALYTICS -->
@@ -51,7 +59,8 @@
 
         </div>
 
-        <p id="analytics-status" class="admin-status"></p>
+        <p id="analytics-status" class="admin-status" role="status"
+           aria-live="polite"></p>
 
     </section>
 
@@ -70,7 +79,7 @@
 
             <tbody id="popular-products-body">
                 <tr>
-                    <td colspan="2">No analytics available.</td>
+                    <td colspan="2">Analytics data is unavailable.</td>
                 </tr>
             </tbody>
         </table>
@@ -92,7 +101,7 @@
 
             <tbody id="common-questions-body">
                 <tr>
-                    <td colspan="2">No questions available.</td>
+                    <td colspan="2">Analytics data is unavailable.</td>
                 </tr>
             </tbody>
         </table>
@@ -119,12 +128,13 @@
 
             <tbody id="knowledge-gaps-body">
                 <tr>
-                    <td colspan="3">No knowledge gaps available.</td>
+                    <td colspan="3">Analytics data is unavailable.</td>
                 </tr>
             </tbody>
         </table>
 
-        <p id="knowledge-status" class="admin-status"></p>
+        <p id="knowledge-status" class="admin-status" role="status"
+           aria-live="polite"></p>
 
     </section>
 

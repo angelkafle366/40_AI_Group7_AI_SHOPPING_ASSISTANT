@@ -13,8 +13,13 @@
 <body>
 
     <header class="navbar">
-        <h2>KINZO</h2>
-        <span>Product Management</span>
+        <div class="navbar-brand">
+            <a href="{{ url_for('kinzo.home') }}" class="brand-home">KINZO</a>
+            <span>Product Management</span>
+        </div>
+        <nav class="utility-nav" aria-label="Main navigation">
+            <a href="{{ url_for('kinzo.home') }}">Home</a>
+        </nav>
     </header>
 
     <main class="container">
@@ -123,20 +128,21 @@
 
             </div>
 
-            <p id="empty-message" hidden>
-                No products found.
+            <p id="empty-message" role="status" aria-live="polite">
+                Loading products...
             </p>
 
         </section>
 
     </main>
     <!-- Product Features Popup -->
-    <div id="features-modal" class="features-modal">
+    <div id="features-modal" class="features-modal" aria-hidden="true">
 
-        <div class="features-modal-content">
+        <div class="features-modal-content" role="dialog" aria-modal="true"
+             aria-labelledby="features-product-name">
 
             <button type="button" id="close-features-btn"
-                    class="close-features-btn">
+                    class="close-features-btn" aria-label="Close product features">
                 &times;
             </button>
 

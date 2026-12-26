@@ -3,6 +3,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const API_URL = "/api/products/";
 
+    async function readApiResponse(response) {
+        const contentType = response.headers.get("content-type") || "";
+
+        if (!contentType.toLowerCase().includes("application/json")) {
+            throw new Error(
+                "The server returned an unexpected response (HTTP " +
+                response.status + ")."
+            );
+        }
+
+        return response.json();
+    }
+
     const productForm = document.getElementById("product-form");
     const formSection = document.getElementById("product-form-section");
     const formTitle = document.getElementById("form-title");
@@ -17,6 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const featuresProductName = document.getElementById("features-product-name");
     const featuresList = document.getElementById("features-list");
     const closeFeaturesButton = document.getElementById("close-features-btn");
+    let lastFeaturesTrigger = null;
 
     // FORM INPUTS
     const productId = document.getElementById("product-id");
@@ -29,6 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // HIDE FORM INITIALLY
     formSection.style.display = "none";
+    emptyMessage.hidden = false;
 
 
     // LOAD PRODUCTS
@@ -41,10 +56,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 throw new Error("Unable to load products");
             }
 
-            const products = await response.json();
+            const products = await readApiResponse(response);
+
+            if (!Array.isArray(products)) {
+                throw new Error("The product service returned an invalid response.");
+            }
 
             tableBody.innerHTML = "";
 
+            emptyMessage.textContent = "No products found.";
             emptyMessage.hidden = products.length !== 0;
 
             products.forEach(product => {
@@ -115,7 +135,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } catch (error) {
             console.error(error);
-            alert("Could not load products. Please try again.");
+            emptyMessage.textContent =
+                "Could not load products. Check the connection and try again.";
+            emptyMessage.hidden = false;
         }
     }
 
@@ -176,7 +198,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 body: JSON.stringify(productData)
             });
 
-            const result = await response.json();
+            const result = await readApiResponse(response);
 
             if (!response.ok) {
                 alert(result.error || "Unable to save product.");
@@ -208,7 +230,9 @@ document.addEventListener("DOMContentLoaded", function () {
         productStock.value = product.stock;
         productDescription.value = product.description;
 
-        productFeatures.value = product.features.join(", ");
+        productFeatures.value = Array.isArray(product.features)
+            ? product.features.join(", ")
+            : "";
 
         formTitle.textContent = "Edit Product";
         formSection.style.display = "block";
@@ -234,7 +258,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 method: "DELETE"
             });
 
-            const result = await response.json();
+            const result = await readApiResponse(response);
 
             if (!response.ok) {
                 alert(result.error || "Unable to delete product.");
@@ -254,6 +278,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // VIEW PRODUCT FEATURES
     function viewProductFeatures(product) {
 
+        lastFeaturesTrigger = document.activeElement;
         featuresProductName.textContent = product.name;
 
         featuresList.innerHTML = "";
@@ -276,11 +301,17 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         featuresModal.classList.add("active");
+        featuresModal.setAttribute("aria-hidden", "false");
+        closeFeaturesButton.focus();
     }
 
     // CLOSE FEATURES POPUP
     closeFeaturesButton.addEventListener("click", function () {
         featuresModal.classList.remove("active");
+        featuresModal.setAttribute("aria-hidden", "true");
+        if (lastFeaturesTrigger) {
+            lastFeaturesTrigger.focus();
+        }
     });
 
     // CLOSE WHEN CLICKING OUTSIDE POPUP
@@ -288,6 +319,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (event.target === featuresModal) {
             featuresModal.classList.remove("active");
+            featuresModal.setAttribute("aria-hidden", "true");
+            if (lastFeaturesTrigger) {
+                lastFeaturesTrigger.focus();
+            }
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && featuresModal.classList.contains("active")) {
+            featuresModal.classList.remove("active");
+            featuresModal.setAttribute("aria-hidden", "true");
+            if (lastFeaturesTrigger) {
+                lastFeaturesTrigger.focus();
+            }
         }
     });
 
