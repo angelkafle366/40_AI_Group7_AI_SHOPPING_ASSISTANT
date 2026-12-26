@@ -5,6 +5,7 @@ import config
 
 def create_app():
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024 + 65536
     app.secret_key = config.SECRET_KEY
 
     from app.routes.kinzoroutes import kinzo_bp
@@ -30,5 +31,8 @@ def create_app():
 
     from app.routes.chatbotmanagementroutes import chatbot_management_bp
     app.register_blueprint(chatbot_management_bp)
+
+    from app.routes.knowledgebaseroutes import knowledge_bp
+    app.register_blueprint(knowledge_bp)
     
     return app

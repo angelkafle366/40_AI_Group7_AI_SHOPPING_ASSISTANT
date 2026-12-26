@@ -55,3 +55,11 @@ def chatbot_management_page():
         return redirect(url_for("kinzo.login_page"))
 
     return render_template("kinzo/chatbots.html")
+
+@kinzo_bp.route("/knowledge")
+def knowledge_page():
+
+    if "user_id" not in session:
+        return redirect(url_for("kinzo.login_page"))
+
+    return render_template("kinzo/knowledge.html")
