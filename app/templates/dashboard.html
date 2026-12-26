@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINZO | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="{{ url_for('kinzo.home') }}" class="brand">
+            <span class="brand-icon">K</span>
+            KINZO
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <div class="workspace-switcher">
+            <div class="workspace-avatar">W</div>
+            <div class="workspace-details">
+                <strong>My Workspace</strong>
+                <span>Free Plan</span>
+            </div>
+            <span class="switch-arrow">⌄</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+
+            <p class="nav-heading">GENERAL</p>
+
+            <a href="/dashboard" class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="/chatbots" class="nav-link">
+                <span class="nav-icon">◈</span>
+                My Chatbots
+            </a>
+
+            <a href="/knowledge" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Knowledge Base
+            </a>
+
+            <p class="nav-heading">CONFIGURATION</p>
+
+            <a href="/customization" class="nav-link">
+                <span class="nav-icon">◐</span>
+                Customization
+            </a>
+
+            <a href="/publishing" class="nav-link">
+                <span class="nav-icon">⇧</span>
+                Publishing
+            </a>
+
+            <p class="nav-heading">INSIGHTS</p>
+
+            <a href="/analytics" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="plan-card">
+                <span class="plan-tag">YOUR PLAN</span>
+                <h3>Free Plan</h3>
+                <p>Explore KINZO and build your first chatbot.</p>
+                <a href="{{ url_for('kinzo.pricing') }}">Explore Plans →</a>
+            </div>
+
+            <a href="{{ url_for('kinzo.home') }}" class="sidebar-home">
+                ← Back to Website
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="dashboard-main">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                <span>WORKSPACE / OVERVIEW</span>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-actions">
+
+                <span class="current-date" id="current-date"></span>
+
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <strong>My Account</strong>
+                        <span>Workspace Owner</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+
+                <div>
+                    <span class="welcome-label">YOUR AI WORKSPACE</span>
+
+                    <h1>Welcome to your <span>workspace.</span></h1>
+
+                    <p>
+                        Manage your AI chatbots, knowledge sources and
+                        customer conversations from one place.
+                    </p>
+                </div>
+
+                <a href="/chatbots/new" class="primary-button">
+                    <span>＋</span> Create Chatbot
+                </a>
+
+            </section>
+
+
+            <!-- STATS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Active Chatbots</span>
+                        <span class="stat-icon">◈</span>
+                    </div>
+
+                    <h2 id="active-chatbots">0</h2>
+                    <p>Your currently active chatbots</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Conversations</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+
+                    <h2 id="total-conversations">0</h2>
+                    <p>Customer conversations</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Messages This Month</span>
+                        <span class="stat-icon">✉</span>
+                    </div>
+
+                    <h2 id="monthly-messages">0</h2>
+                    <p>Messages handled by your bots</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Knowledge Sources</span>
+                        <span class="stat-icon">▧</span>
+                    </div>
+
+                    <h2 id="knowledge-sources">0</h2>
+                    <p>Uploaded knowledge sources</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- MAIN DASHBOARD GRID -->
+            <section class="dashboard-grid">
+
+                <!-- CHATBOTS -->
+                <div class="dashboard-panel chatbot-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Your Chatbots</h2>
+                            <p>Manage your AI assistants</p>
+                        </div>
+
+                        <a href="/chatbots" class="text-link">
+                            View All →
+                        </a>
+
+                    </div>
+
+
+                    <div class="empty-state" id="chatbot-empty">
+
+                        <div class="empty-icon">◈</div>
+
+                        <h3>No chatbots yet</h3>
+
+                        <p>
+                            Create your first AI chatbot to start
+                            interacting with your customers.
+                        </p>
+
+                        <a href="/chatbots/new" class="secondary-button">
+                            + Create Your First Chatbot
+                        </a>
+
+                    </div>
+
+                    <div class="chatbot-list" id="chatbot-list"></div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="dashboard-panel quick-actions-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>Get things done faster</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <a href="/chatbots/new" class="action-item">
+                            <span class="action-icon">＋</span>
+                            <span>
+                                <strong>Create Chatbot</strong>
+                                <small>Build a new AI assistant</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+
+                        <a href="/knowledge" class="action-item">
+                            <span class="action-icon">▤</span>
+                            <span>
+                                <strong>Add Knowledge</strong>
+                                <small>Upload your business data</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+
+                        <a href="/customization" class="action-item">
+                            <span class="action-icon">◐</span>
+                            <span>
+                                <strong>Customize Chatbot</strong>
+                                <small>Set your chatbot appearance</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+
+                        <a href="/publishing" class="action-item">
+                            <span class="action-icon">⇧</span>
+                            <span>
+                                <strong>Publish Chatbot</strong>
+                                <small>Connect it to your website</small>
+                            </span>
+                            <span class="action-arrow">→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- USAGE -->
+                <div class="dashboard-panel usage-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Usage Overview</h2>
+                            <p>Your monthly message allowance</p>
+                        </div>
+
+                        <span class="usage-plan">FREE</span>
+                    </div>
+
+                    <div class="usage-number">
+                        <strong id="messages-used">0</strong>
+                        <span>/ 1,000 messages</span>
+                    </div>
+
+                    <div class="usage-track">
+                        <div class="usage-progress" id="usage-progress"></div>
+                    </div>
+
+                    <div class="usage-footer">
+                        <span>Monthly usage</span>
+                        <a href="{{ url_for('kinzo.pricing') }}">Upgrade Plan →</a>
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVITY -->
+                <div class="dashboard-panel activity-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p>Latest workspace updates</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-empty" id="activity-empty">
+                        <span>◷</span>
+                        <p>No recent activity</p>
+                        <small>Your workspace activity will appear here.</small>
+                    </div>
+
+                    <div id="activity-list"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GETTING STARTED -->
+            <section class="getting-started">
+
+                <div>
+                    <span class="welcome-label">GETTING STARTED</span>
+                    <h2>Build your first AI chatbot</h2>
+                    <p>
+                        Start by creating a chatbot, adding knowledge,
+                        customizing it and publishing it.
+                    </p>
+                </div>
+
+                <a href="/chatbots/new" class="primary-button">
+                    Get Started →
+                </a>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <span>© 2026 KINZO. All rights reserved.</span>
+                <span>Smarter Conversations. Powered by AI.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
