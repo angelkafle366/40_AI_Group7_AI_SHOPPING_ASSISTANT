@@ -50,3 +50,26 @@ def create_user(full_name, email, password_hash, business_name):
 
     finally:
         connection.close()
+
+def get_user_by_email(email):
+    connection = get_db_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT u.user_id, u.full_name, u.email,
+                       u.password_hash, bm.business_id
+                FROM users u
+                LEFT JOIN business_members bm
+                    ON u.user_id = bm.user_id
+                WHERE u.email = %s
+                LIMIT 1
+                """,
+                (email,)
+            )
+
+            return cursor.fetchone()
+
+    finally:
+        connection.close()

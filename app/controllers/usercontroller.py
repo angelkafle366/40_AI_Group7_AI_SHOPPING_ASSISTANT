@@ -1,7 +1,7 @@
 
 import pymysql
-from werkzeug.security import generate_password_hash
-from app.models.usermodel import create_user
+from werkzeug.security import generate_password_hash, check_password_hash
+from app.models.usermodel import create_user, get_user_by_email
 
 
 class UserController:
@@ -44,3 +44,33 @@ class UserController:
             return {
                 "message": "This email is already registered."
             }, 409
+
+    @staticmethod
+    def login(data):
+
+        email = data.get("email", "").strip().lower()
+        password = data.get("password", "")
+
+        if not email or not password:
+            return {
+                "message": "Email and password are required."
+            }, 400
+
+        user = get_user_by_email(email)
+
+        if not user or not check_password_hash(
+            user["password_hash"], password
+        ):
+            return {
+                "message": "Invalid email or password."
+            }, 401
+
+        return {
+            "message": "Login successful.",
+            "user": {
+                "user_id": user["user_id"],
+                "full_name": user["full_name"],
+                "email": user["email"],
+                "business_id": user["business_id"]
+            }
+        }, 200
