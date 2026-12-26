@@ -533,6 +533,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
 
     uploadButton.addEventListener("click", async function () {
+        console.log("Upload button clicked");
 
         const chatbotId = chatbotSelect.value;
 
