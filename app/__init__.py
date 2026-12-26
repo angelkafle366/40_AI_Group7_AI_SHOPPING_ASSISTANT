@@ -22,4 +22,7 @@ def create_app():
     from app.routes.interactionroutes import interaction_bp
     app.register_blueprint(interaction_bp)
 
+    from app.routes.userroutes import user_bp
+    app.register_blueprint(user_bp)
+
     return app
