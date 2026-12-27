@@ -16,12 +16,19 @@ class ChatbotController:
         preferences=None,
         language="en",
         conversation_history=None,
-        knowledge_context=None
+        knowledge_context=None,
+        products=None
     ):
 
         if not message or not message.strip():
             return None
 
+        use_shared_catalog = products is None
+        catalog = (
+            ProductModel.get_all_products()
+            if use_shared_catalog
+            else products
+        )
         intent = IntentModel.detect_intent(message, last_product)
 
         text = message.lower()
@@ -30,7 +37,7 @@ class ChatbotController:
 
         all_features = {
             feature.lower()
-            for item in ProductModel.get_all_products()
+            for item in catalog
             for feature in item.get("features", [])
         }
 
@@ -39,7 +46,7 @@ class ChatbotController:
                 preferences.append(feature)
 
         # Identify the specific product mentioned
-        all_products = ProductModel.get_all_products()
+        all_products = catalog
 
         matched_products = [
             item for item in all_products
@@ -65,7 +72,7 @@ class ChatbotController:
         elif last_product:
             product = next(
                 (
-                    item for item in ProductModel.get_all_products()
+                    item for item in catalog
                     if item["name"].lower() == last_product.lower()
                 ),
                 None
@@ -139,7 +146,7 @@ class ChatbotController:
         elif intent == "recommendation":
 
             products = [
-                product for product in ProductModel.get_all_products()
+                product for product in catalog
                 if product["stock"] > 0
             ]
 
@@ -186,7 +193,17 @@ class ChatbotController:
         
         elif intent == "search":
 
-            products = ProductModel.search_products(message)
+            if use_shared_catalog:
+                products = ProductModel.search_products(message)
+            else:
+                products = [
+                    item for item in catalog
+                    if item["name"].lower() in text
+                    or any(
+                        keyword.lower() in text
+                        for keyword in item.get("keywords", [])
+                    )
+                ]
 
             available_products = [
                 item for item in products
@@ -219,7 +236,7 @@ class ChatbotController:
         elif intent == "comparison":
 
             products = [
-                item for item in ProductModel.get_all_products()
+                item for item in catalog
                 if item["name"].lower() in text
             ]
 
@@ -248,7 +265,7 @@ class ChatbotController:
 
         elif intent == "filter":
 
-            products = ProductModel.get_all_products()
+            products = catalog.copy()
             filtered_products = products.copy()
 
             # Extract price amounts from the message
@@ -476,7 +493,21 @@ class ChatbotController:
         
         elif intent == "category":
 
-            categories = ["Fashion", "Electronics", "Beauty", "Home & Living", "Sports"]
+            categories = (
+                [
+                    "Fashion",
+                    "Electronics",
+                    "Beauty",
+                    "Home & Living",
+                    "Sports"
+                ]
+                if use_shared_catalog
+                else list(dict.fromkeys(
+                    item["category"]
+                    for item in catalog
+                    if item.get("category")
+                ))
+            )
 
             category = next(
                 (item for item in categories if item.lower() in text),
@@ -484,7 +515,16 @@ class ChatbotController:
             )
 
             if category:
-                products = CategoryModel.get_products_by_category(category)
+                if use_shared_catalog:
+                    products = CategoryModel.get_products_by_category(
+                        category
+                    )
+                else:
+                    products = [
+                        item for item in catalog
+                        if item.get("category", "").lower()
+                        == category.lower()
+                    ]
 
                 if products:
                     product_names = ", ".join(
@@ -590,7 +630,7 @@ class ChatbotController:
 
             elif intent == "recommendation":
                 available_products = [
-                    item for item in ProductModel.get_all_products()
+                    item for item in catalog
                     if item["stock"] > 0
                 ]
 

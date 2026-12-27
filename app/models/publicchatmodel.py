@@ -1,3 +1,6 @@
+import pymysql
+from flask import current_app
+
 from app.models.database import get_db_connection
 
 
@@ -20,6 +23,26 @@ class PublicChatModel:
                     (token,)
                 )
                 return cursor.fetchone()
+        finally:
+            connection.close()
+
+    @staticmethod
+    def get_conversation_messages(conversation_id):
+        connection = get_db_connection()
+
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    SELECT sender, message_text
+                    FROM messages
+                    WHERE conversation_id = %s
+                    ORDER BY message_id
+                    LIMIT %s
+                    """,
+                    (conversation_id, 200)
+                )
+                return cursor.fetchall()
         finally:
             connection.close()
 
@@ -91,27 +114,37 @@ class PublicChatModel:
 
         try:
             with connection.cursor() as cursor:
-                cursor.execute(
-                    """
-                    SELECT kc.chunk_text AS content
-                    FROM knowledge_chunks kc
-                    INNER JOIN chatbots ch
-                        ON ch.chatbot_id = kc.chatbot_id
-                    INNER JOIN knowledge_sources ks
-                        ON ks.source_id = kc.source_id
-                    WHERE ch.chatbot_id = %s
-                      AND ch.business_id = %s
-                      AND ks.processing_status = 'processed'
-                    ORDER BY kc.source_id, kc.chunk_index
-                    LIMIT 300
-                    """,
-                    (chatbot_id, business_id)
-                )
-                chunks = [
-                    item["content"]
-                    for item in cursor.fetchall()
-                    if item.get("content")
-                ]
+                try:
+                    cursor.execute(
+                        """
+                        SELECT kc.chunk_text AS content
+                        FROM knowledge_chunks kc
+                        INNER JOIN chatbots ch
+                            ON ch.chatbot_id = kc.chatbot_id
+                        INNER JOIN knowledge_sources ks
+                            ON ks.source_id = kc.source_id
+                        WHERE ch.chatbot_id = %s
+                          AND ch.business_id = %s
+                          AND ks.processing_status = 'processed'
+                        ORDER BY kc.source_id, kc.chunk_index
+                        LIMIT 300
+                        """,
+                        (chatbot_id, business_id)
+                    )
+                except pymysql.err.ProgrammingError as error:
+                    if not error.args or error.args[0] != 1146:
+                        raise
+                    current_app.logger.exception(
+                        "Knowledge chunks table is missing; "
+                        "falling back to processed source content."
+                    )
+                    chunks = []
+                else:
+                    chunks = [
+                        item["content"]
+                        for item in cursor.fetchall()
+                        if item.get("content")
+                    ]
 
                 if chunks:
                     return chunks
