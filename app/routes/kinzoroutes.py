@@ -79,3 +79,11 @@ def publishing_page():
         return redirect(url_for("kinzo.login_page"))
 
     return render_template("publishing.html")
+
+
+@kinzo_bp.route("/analytics")
+def analytics_page():
+    if "user_id" not in session:
+        return redirect(url_for("kinzo.login_page"))
+
+    return render_template("analytics.html")
