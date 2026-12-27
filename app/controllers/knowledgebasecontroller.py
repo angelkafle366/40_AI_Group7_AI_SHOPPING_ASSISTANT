@@ -1,3 +1,4 @@
+
 from pathlib import Path
 from werkzeug.utils import secure_filename
 from flask import current_app
@@ -8,12 +9,10 @@ from app.models.knowledgebasemodel import KnowledgeBaseModel
 class KnowledgeBaseController:
 
     ALLOWED_EXTENSIONS = {".pdf", ".csv", ".txt"}
-
     MAX_FILE_SIZE = 10 * 1024 * 1024
 
     @staticmethod
     def get_storage_path(business_id, chatbot_id, source_id, extension):
-
         storage_folder = (
             Path(current_app.instance_path)
             / "knowledge_uploads"
@@ -23,13 +22,9 @@ class KnowledgeBaseController:
 
         return storage_folder / f"{source_id}{extension}"
 
-
     @staticmethod
     def get_sources(user_id, chatbot_id):
-
-        sources = KnowledgeBaseModel.get_sources(
-            user_id, chatbot_id
-        )
+        sources = KnowledgeBaseModel.get_sources(user_id, chatbot_id)
 
         if sources is None:
             return {
@@ -41,7 +36,6 @@ class KnowledgeBaseController:
             "success": True,
             "sources": sources
         }, 200
-
 
     @staticmethod
     def upload_source(user_id, chatbot_id, uploaded_file):
@@ -68,7 +62,6 @@ class KnowledgeBaseController:
                 "message": "Only PDF, CSV and TXT files are allowed."
             }, 400
 
-        # Check actual uploaded file size.
         try:
             uploaded_file.stream.seek(0, 2)
             file_size = uploaded_file.stream.tell()
@@ -91,7 +84,6 @@ class KnowledgeBaseController:
                 "message": "Maximum file size is 10 MB."
             }, 400
 
-        # Basic PDF signature validation.
         if extension == ".pdf":
             signature = uploaded_file.stream.read(5)
             uploaded_file.stream.seek(0)
@@ -102,11 +94,12 @@ class KnowledgeBaseController:
                     "message": "The uploaded file is not a valid PDF."
                 }, 400
 
+        # All uploaded documents use the database type "file".
         source = KnowledgeBaseModel.create_source(
             user_id,
             chatbot_id,
             filename,
-            extension.lstrip(".")
+            "file"
         )
 
         if source is None:
@@ -123,20 +116,11 @@ class KnowledgeBaseController:
         )
 
         try:
-
-            file_path.parent.mkdir(
-                parents=True,
-                exist_ok=True
-            )
-
+            file_path.parent.mkdir(parents=True, exist_ok=True)
             uploaded_file.save(str(file_path))
 
         except OSError:
-
-            # Remove the database record if file storage fails.
-            uploaded_file.close()
-
-            deleted_source = KnowledgeBaseModel.delete_source(
+            KnowledgeBaseModel.delete_source(
                 user_id,
                 source["source_id"]
             )
@@ -160,7 +144,6 @@ class KnowledgeBaseController:
             }
         }, 201
 
-
     @staticmethod
     def delete_source(user_id, source_id):
 
@@ -175,7 +158,7 @@ class KnowledgeBaseController:
                 "message": "Document not found in your workspace."
             }, 404
 
-        extension = "." + source["source_type"].lower()
+        extension = Path(source["source_name"]).suffix.lower()
 
         file_path = KnowledgeBaseController.get_storage_path(
             source["business_id"],

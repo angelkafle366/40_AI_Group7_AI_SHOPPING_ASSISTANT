@@ -1,3 +1,4 @@
+
 from app.models.database import get_db_connection
 
 
@@ -5,7 +6,6 @@ class KnowledgeBaseModel:
 
     @staticmethod
     def get_business_id(cursor, user_id):
-
         cursor.execute(
             """
             SELECT business_id
@@ -18,21 +18,14 @@ class KnowledgeBaseModel:
         )
 
         result = cursor.fetchone()
-
-        if not result:
-            return None
-
-        return result["business_id"]
-
+        return result["business_id"] if result else None
 
     @staticmethod
     def get_sources(user_id, chatbot_id):
-
         connection = get_db_connection()
 
         try:
             with connection.cursor() as cursor:
-
                 business_id = KnowledgeBaseModel.get_business_id(
                     cursor, user_id
                 )
@@ -40,7 +33,6 @@ class KnowledgeBaseModel:
                 if business_id is None:
                     return None
 
-                # Check that this chatbot belongs to the user's business.
                 cursor.execute(
                     """
                     SELECT chatbot_id
@@ -58,9 +50,9 @@ class KnowledgeBaseModel:
                     """
                     SELECT
                         source_id,
-                        name,
+                        source_name AS name,
                         source_type,
-                        status,
+                        processing_status AS status,
                         created_at
                     FROM knowledge_sources
                     WHERE chatbot_id = %s
@@ -82,20 +74,12 @@ class KnowledgeBaseModel:
         finally:
             connection.close()
 
-
     @staticmethod
-    def create_source(
-        user_id,
-        chatbot_id,
-        filename,
-        source_type
-    ):
-
+    def create_source(user_id, chatbot_id, filename, source_type):
         connection = get_db_connection()
 
         try:
             with connection.cursor() as cursor:
-
                 business_id = KnowledgeBaseModel.get_business_id(
                     cursor, user_id
                 )
@@ -103,7 +87,6 @@ class KnowledgeBaseModel:
                 if business_id is None:
                     return None
 
-                # Verify business-level chatbot ownership.
                 cursor.execute(
                     """
                     SELECT chatbot_id
@@ -122,9 +105,9 @@ class KnowledgeBaseModel:
                     INSERT INTO knowledge_sources
                     (
                         chatbot_id,
-                        name,
+                        source_name,
                         source_type,
-                        status
+                        processing_status
                     )
                     VALUES (%s, %s, %s, %s)
                     """,
@@ -137,7 +120,6 @@ class KnowledgeBaseModel:
                 )
 
                 source_id = cursor.lastrowid
-
                 connection.commit()
 
                 return {
@@ -145,6 +127,7 @@ class KnowledgeBaseModel:
                     "business_id": business_id,
                     "chatbot_id": chatbot_id,
                     "name": filename,
+                    "source_name": filename,
                     "source_type": source_type,
                     "status": "pending"
                 }
@@ -156,15 +139,12 @@ class KnowledgeBaseModel:
         finally:
             connection.close()
 
-
     @staticmethod
     def delete_source(user_id, source_id):
-
         connection = get_db_connection()
 
         try:
             with connection.cursor() as cursor:
-
                 business_id = KnowledgeBaseModel.get_business_id(
                     cursor, user_id
                 )
@@ -172,13 +152,13 @@ class KnowledgeBaseModel:
                 if business_id is None:
                     return None
 
-                # Retrieve only a document belonging to this business.
                 cursor.execute(
                     """
                     SELECT
                         ks.source_id,
                         ks.chatbot_id,
                         ks.source_type,
+                        ks.source_name,
                         ch.business_id
                     FROM knowledge_sources ks
                     INNER JOIN chatbots ch
@@ -203,7 +183,6 @@ class KnowledgeBaseModel:
                 )
 
                 connection.commit()
-
                 return source
 
         except Exception:
