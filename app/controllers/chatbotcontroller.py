@@ -9,7 +9,15 @@ from app.service.llm_service import LLMService
 class ChatbotController:
 
     @staticmethod
-    def process_message(message, last_product=None, shopper_id=None, preferences=None, language="en"):
+    def process_message(
+        message,
+        last_product=None,
+        shopper_id=None,
+        preferences=None,
+        language="en",
+        conversation_history=None,
+        knowledge_context=None
+    ):
 
         if not message or not message.strip():
             return None
@@ -700,14 +708,18 @@ class ChatbotController:
         if intent == "unknown":
             ai_response = LLMService.generate_response(
                 message,
-                last_product=last_product
+                last_product=last_product,
+                conversation_history=conversation_history,
+                knowledge_context=knowledge_context
             )
 
         else:
             ai_response = LLMService.generate_response(
                 message,
                 last_product=last_product,
-                factual_response=response
+                factual_response=response,
+                conversation_history=conversation_history,
+                knowledge_context=knowledge_context
             )
 
         # Keep the original Python response if Ollama fails

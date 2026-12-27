@@ -1,12 +1,23 @@
 
-from flask import Flask
+from flask import Flask, jsonify
 import config
+
+from app.extensions import limiter
 
 
 def create_app():
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024 + 65536
     app.secret_key = config.SECRET_KEY
+    limiter.init_app(app)
+
+    @app.errorhandler(429)
+    def handle_rate_limit_error(error):
+        return jsonify({
+            "success": False,
+            "message": "Too many requests. Please try again later.",
+            "error": "rate_limit_exceeded"
+        }), 429
 
     
     from app.routes.chatbotcustomizationroutes import chatbot_customization_bp
@@ -42,6 +53,9 @@ def create_app():
 
     from app.routes.chatbotpublishingroutes import chatbot_publishing_bp
     app.register_blueprint(chatbot_publishing_bp)
+
+    from app.routes.publicchatroutes import public_chat_bp
+    app.register_blueprint(public_chat_bp)
 
     from app.routes.analyticsroutes import analytics_bp
     app.register_blueprint(analytics_bp)
