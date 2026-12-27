@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, request, session, current_app
 import pymysql
 
+from app.auth import login_required
 from app.controllers.chatbotmanagementcontroller import (
     ChatbotManagementController
 )
@@ -32,15 +33,9 @@ def handle_controller_request(controller_method, *args):
 
 # GET ALL CHATBOTS
 @chatbot_management_bp.route("", methods=["GET"])
+@login_required(api=True)
 def get_chatbots():
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     return handle_controller_request(
         ChatbotManagementController.get_chatbots,
@@ -50,15 +45,9 @@ def get_chatbots():
 
 # CREATE CHATBOT
 @chatbot_management_bp.route("", methods=["POST"])
+@login_required(api=True)
 def create_chatbot():
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     data = request.get_json(silent=True)
 
@@ -74,15 +63,9 @@ def create_chatbot():
     "/<int:chatbot_id>",
     methods=["PUT"]
 )
+@login_required(api=True)
 def edit_chatbot(chatbot_id):
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     data = request.get_json(silent=True)
 
@@ -99,15 +82,9 @@ def edit_chatbot(chatbot_id):
     "/<int:chatbot_id>/status",
     methods=["PATCH"]
 )
+@login_required(api=True)
 def update_chatbot_status(chatbot_id):
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     data = request.get_json(silent=True)
 
@@ -124,15 +101,9 @@ def update_chatbot_status(chatbot_id):
     "/<int:chatbot_id>",
     methods=["DELETE"]
 )
+@login_required(api=True)
 def delete_chatbot(chatbot_id):
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     return handle_controller_request(
         ChatbotManagementController.delete_chatbot,

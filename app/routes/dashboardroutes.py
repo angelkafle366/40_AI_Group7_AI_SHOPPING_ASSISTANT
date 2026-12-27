@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, session, current_app
 import pymysql
 
+from app.auth import login_required
 from app.controllers.dashboardcontroller import DashboardController
 
 
@@ -12,15 +13,9 @@ dashboard_api_bp = Blueprint(
 
 
 @dashboard_api_bp.route("/overview", methods=["GET"])
+@login_required(api=True)
 def get_dashboard_overview():
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in to access your dashboard."
-        }), 401
 
     try:
         overview = DashboardController.get_overview(user_id)

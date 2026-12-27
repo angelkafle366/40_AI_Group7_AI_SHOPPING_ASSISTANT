@@ -56,13 +56,16 @@ def process_message():
     if language not in ["en", "ne"]:
         language = "en"
 
+    conversation_history = session.get("conversation_history", [])
+
     result = ChatbotController.process_message(
-    message,
-    last_product=last_product,
-    shopper_id=shopper_id,
-    preferences=preferences,
-    language=language,
-    pending_budget=pending_budget
+        message,
+        last_product=last_product,
+        shopper_id=shopper_id,
+        preferences=preferences,
+        language=language,
+        pending_budget=pending_budget,
+        conversation_history=conversation_history
     )
 
     if result is None:

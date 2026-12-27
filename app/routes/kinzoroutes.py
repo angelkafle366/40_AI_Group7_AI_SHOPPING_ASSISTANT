@@ -1,5 +1,8 @@
-from flask import Blueprint, render_template
-from flask import Blueprint, render_template, session, redirect, url_for
+from flask import Blueprint, abort, g, make_response, render_template
+
+from app.auth import login_required
+from app.models.publicchatmodel import PublicChatModel
+
 kinzo_bp = Blueprint("kinzo", __name__)
 
 # KINZO HOME PAGE
@@ -42,40 +45,46 @@ def login_page():
 
 
 @kinzo_bp.route("/dashboard")
+@login_required()
 def dashboard():
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("dashboard.html")
 
 @kinzo_bp.route("/chatbots")
+@login_required()
 def chatbot_management_page():
-
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("kinzo/chatbots.html")
 
 @kinzo_bp.route("/knowledge")
+@login_required()
 def knowledge_page():
-
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("kinzo/knowledge.html")
 
 
 @kinzo_bp.route("/customization")
+@login_required()
 def customization_page():
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("customization.html")
 
-
 @kinzo_bp.route("/publishing")
+@login_required()
 def publishing_page():
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("publishing.html")
+
+
+@kinzo_bp.route("/analytics")
+@login_required()
+def analytics_page():
+    return render_template("analytics.html")
+
+
+@kinzo_bp.route("/widget/<token>")
+def public_chat_widget(token):
+    if not PublicChatModel.get_published_chatbot(token):
+        abort(404)
+
+    response = make_response(render_template(
+        "kinzo/public_widget.html",
+        token=token
+    ))
+    g.allow_public_widget_iframe = True
+    return response

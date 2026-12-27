@@ -5,3 +5,4 @@ cryptography==44.0.0
 flask-wtf==1.2.2
 python-dotenv
 PyMuPDF
+Flask-Limiter==4.1.1

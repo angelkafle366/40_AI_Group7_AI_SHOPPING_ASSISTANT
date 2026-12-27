@@ -15,9 +15,10 @@ class ChatbotController:
         shopper_id=None,
         preferences=None,
         language="en",
-        pending_budget=False
+        pending_budget=False,
+        conversation_history=None,
+        knowledge_context=None
     ):
-
         text = message.lower().strip()
 
         if pending_budget:
@@ -545,11 +546,23 @@ class ChatbotController:
         if intent == "unknown":
             ai_response = LLMService.generate_response(
                 message,
-                last_product=last_product
+                last_product=last_product,
+                conversation_history=conversation_history,
+                knowledge_context=knowledge_context
+            )
+                    # AI integration using Ollama
+        if intent == "unknown":
+            ai_response = LLMService.generate_response(
+                message,
+                last_product=last_product,
+                conversation_history=conversation_history,
+                knowledge_context=knowledge_context
             )
 
             if ai_response:
                 response = ai_response
+
+
 
         return {
             "message": message,

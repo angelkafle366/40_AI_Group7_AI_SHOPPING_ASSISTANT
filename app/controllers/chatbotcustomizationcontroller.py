@@ -1,6 +1,6 @@
 
 import re
-from flask import request, session, jsonify
+from flask import request, jsonify
 
 from app.models.chatbotcustomizationmodel import ChatbotCustomizationModel
 
@@ -8,15 +8,7 @@ from app.models.chatbotcustomizationmodel import ChatbotCustomizationModel
 class ChatbotCustomizationController:
 
     @staticmethod
-    def get_customization(chatbot_id):
-        user_id = session.get("user_id")
-
-        if not user_id:
-            return jsonify({
-                "success": False,
-                "message": "Please log in first."
-            }), 401
-
+    def get_customization(user_id, chatbot_id):
         try:
             if not ChatbotCustomizationModel.has_access(user_id, chatbot_id):
                 return jsonify({
@@ -38,15 +30,7 @@ class ChatbotCustomizationController:
             }), 500
 
     @staticmethod
-    def save_customization(chatbot_id):
-        user_id = session.get("user_id")
-
-        if not user_id:
-            return jsonify({
-                "success": False,
-                "message": "Please log in first."
-            }), 401
-
+    def save_customization(user_id, chatbot_id):
         try:
             if not ChatbotCustomizationModel.has_access(user_id, chatbot_id):
                 return jsonify({

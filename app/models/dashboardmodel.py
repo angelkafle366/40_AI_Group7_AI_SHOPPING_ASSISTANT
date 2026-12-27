@@ -97,7 +97,7 @@ class DashboardModel:
                 # Get the latest chatbots.
                 cursor.execute(
                     """
-                    SELECT chatbot_id, name, status, created_at
+                    SELECT chatbot_id, chatbot_name AS name, status, created_at
                     FROM chatbots
                     WHERE business_id = %s
                     ORDER BY created_at DESC

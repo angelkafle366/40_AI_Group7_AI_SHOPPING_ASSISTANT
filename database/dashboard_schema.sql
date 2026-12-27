@@ -172,3 +172,29 @@ CREATE TABLE IF NOT EXISTS usage_records (
         FOREIGN KEY (chatbot_id)
         REFERENCES chatbots (chatbot_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE IF NOT EXISTS knowledge_chunks (
+    chunk_id INT NOT NULL AUTO_INCREMENT,
+    source_id INT NOT NULL,
+    chatbot_id INT NOT NULL,
+    chunk_index INT NOT NULL,
+    chunk_text LONGTEXT NOT NULL,
+    embedding JSON DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (chunk_id),
+
+    UNIQUE KEY unique_source_chunk (source_id, chunk_index),
+    KEY idx_chatbot_id (chatbot_id),
+
+    CONSTRAINT fk_chunk_source
+        FOREIGN KEY (source_id)
+        REFERENCES knowledge_sources (source_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_chunk_chatbot
+        FOREIGN KEY (chatbot_id)
+        REFERENCES chatbots (chatbot_id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

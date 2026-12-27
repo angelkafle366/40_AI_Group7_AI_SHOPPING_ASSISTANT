@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, request, session, current_app
 import pymysql
 
+from app.auth import login_required
 from app.controllers.knowledgebasecontroller import (
     KnowledgeBaseController
 )
@@ -50,15 +51,9 @@ def handle_knowledge_request(function, *args):
     "/chatbots/<int:chatbot_id>/knowledge",
     methods=["GET"]
 )
+@login_required(api=True)
 def get_knowledge_sources(chatbot_id):
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     return handle_knowledge_request(
         KnowledgeBaseController.get_sources,
@@ -75,15 +70,9 @@ def get_knowledge_sources(chatbot_id):
     "/chatbots/<int:chatbot_id>/knowledge",
     methods=["POST"]
 )
+@login_required(api=True)
 def upload_knowledge_source(chatbot_id):
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     uploaded_file = request.files.get("file")
 
@@ -103,15 +92,9 @@ def upload_knowledge_source(chatbot_id):
     "/knowledge/<int:source_id>",
     methods=["DELETE"]
 )
+@login_required(api=True)
 def delete_knowledge_source(source_id):
-
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     return handle_knowledge_request(
         KnowledgeBaseController.delete_source,

@@ -8,7 +8,9 @@ class LLMService:
         message,
         language="en",
         last_product=None,
-        factual_response=None
+        factual_response=None,
+        conversation_history=None,
+        knowledge_context=None
     ):
 
         context = ""
@@ -39,6 +41,16 @@ class LLMService:
             check the product catalogue.
             """
 
+        if knowledge_context:
+            task_instruction += """
+            Use relevant facts from the business knowledge context below.
+            Do not invent business-specific details that are not in the context.
+            """
+            context += (
+                "\n\nRelevant business knowledge:\n"
+                f"{knowledge_context}"
+            )
+
         system_prompt = f"""
         You are KINZO, a friendly AI shopping assistant.
 
@@ -64,19 +76,56 @@ class LLMService:
         {task_instruction}
         """
 
+        messages = [
+            {
+                "role": "system",
+                "content": system_prompt
+            }
+        ]
+
+        for item in (conversation_history or [])[-20:]:
+
+            if not isinstance(item, dict):
+              continue
+
+            # Existing session history format
+            if "user" in item or "assistant" in item:
+
+                if isinstance(item.get("user"), str) and item["user"]:
+                   messages.append({
+                   "role": "user",
+                   "content": item["user"]
+                   })
+
+                if isinstance(item.get("assistant"), str) and item["assistant"]:
+                   messages.append({
+                      "role": "assistant",
+                      "content": item["assistant"]
+                   })
+
+            # Database/RAG history format
+            else:
+               sender = item.get("sender")
+               content = item.get("message_text")
+
+               if not isinstance(content, str) or not content:
+                 continue
+
+               if sender == "user":
+                  role = "user"
+               elif sender in ("bot", "assistant"):
+                  role = "assistant"
+               else:
+                  continue
+
+               messages.append({
+                 "role": role,
+                 "content": content
+               })
         try:
             result = ollama.chat(
                 model="llama3.2",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": system_prompt
-                    },
-                    {
-                        "role": "user",
-                        "content": message
-                    }
-                ],
+                messages=messages,
                 options={
                    "temperature": 0.2,
                    "num_predict": 80
