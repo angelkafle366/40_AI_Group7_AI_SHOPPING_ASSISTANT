@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const grid = document.getElementById("chatbot-list");
@@ -552,5 +553,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // =====================================
 
     loadChatbots();
+
+    // Automatically open the creation modal
+    // when redirected from Dashboard Overview.
+
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.get("create") === "1") {
+        openModal();
+    }
 
 });
