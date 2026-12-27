@@ -2,6 +2,10 @@
 const chatbotSelect = document.getElementById("chatbotSelect");
 const saveBtn = document.getElementById("saveBtn");
 const messageBox = document.getElementById("message");
+const setupContinue = document.getElementById("setup-continue");
+const pageParams = new URLSearchParams(window.location.search);
+const setupFlow = pageParams.get("setup") === "1";
+const requestedChatbotId = pageParams.get("chatbot_id");
 
 const fields = {
     botName: document.getElementById("botName"),
@@ -110,6 +114,24 @@ async function loadChatbots() {
             chatbotSelect.appendChild(option);
         });
 
+        if (setupFlow && requestedChatbotId) {
+            const requestedChatbot = chatbots.find(bot =>
+                String(bot.chatbot_id || bot.id) === requestedChatbotId
+            );
+
+            if (!requestedChatbot) {
+                showMessage(
+                    "The selected chatbot is not available in this workspace.",
+                    "error"
+                );
+                return;
+            }
+
+            chatbotSelect.value = String(
+                requestedChatbot.chatbot_id || requestedChatbot.id
+            );
+        }
+
         await loadSettings();
 
     } catch (error) {
@@ -205,6 +227,12 @@ async function saveSettings() {
 
         if (!response.ok || data.success === false) {
             throw new Error(data.message || "Could not save settings.");
+        }
+
+        if (setupFlow && setupContinue) {
+            setupContinue.href =
+                `/publishing?setup=1&chatbot_id=${encodeURIComponent(chatbotId)}`;
+            setupContinue.hidden = false;
         }
 
         showMessage("Customization settings saved successfully.");

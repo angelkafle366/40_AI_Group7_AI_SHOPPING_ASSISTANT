@@ -17,6 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const unpublishBtn = document.getElementById("unpublishBtn");
     const copyTokenBtn = document.getElementById("copyTokenBtn");
     const copyEmbedBtn = document.getElementById("copyEmbedBtn");
+    const requestedChatbotId =
+        new URLSearchParams(window.location.search).get("chatbot_id");
 
     let selectedChatbotId = null;
     let currentToken = null;
@@ -130,9 +132,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
             chatbotSelect.disabled = false;
 
-            // Select the first chatbot automatically.
-            chatbotSelect.value = String(chatbots[0].chatbot_id);
-            await loadPublishingDetails(chatbots[0].chatbot_id);
+            const requestedChatbot = chatbots.find((bot) =>
+                String(bot.chatbot_id) === requestedChatbotId
+            );
+
+            if (requestedChatbotId && !requestedChatbot) {
+                chatbotSelect.value = "";
+                resetDetails();
+                showMessage(
+                    "The selected chatbot is not available in this workspace.",
+                    "error"
+                );
+                return;
+            }
+
+            const chatbotToLoad = requestedChatbot || chatbots[0];
+            chatbotSelect.value = String(chatbotToLoad.chatbot_id);
+            await loadPublishingDetails(chatbotToLoad.chatbot_id);
 
         } catch (error) {
             chatbotSelect.innerHTML = '<option value="">Unable to load chatbots</option>';
