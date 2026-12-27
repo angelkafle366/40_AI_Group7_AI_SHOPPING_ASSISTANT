@@ -39,5 +39,8 @@ def create_app():
 
     from app.routes.knowledgebaseroutes import knowledge_bp
     app.register_blueprint(knowledge_bp)
+
+    from app.routes.chatbotpublishingroutes import chatbot_publishing_bp
+    app.register_blueprint(chatbot_publishing_bp)
     
     return app
