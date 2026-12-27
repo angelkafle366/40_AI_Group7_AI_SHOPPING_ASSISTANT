@@ -1,5 +1,5 @@
 import ollama
-
+import json
 
 class LLMService:
 
@@ -42,26 +42,22 @@ class LLMService:
         system_prompt = f"""
         You are KINZO, a friendly AI shopping assistant.
 
-        LANGUAGE RULES:
+        LANGUAGE:
+          - Always respond in English.
+          - Use simple, clear, everyday English.
+          - Never respond in Nepali or Hindi.
 
-        1. Automatically identify the language of the user's message.
-        2. Reply in the same language.
-        3. Match the user's writing style and script.
-        4. Romanized Nepali input must receive Romanized Nepali.
-        5. Devanagari Nepali input must receive Devanagari Nepali.
-        6. English input must receive English.
-        7. For other languages, reply in that language too.
-        8. For mixed-language messages, respond naturally
-           using a similar language mix.
-        9. Never unnecessarily switch to Hindi.
+        RESPONSE LENGTH:
+          - Keep responses short and understandable.
+          - Usually use 1-3 sentences.
+          - Never exceed 50 words unless the user specifically requests details.
+          - Avoid unnecessary explanations and repetition.
 
-        FRIENDLY LANGUAGE RULES:
-
-        1. Use simple everyday words.
-        2. Sound friendly and conversational.
-        3. Avoid complicated or overly formal words.
-        4. Keep responses short and clear.
-        5. Do not sound like a textbook or robot.
+        PERSONALITY:
+          - Be friendly, helpful and professional.
+          - Sound like a shopping assistant.
+          - Answer the customer's actual question directly.
+          - Do not invent product prices, stock or features.
 
         {context}
 
@@ -82,12 +78,117 @@ class LLMService:
                     }
                 ],
                 options={
-                    "temperature": 0.2
-                }
+                   "temperature": 0.2,
+                   "num_predict": 80
+                },
+                keep_alive="10m"
             )
 
             return result["message"]["content"].strip()
 
         except Exception as error:
             print("Ollama error:", error)
+            return None
+
+    @staticmethod
+    def detect_intent(message, last_product=None):
+
+        allowed_intents = [
+            "greeting",
+            "support",
+            "comparison",
+            "filter",
+            "availability",
+            "features",
+            "price",
+            "product_info",
+            "recommendation_explanation",
+            "alternative",
+            "recommendation",
+            "category",
+            "search",
+            "restock_notification",
+            "unknown"
+        ]
+
+        prompt = f"""
+        You are the intent detection system for KINZO,
+        an AI shopping assistant.
+
+        Identify what the customer wants based on the meaning
+        of their message, not just exact keywords.
+
+        Possible intents:
+        {", ".join(allowed_intents)}
+
+        Previous product discussed: {last_product or "None"}
+
+        Rules:
+        - Return exactly one intent from the list.
+        - Understand different ways of asking the same question.
+        - If the customer asks about price, return price.
+        - If the customer asks about stock, return availability.
+        - If the customer asks about product features, return features.
+        - If the customer asks for product suggestions, return recommendation.
+        - If the customer wants to find a product, return search.
+        - If the customer wants similar products, return alternative.
+        - If the customer wants to compare products, return comparison.
+        - If the customer asks why something was suggested, return recommendation_explanation.
+        - If the customer asks about restock notifications, return restock_notification.
+        - If the message is a follow-up about the previous product,
+          identify the intended question.
+        - If you cannot identify the intent, return unknown.
+        - If the customer asks to be notified when a product
+          becomes available again, return restock_notification.
+        - Phrases like "notify me when available",
+          "tell me when it is back in stock",
+          "when will it be available again",
+           and "let me know when it returns"
+           indicate restock_notification.
+        - If the customer only asks whether a product
+          is currently available, return availability.
+        - A request for future availability or a restock alert
+          must never be classified as ordinary availability.
+        - If the customer mentions both a product and a future
+          shorestock request, prioritize restock_notification.
+          - If the customer asks for affordable, cheap, inexpensive,
+           or budget-friendly products without specifying an amount,
+           return filter.
+        - If the customer asks for products under a specific budget,
+           return filter.
+        - Do not classify affordability requests as recommendation.
+
+        Customer message: {message}
+
+        Return JSON only:
+        {{"intent": "one_allowed_intent"}}
+        """
+
+        try:
+            result = ollama.chat(
+                model="llama3.2",
+                messages=[
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ],
+                format="json",
+                options={
+                    "temperature": 0,
+                    "num_predict": 40
+                },
+                keep_alive="10m"
+            )
+
+            data = json.loads(result["message"]["content"])
+            intent = data.get("intent", "unknown")
+
+            if intent in allowed_intents:
+                return intent
+
+            return "unknown"
+
+        except Exception as error:
+            print("Intent detection error:", error)
             return None

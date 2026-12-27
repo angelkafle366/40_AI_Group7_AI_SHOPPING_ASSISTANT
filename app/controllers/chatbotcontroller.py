@@ -9,12 +9,37 @@ from app.service.llm_service import LLMService
 class ChatbotController:
 
     @staticmethod
-    def process_message(message, last_product=None, shopper_id=None, preferences=None, language="en"):
+    def process_message(
+        message,
+        last_product=None,
+        shopper_id=None,
+        preferences=None,
+        language="en",
+        pending_budget=False
+    ):
 
-        if not message or not message.strip():
-            return None
+        text = message.lower().strip()
 
-        intent = IntentModel.detect_intent(message, last_product)
+        if pending_budget:
+           intent = "filter"
+
+        elif text in [
+           "hi", "hello", "hey",
+           "good morning", "good afternoon", "good evening"
+        ] or text.startswith((
+            "hi ", "hello ", "hey ",
+            "good morning ", "good afternoon ", "good evening "
+        )):
+             intent = "greeting"
+
+        else:
+           intent = LLMService.detect_intent(
+           message,
+           last_product=last_product
+            )
+
+        if intent is None:
+            intent = IntentModel.detect_intent(message, last_product)
 
         text = message.lower()
         # US-11: Remember shopper preferences
@@ -72,23 +97,7 @@ class ChatbotController:
         alternatives = []
         alternative_names = ""
 
-        # US-25: Nepali language responses
-        nepali_responses = {
-            "greeting": "नमस्ते! KINZO मा स्वागत छ। म तपाईंलाई किनमेलमा कसरी मद्दत गर्न सक्छु?",
-            "support": "अवश्य! तपाईंलाई के समस्या परेको छ? कृपया बताउनुहोस्।",
-            "price": "कुन उत्पादनको मूल्य जान्न चाहनुहुन्छ?",
-            "availability": "कुन उत्पादनको उपलब्धता जाँच गर्न चाहनुहुन्छ?",
-            "product_info": "कुन उत्पादनको बारेमा थप जानकारी चाहनुहुन्छ?",
-            "features": "कुन उत्पादनका विशेषताहरू जान्न चाहनुहुन्छ?",
-            "recommendation": "म तपाईंका लागि उपलब्ध उत्पादनहरू सिफारिस गर्न सक्छु।",
-            "search": "म तपाईंका लागि उत्पादन खोज्न सक्छु।",
-            "comparison": "कुन दुई उत्पादनको तुलना गर्न चाहनुहुन्छ?",
-            "filter": "कृपया आफ्नो मूल्य सीमा वा उपलब्धताको अवस्था बताउनुहोस्।",
-            "category": "तपाईं कुन उत्पादन श्रेणी खोज्दै हुनुहुन्छ?",
-            "recommendation_explanation": "तपाईं कुन उत्पादनको सिफारिसको कारण जान्न चाहनुहुन्छ?",
-            "alternative": "कुन उत्पादनका विकल्पहरू खोज्न चाहनुहुन्छ?",
-            "unknown": "माफ गर्नुहोस्, मैले तपाईंको अनुरोध बुझ्न सकिनँ। कृपया अर्को तरिकाले सोध्नुहोस्।"
-        }
+        
         
         if intent == "greeting":
             response = "Hello! Welcome to KINZO. How can I help you shop today?"
@@ -238,6 +247,7 @@ class ChatbotController:
                     "Which two products would you like me to compare?"
                 )
 
+        
         elif intent == "filter":
 
             products = ProductModel.get_all_products()
@@ -249,85 +259,73 @@ class ChatbotController:
                 for amount in re.findall(r"\d[\d,]*", text)
             ]
 
-            # Filter by price range
-            if "between" in text and len(amounts) >= 2:
-                minimum = min(amounts)
-                maximum = max(amounts)
+            # Handle customer's budget reply
+            if pending_budget and not amounts:
+                response = "Please enter your maximum budget in NPR."
+                pending_budget = True
 
-                filtered_products = [
-                    item for item in filtered_products
-                    if minimum <= item["price"] <= maximum
-                ]
+            else:
 
-            elif any(phrase in text for phrase in [
-                "under", "below", "less than", "cheaper than"
-            ]) and amounts:
+                # Filter by customer's budget reply
+                if pending_budget and amounts:
+                    maximum = amounts[0]
 
-                maximum = amounts[0]
+                    filtered_products = [
+                        item for item in filtered_products
+                        if item["price"] <= maximum
+                    ]
 
-                filtered_products = [
-                    item for item in filtered_products
-                    if item["price"] < maximum
-                ]
+                    pending_budget = False
 
-            elif any(word in text for word in [
-                "over", "above", "more than"
-            ]) and amounts:
+                # Filter by price range
+                elif "between" in text and len(amounts) >= 2:
+                    minimum = min(amounts)
+                    maximum = max(amounts)
 
-                minimum = amounts[0]
+                    filtered_products = [
+                        item for item in filtered_products
+                        if minimum <= item["price"] <= maximum
+                    ]
 
-                filtered_products = [
-                    item for item in filtered_products
-                    if item["price"] > minimum
-                ]
+                # Filter by maximum price
+                elif any(phrase in text for phrase in [
+                    "under", "below", "less than", "cheaper than"
+                ]) and amounts:
 
-            elif any(phrase in text for phrase in [
-                "budget", "in my budget",
-                "maximum price", "max price", "within"
-            ]) and amounts:
-              maximum = amounts[0]
-              filtered_products = [
-                  item for item in filtered_products
-                  if item["price"] <= maximum
-              ]
+                    maximum = amounts[0]
 
-            # Filter by stock availability
-            if any(phrase in text for phrase in [
-            "in stock",
-            "in-stock",
-            "available products",
-            "available items",
-            "show available products",
-            "show me available products",
-            "show only available products",
-            "show me in-stock products",
-            "show me in stock products"
-            ]):
-                filtered_products = [
-                    item for item in filtered_products
-                    if item["stock"] > 0
-                ]
+                    filtered_products = [
+                        item for item in filtered_products
+                        if item["price"] < maximum
+                    ]
 
-           # Prepare response
-            if any(phrase in text for phrase in [
-                "budget", "maximum price",
-                "max price", "within"
-            ]) and not amounts:
+                # Filter by minimum price
+                elif any(phrase in text for phrase in [
+                    "over", "above", "more than"
+                ]) and amounts:
 
-                response = "What is your maximum budget or price in NPR?"
-            elif filtered_products:
-                recommendations = ", ".join(
-                    f'{item["name"]} (NPR {item["price"]})'
-                    for item in filtered_products
-                )
+                    minimum = amounts[0]
 
-                response = (
-                    f"Here are the products matching your filters: "
-                    f"{recommendations}."
-                )
+                    filtered_products = [
+                        item for item in filtered_products
+                        if item["price"] > minimum
+                    ]
 
-            elif not amounts and not any(
-                phrase in text for phrase in [
+                # Filter by budget mentioned in the message
+                elif any(phrase in text for phrase in [
+                    "budget", "in my budget",
+                    "maximum price", "max price", "within"
+                ]) and amounts:
+
+                    maximum = amounts[0]
+
+                    filtered_products = [
+                        item for item in filtered_products
+                        if item["price"] <= maximum
+                    ]
+
+                # Filter by stock availability
+                if any(phrase in text for phrase in [
                     "in stock",
                     "in-stock",
                     "available products",
@@ -337,12 +335,59 @@ class ChatbotController:
                     "show only available products",
                     "show me in-stock products",
                     "show me in stock products"
-                ]
-            ):
-                response = "Please provide a price range or stock filter."
+                ]):
+                    filtered_products = [
+                        item for item in filtered_products
+                        if item["stock"] > 0
+                    ]
 
-            else:
-                response = "Sorry! No products match your selected filters."
+                # Ask for maximum budget
+                if any(phrase in text for phrase in [
+                    "budget", "maximum price",
+                    "max price", "within",
+                    "affordable", "cheap",
+                    "inexpensive", "budget-friendly"
+                ]) and not amounts:
+
+                    response = "What is your maximum budget or price in NPR?"
+                    pending_budget = True
+
+                elif filtered_products:
+                    recommendations = ", ".join(
+                        f'{item["name"]} (NPR {item["price"]})'
+                        for item in filtered_products
+                    )
+
+                    response = (
+                        f"Here are the products matching your filters: "
+                        f"{recommendations}."
+                    )
+
+                    pending_budget = False
+
+                elif not amounts and not any(
+                    phrase in text for phrase in [
+                        "in stock",
+                        "in-stock",
+                        "available products",
+                        "available items",
+                        "show available products",
+                        "show me available products",
+                        "show only available products",
+                        "show me in-stock products",
+                        "show me in stock products"
+                    ]
+                ):
+                    response = "Please provide a price range or stock filter."
+
+                else:
+                    response = (
+                        "Sorry! I couldn't find any products within your "
+                        "selected budget or filters."
+                    )
+
+                    pending_budget = False
+
 
         # US-19: Recommend Alternative Products
         elif intent == "alternative":
@@ -495,207 +540,7 @@ class ChatbotController:
                 "I can help you explore our available categories."
             )
 
-        
-        # US-25: Apply selected language
-        if language == "ne":
-
-            if intent == "greeting":
-                response = nepali_responses["greeting"]
-
-            elif intent == "support":
-                response = nepali_responses["support"]
-
-            elif intent == "price":
-                if product:
-                    response = (
-                        f"{product['name']} को मूल्य "
-                        f"NPR {product['price']} हो।"
-                    )
-                else:
-                    response = nepali_responses["price"]
-
-            elif intent == "restock_notification":
-                if product:
-                    if product["stock"] > 0:
-                        response = (
-                            f"{product['name']} पहिले नै स्टकमा उपलब्ध छ।"
-                        )
-                    else:
-                        response = (
-                            f"{product['name']} हाल स्टकमा उपलब्ध छैन। "
-                            "स्टकमा आएपछि सूचना पाउन सदस्यता लिनुहोस्।"
-                        )
-                else:
-                    response = (
-                        "कुन उत्पादनको स्टक सूचना चाहनुहुन्छ?"
-                    )
-
-            elif intent == "availability":
-                if product:
-                    if product["stock"] > 0:
-                        response = (
-                            f"{product['name']} उपलब्ध छ। "
-                            f"स्टकमा {product['stock']} वटा छन्।"
-                        )
-                    else:
-                        response = (
-                            f"माफ गर्नुहोस्! {product['name']} "
-                            "हाल स्टकमा उपलब्ध छैन।"
-                        )
-                else:
-                    response = nepali_responses["availability"]
-
-            elif intent == "alternative":
-                if product and alternatives:
-                    response = (
-                        f"{product['name']} का उपलब्ध विकल्पहरू: "
-                        f"{alternative_names}।"
-                    )
-                elif product:
-                    response = (
-                        f"माफ गर्नुहोस्! {product['name']} का "
-                        "कुनै उपलब्ध विकल्पहरू फेला परेनन्।"
-                    )
-                else:
-                    response = nepali_responses["alternative"]
-
-            elif intent == "features":
-                if product:
-                    features = ", ".join(product.get("features", []))
-                    response = (
-                        f"{product['name']} का विशेषताहरू: "
-                        f"{features} हुन्।"
-                    )
-                else:
-                    response = nepali_responses["features"]
-
-            elif intent == "product_info":
-                if product:
-                    response = (
-                        f"{product['name']}: {product['description']} "
-                        f"मूल्य NPR {product['price']} हो। "
-                        f"विशेषताहरू: "
-                        f"{', '.join(product.get('features', []))}।"
-                    )
-                else:
-                    response = nepali_responses["product_info"]
-
-            elif intent == "recommendation":
-                available_products = [
-                    item for item in ProductModel.get_all_products()
-                    if item["stock"] > 0
-                ]
-
-                if preferences:
-                    available_products = [
-                        item for item in available_products
-                        if all(
-                            preference in [
-                                feature.lower()
-                                for feature in item.get("features", [])
-                            ]
-                            for preference in preferences
-                        )
-                    ]
-
-                if available_products:
-                    names = ", ".join(
-                        f"{item['name']} (NPR {item['price']})"
-                        for item in available_products
-                    )
-                    response = (
-                        f"तपाईंका लागि यी उत्पादनहरू उपलब्ध छन्: {names}।"
-                    )
-                else:
-                    response = (
-                        "माफ गर्नुहोस्! मिल्दो उपलब्ध उत्पादन भेटिएन।"
-                    )
-
-            elif intent == "search":
-                if available_products:
-                    names = ", ".join(
-                        f"{item['name']} (NPR {item['price']})"
-                        for item in available_products
-                    )
-                    response = (
-                        f"मैले तपाईंका लागि यी उत्पादनहरू फेला पारेँ: "
-                        f"{names}।"
-                    )
-                elif products:
-                    response = (
-                        "मिल्दो उत्पादन फेला पर्यो, तर हाल स्टकमा छैन।"
-                    )
-                else:
-                    response = (
-                        "माफ गर्नुहोस्! मिल्दो उत्पादन फेला परेन।"
-                    )
-
-            elif intent == "comparison":
-                if len(products) >= 2:
-                    first = products[0]
-                    second = products[1]
-                    response = (
-                        f"उत्पादनहरूको तुलना:\n"
-                        f"{first['name']}: NPR {first['price']}, "
-                        f"स्टक: {first['stock']}।\n"
-                        f"{second['name']}: NPR {second['price']}, "
-                        f"स्टक: {second['stock']}।"
-                    )
-                else:
-                    response = nepali_responses["comparison"]
-
-            elif intent == "filter":
-                if filtered_products:
-                    names = ", ".join(
-                        f"{item['name']} (NPR {item['price']})"
-                        for item in filtered_products
-                    )
-                    response = (
-                        f"तपाईंको छनोटअनुसारका उत्पादनहरू: {names}।"
-                    )
-                else:
-                    response = (
-                        "माफ गर्नुहोस्! तपाईंको छनोटअनुसार उत्पादन भेटिएन।"
-                    )
-
-            elif intent == "category":
-                if category:
-                    if products:
-                        names = ", ".join(
-                            item["name"] for item in products
-                        )
-                        response = (
-                            f"{category} श्रेणीका उत्पादनहरू: {names}।"
-                        )
-                    else:
-                        response = (
-                            f"{category} श्रेणीमा हाल उत्पादन छैन।"
-                        )
-                else:
-                    response = nepali_responses["category"]
-
-            elif intent == "recommendation_explanation":
-                if product:
-                    response = (
-                        f"{product['name']} तपाईंका प्राथमिकतासँग "
-                        "मेल खाने भएकाले सिफारिस गरिएको हो।"
-                    )
-                else:
-                    response = nepali_responses[
-                        "recommendation_explanation"
-                    ]
-
-            else:
-                response = nepali_responses.get(
-                    intent,
-                    nepali_responses["unknown"]
-                )
-
-        # AI integration using Ollama
-        # Automatically match the user's language and writing style
-
                 # AI integration using Ollama
-        # Automatically match the user's language and writing style
 
         if intent == "unknown":
             ai_response = LLMService.generate_response(
@@ -703,16 +548,8 @@ class ChatbotController:
                 last_product=last_product
             )
 
-        else:
-            ai_response = LLMService.generate_response(
-                message,
-                last_product=last_product,
-                factual_response=response
-            )
-
-        # Keep the original Python response if Ollama fails
-        if ai_response:
-            response = ai_response
+            if ai_response:
+                response = ai_response
 
         return {
             "message": message,
@@ -720,5 +557,6 @@ class ChatbotController:
             "response": response,
             "product": product_details,
             "last_product": last_product,
-            "preferences": preferences
+            "preferences": preferences,
+            "pending_budget": pending_budget
         }

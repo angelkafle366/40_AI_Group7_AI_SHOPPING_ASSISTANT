@@ -21,6 +21,7 @@ def new_conversation():
     session.pop("conversation_history", None)
     session.pop("last_product", None)
     session.pop("preferences", None)
+    session.pop("pending_budget", None)
 
     return jsonify({
         "message": "New conversation started successfully."
@@ -41,6 +42,7 @@ def process_message():
 
     last_product = session.get("last_product")
     preferences = session.get("preferences", [])
+    pending_budget = session.get("pending_budget", False)
 
     shopper_id = session.get("shopper_id")
 
@@ -55,11 +57,12 @@ def process_message():
         language = "en"
 
     result = ChatbotController.process_message(
-        message,
-        last_product=last_product,
-        shopper_id=shopper_id,
-        preferences=preferences,
-        language=language
+    message,
+    last_product=last_product,
+    shopper_id=shopper_id,
+    preferences=preferences,
+    language=language,
+    pending_budget=pending_budget
     )
 
     if result is None:
@@ -81,6 +84,7 @@ def process_message():
         session["last_product"] = result["last_product"]
 
     session["preferences"] = result.get("preferences", [])
+    session["pending_budget"] = result.get("pending_budget", False)
 
     result.pop("last_product", None)
     result.pop("preferences", None)
