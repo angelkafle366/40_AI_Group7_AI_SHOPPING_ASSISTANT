@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const chatMessages = document.getElementById("chat-messages");
     const userMessage = document.getElementById("user-message");
     const sendButton = document.getElementById("send-message-btn");
-    const languageSelect = document.getElementById("language-select");
     const historyToggleButton = document.getElementById("history-toggle-btn");
     const historyPanel = document.getElementById("conversation-history-panel");
     const conversationHistoryList = document.getElementById(
@@ -15,22 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     const status = document.getElementById("chat-status");
     const historyStorageKey = `kinzo-public-history:${token}`;
-    const languageStorageKey = `kinzo-public-language:${token}`;
     const conversationPattern = /^[A-Za-z0-9_-]{43}$/;
     let conversationId = null;
     let conversationHistory = loadStoredHistory();
-    let selectedLanguage = loadLanguage();
-
-    languageSelect.value = selectedLanguage;
-
-    function loadLanguage() {
-        try {
-            const value = localStorage.getItem(languageStorageKey);
-            return value === "ne" ? "ne" : "en";
-        } catch {
-            return "en";
-        }
-    }
 
     function loadStoredHistory() {
         try {
@@ -185,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const body = {
                 message,
-                language: selectedLanguage
+                language: "en"
             };
             if (conversationId) {
                 body.conversation_id = conversationId;
@@ -231,15 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
             userMessage.focus();
         }
     }
-
-    languageSelect.addEventListener("change", () => {
-        selectedLanguage = languageSelect.value === "ne" ? "ne" : "en";
-        try {
-            localStorage.setItem(languageStorageKey, selectedLanguage);
-        } catch {
-            setStatus("Language preference cannot be saved in this browser.", "error");
-        }
-    });
 
     historyToggleButton.addEventListener("click", () => {
         const open = historyPanel.hidden;
