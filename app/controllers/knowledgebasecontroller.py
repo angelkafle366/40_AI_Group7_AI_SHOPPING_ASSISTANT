@@ -1,5 +1,10 @@
 
+import csv
+import io
 from pathlib import Path
+
+import pymupdf
+
 from werkzeug.utils import secure_filename
 from flask import current_app
 
@@ -23,8 +28,55 @@ class KnowledgeBaseController:
         return storage_folder / f"{source_id}{extension}"
 
     @staticmethod
+    def extract_text(file_path, extension):
+
+        if extension == ".pdf":
+            with pymupdf.open(str(file_path)) as document:
+                text = "\n".join(
+                    page.get_text("text")
+                    for page in document
+                )
+
+        else:
+            raw_content = file_path.read_bytes()
+
+            decoded_content = raw_content.decode(
+                "utf-8-sig",
+                errors="replace"
+            )
+
+            if extension == ".txt":
+                text = decoded_content
+
+            elif extension == ".csv":
+                rows = csv.reader(
+                    io.StringIO(decoded_content)
+                )
+
+                text = "\n".join(
+                    " | ".join(cell.strip() for cell in row)
+                    for row in rows
+                    if any(cell.strip() for cell in row)
+                )
+
+            else:
+                raise ValueError("Unsupported file type.")
+
+        text = text.strip()
+
+        if not text:
+            raise ValueError(
+                "No readable text was found in the document."
+            )
+
+        return text
+
+    @staticmethod
     def get_sources(user_id, chatbot_id):
-        sources = KnowledgeBaseModel.get_sources(user_id, chatbot_id)
+        sources = KnowledgeBaseModel.get_sources(
+            user_id,
+            chatbot_id
+        )
 
         if sources is None:
             return {
@@ -66,6 +118,7 @@ class KnowledgeBaseController:
             uploaded_file.stream.seek(0, 2)
             file_size = uploaded_file.stream.tell()
             uploaded_file.stream.seek(0)
+
         except (OSError, AttributeError):
             return {
                 "success": False,
@@ -94,7 +147,6 @@ class KnowledgeBaseController:
                     "message": "The uploaded file is not a valid PDF."
                 }, 400
 
-        # All uploaded documents use the database type "file".
         source = KnowledgeBaseModel.create_source(
             user_id,
             chatbot_id,
@@ -120,27 +172,81 @@ class KnowledgeBaseController:
             uploaded_file.save(str(file_path))
 
         except OSError:
-            KnowledgeBaseModel.delete_source(
-                user_id,
-                source["source_id"]
-            )
+            try:
+                KnowledgeBaseModel.delete_source(
+                    user_id,
+                    source["source_id"]
+                )
+            except Exception:
+                current_app.logger.exception(
+                    "Unable to remove failed knowledge source record."
+                )
 
-            if file_path.exists():
-                file_path.unlink()
+            try:
+                file_path.unlink(missing_ok=True)
+            except OSError:
+                current_app.logger.exception(
+                    "Unable to remove incomplete knowledge file."
+                )
 
             return {
                 "success": False,
                 "message": "Unable to store the uploaded document."
             }, 500
 
+        try:
+            extracted_text = KnowledgeBaseController.extract_text(
+                file_path,
+                extension
+            )
+
+            updated = KnowledgeBaseModel.update_source_content(
+                user_id,
+                chatbot_id,
+                source["source_id"],
+                extracted_text,
+                "processed"
+            )
+
+            if not updated:
+                raise ValueError(
+                    "Unable to update the knowledge source."
+                )
+
+        except Exception:
+            current_app.logger.exception(
+                "Knowledge document text extraction failed."
+            )
+
+            try:
+                KnowledgeBaseModel.update_source_content(
+                    user_id,
+                    chatbot_id,
+                    source["source_id"],
+                    "",
+                    "failed"
+                )
+            except Exception:
+                current_app.logger.exception(
+                    "Unable to update knowledge source failure status."
+                )
+
+            return {
+                "success": False,
+                "message": (
+                    "Document uploaded, but text extraction failed. "
+                    "Please check that the document contains readable text."
+                )
+            }, 422
+
         return {
             "success": True,
-            "message": "Document uploaded successfully.",
+            "message": "Document uploaded and processed successfully.",
             "source": {
                 "source_id": source["source_id"],
                 "name": source["name"],
                 "source_type": source["source_type"],
-                "status": source["status"]
+                "status": "processed"
             }
         }, 201
 
