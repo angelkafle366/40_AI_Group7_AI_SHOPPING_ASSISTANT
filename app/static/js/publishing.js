@@ -9,10 +9,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const publicationDate = document.getElementById("publicationDate");
     const publicToken = document.getElementById("publicToken");
     const tokenNote = document.getElementById("tokenNote");
+    const embedCodeSection = document.getElementById("embedCodeSection");
+    const embedCode = document.getElementById("embedCode");
+    const embedUnavailable = document.getElementById("embedUnavailable");
 
     const publishBtn = document.getElementById("publishBtn");
     const unpublishBtn = document.getElementById("unpublishBtn");
     const copyTokenBtn = document.getElementById("copyTokenBtn");
+    const copyEmbedBtn = document.getElementById("copyEmbedBtn");
 
     let selectedChatbotId = null;
     let currentToken = null;
@@ -58,9 +62,26 @@ document.addEventListener("DOMContentLoaded", () => {
         publishBtn.disabled = !selectedChatbotId || isPublished || isLoading;
         unpublishBtn.disabled = !selectedChatbotId || !isPublished || isLoading;
         copyTokenBtn.disabled = !currentToken || isLoading;
+        copyEmbedBtn.disabled = !isPublished || !currentToken || isLoading;
 
         publishBtn.textContent = isLoading ? "Please wait..." : "Publish chatbot";
         unpublishBtn.textContent = isLoading ? "Please wait..." : "Unpublish";
+    }
+
+    function updateEmbedCode() {
+        const ready = isPublished && Boolean(currentToken);
+        embedCodeSection.hidden = !ready;
+        embedUnavailable.hidden = ready;
+        embedCode.value = "";
+
+        if (ready) {
+            const scriptUrl = new URL(
+                "/static/embed.js",
+                window.location.origin
+            ).href;
+            embedCode.value =
+                `<script src="${scriptUrl}" data-token="${currentToken}"></script>`;
+        }
     }
 
     function resetDetails() {
@@ -77,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
         publicToken.textContent = "Not generated";
         tokenNote.textContent = "Publish your chatbot to generate its public token.";
 
+        updateEmbedCode();
         setButtons();
     }
 
@@ -127,6 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
         currentToken = null;
         isPublished = false;
         isLoading = true;
+        updateEmbedCode();
         setButtons();
 
         try {
@@ -159,6 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "Publish your chatbot to generate its public token.";
 
             publicationDate.textContent = "Managed through KINZO";
+            updateEmbedCode();
 
         } catch (error) {
             resetDetails();
@@ -235,6 +259,19 @@ document.addEventListener("DOMContentLoaded", () => {
             showMessage("Public token copied successfully.", "success");
         } catch {
             showMessage("Unable to copy the token. Please copy it manually.", "error");
+        }
+    });
+
+    copyEmbedBtn.addEventListener("click", async () => {
+        if (!isPublished || !currentToken || !embedCode.value) {
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(embedCode.value);
+            showMessage("Embed code copied successfully.", "success");
+        } catch {
+            showMessage("Unable to copy the embed code. Please copy it manually.", "error");
         }
     });
 

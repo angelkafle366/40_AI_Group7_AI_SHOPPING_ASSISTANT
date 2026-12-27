@@ -93,22 +93,17 @@
                     Add your chatbot to an external website using an embed script.
                 </p>
 
-                <div class="development-notice">
-                    <span class="notice-icon">!</span>
-                    <div>
-                        <strong>Embed integration is not ready yet</strong>
-                        <p>
-                            The public chatbot runtime and embed-serving script
-                            still need to be implemented. Your publishing status
-                            and public token can be managed here, but a working
-                            website embed is not available yet.
-                        </p>
-                    </div>
+                <div id="embedCodeSection" class="embed-code-block" hidden>
+                    <label for="embedCode">Add this script to your website</label>
+                    <textarea id="embedCode" rows="3" readonly></textarea>
+                    <button type="button" id="copyEmbedBtn" disabled>
+                        Copy embed code
+                    </button>
                 </div>
 
-                <div class="embed-placeholder">
-                    <span>Embed code will appear here once runtime integration is complete.</span>
-                </div>
+                <p id="embedUnavailable" class="small-note">
+                    Publish this chatbot to get its embed code.
+                </p>
             </div>
 
         </section>

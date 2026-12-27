@@ -166,3 +166,56 @@ class PublicChatRouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 429)
         self.assertEqual(response.get_json()["success"], False)
         self.assertEqual(response.get_json()["error"], "rate_limit_exceeded")
+
+
+class PublicWidgetRouteTests(unittest.TestCase):
+
+    def setUp(self):
+        self.app = create_app()
+        self.client = self.app.test_client()
+
+    @patch("app.routes.kinzoroutes.PublicChatModel.get_published_chatbot")
+    def test_published_widget_can_be_framed(self, get_chatbot):
+        get_chatbot.return_value = {"chatbot_id": 1, "business_id": 2}
+
+        response = self.client.get("/widget/published-token")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("X-Frame-Options", response.headers)
+        self.assertEqual(
+            response.headers["Content-Security-Policy"],
+            "frame-ancestors *"
+        )
+        self.assertIn(b"public-widget.js", response.data)
+
+    @patch("app.routes.kinzoroutes.PublicChatModel.get_published_chatbot")
+    def test_unpublished_widget_is_404_and_not_frameable(self, get_chatbot):
+        get_chatbot.return_value = None
+
+        response = self.client.get("/widget/unpublished-token")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+        self.assertEqual(
+            response.headers["Content-Security-Policy"],
+            "frame-ancestors 'none'"
+        )
+
+    def test_non_widget_pages_cannot_be_framed(self):
+        response = self.client.get("/login")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["X-Frame-Options"], "DENY")
+        self.assertEqual(
+            response.headers["Content-Security-Policy"],
+            "frame-ancestors 'none'"
+        )
+
+    def test_widget_script_uses_text_content_not_inner_html(self):
+        response = self.client.get("/static/js/public-widget.js")
+        script = response.get_data(as_text=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("textContent", script)
+        self.assertNotIn("innerHTML", script)
+        response.close()

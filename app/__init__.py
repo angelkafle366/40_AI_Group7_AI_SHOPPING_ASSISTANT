@@ -1,5 +1,5 @@
 
-from flask import Flask, jsonify
+from flask import Flask, g, jsonify
 import config
 
 from app.extensions import limiter
@@ -18,6 +18,18 @@ def create_app():
             "message": "Too many requests. Please try again later.",
             "error": "rate_limit_exceeded"
         }), 429
+
+    @app.after_request
+    def set_frame_policy(response):
+        if getattr(g, "allow_public_widget_iframe", False):
+            response.headers.pop("X-Frame-Options", None)
+            response.headers["Content-Security-Policy"] = "frame-ancestors *"
+        else:
+            response.headers["X-Frame-Options"] = "DENY"
+            response.headers["Content-Security-Policy"] = (
+                "frame-ancestors 'none'"
+            )
+        return response
 
     
     from app.routes.chatbotcustomizationroutes import chatbot_customization_bp
