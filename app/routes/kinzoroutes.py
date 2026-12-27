@@ -1,5 +1,7 @@
 from flask import Blueprint, render_template
-from flask import Blueprint, render_template, session, redirect, url_for
+
+from app.auth import login_required
+
 kinzo_bp = Blueprint("kinzo", __name__)
 
 # KINZO HOME PAGE
@@ -42,40 +44,27 @@ def login_page():
 
 
 @kinzo_bp.route("/dashboard")
+@login_required()
 def dashboard():
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("dashboard.html")
 
 @kinzo_bp.route("/chatbots")
+@login_required()
 def chatbot_management_page():
-
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("kinzo/chatbots.html")
 
 @kinzo_bp.route("/knowledge")
+@login_required()
 def knowledge_page():
-
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("kinzo/knowledge.html")
 
 
 @kinzo_bp.route("/customization")
+@login_required()
 def customization_page():
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("customization.html")
 
-
 @kinzo_bp.route("/publishing")
+@login_required()
 def publishing_page():
-    if "user_id" not in session:
-        return redirect(url_for("kinzo.login_page"))
-
     return render_template("publishing.html")

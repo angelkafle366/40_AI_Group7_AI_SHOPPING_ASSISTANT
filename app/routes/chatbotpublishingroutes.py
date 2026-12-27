@@ -2,6 +2,7 @@
 from flask import Blueprint, jsonify, session, current_app
 import pymysql
 
+from app.auth import login_required
 from app.controllers.chatbotpublishingcontroller import (
     ChatbotPublishingController
 )
@@ -28,14 +29,9 @@ def handle_request(controller_method, *args):
 
 
 @chatbot_publishing_bp.route("/<int:chatbot_id>", methods=["GET"])
+@login_required(api=True)
 def get_publish_details(chatbot_id):
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     return handle_request(
         ChatbotPublishingController.get_publish_details,
@@ -48,14 +44,9 @@ def get_publish_details(chatbot_id):
     "/<int:chatbot_id>/publish",
     methods=["POST"]
 )
+@login_required(api=True)
 def publish_chatbot(chatbot_id):
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     return handle_request(
         ChatbotPublishingController.publish_chatbot,
@@ -68,14 +59,9 @@ def publish_chatbot(chatbot_id):
     "/<int:chatbot_id>/unpublish",
     methods=["POST"]
 )
+@login_required(api=True)
 def unpublish_chatbot(chatbot_id):
     user_id = session.get("user_id")
-
-    if not user_id:
-        return jsonify({
-            "success": False,
-            "message": "Please log in first."
-        }), 401
 
     return handle_request(
         ChatbotPublishingController.unpublish_chatbot,
