@@ -42,5 +42,8 @@ def create_app():
 
     from app.routes.chatbotpublishingroutes import chatbot_publishing_bp
     app.register_blueprint(chatbot_publishing_bp)
+
+    from app.routes.analyticsroutes import analytics_bp
+    app.register_blueprint(analytics_bp)
     
     return app

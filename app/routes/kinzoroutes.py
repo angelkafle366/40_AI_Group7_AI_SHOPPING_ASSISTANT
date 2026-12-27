@@ -68,3 +68,9 @@ def customization_page():
 @login_required()
 def publishing_page():
     return render_template("publishing.html")
+
+
+@kinzo_bp.route("/analytics")
+@login_required()
+def analytics_page():
+    return render_template("analytics.html")
