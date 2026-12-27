@@ -140,6 +140,57 @@ class KnowledgeBaseModel:
             connection.close()
 
     @staticmethod
+    def update_source_content(
+        user_id,
+        chatbot_id,
+        source_id,
+        content,
+        status
+    ):
+        connection = get_db_connection()
+
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    SELECT ks.source_id
+                    FROM knowledge_sources ks
+                    INNER JOIN chatbots ch
+                        ON ks.chatbot_id = ch.chatbot_id
+                    INNER JOIN business_members bm
+                        ON ch.business_id = bm.business_id
+                    WHERE ks.source_id = %s
+                    AND ks.chatbot_id = %s
+                    AND bm.user_id = %s
+                    """,
+                    (source_id, chatbot_id, user_id)
+                )
+
+                if not cursor.fetchone():
+                    return False
+
+                cursor.execute(
+                    """
+                    UPDATE knowledge_sources
+                    SET source_content = %s,
+                        processing_status = %s
+                    WHERE source_id = %s
+                    AND chatbot_id = %s
+                    """,
+                    (content, status, source_id, chatbot_id)
+                )
+
+                connection.commit()
+                return True
+
+        except Exception:
+            connection.rollback()
+            raise
+
+        finally:
+            connection.close()
+
+    @staticmethod
     def delete_source(user_id, source_id):
         connection = get_db_connection()
 
