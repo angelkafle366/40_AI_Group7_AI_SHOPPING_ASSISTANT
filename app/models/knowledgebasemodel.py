@@ -49,11 +49,11 @@ class KnowledgeBaseModel:
                 cursor.execute(
                     """
                     SELECT
-                      source_id,
-                      name,
-                      source_type,
-                      status,
-                      created_at
+                        source_id,
+                        source_name AS name,
+                        source_type,
+                        processing_status AS status,
+                        created_at
                     FROM knowledge_sources
                     WHERE chatbot_id = %s
                     ORDER BY created_at DESC
@@ -104,10 +104,10 @@ class KnowledgeBaseModel:
                     """
                     INSERT INTO knowledge_sources
                     (
-                     chatbot_id,
-                     name,
-                     source_type,
-                     status
+                        chatbot_id,
+                        source_name,
+                        source_type,
+                        processing_status
                     )
                     VALUES (%s, %s, %s, %s)
                     """,
