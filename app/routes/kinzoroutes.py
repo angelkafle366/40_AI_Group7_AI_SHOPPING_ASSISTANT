@@ -71,3 +71,11 @@ def customization_page():
         return redirect(url_for("kinzo.login_page"))
 
     return render_template("customization.html")
+
+
+@kinzo_bp.route("/publishing")
+def publishing_page():
+    if "user_id" not in session:
+        return redirect(url_for("kinzo.login_page"))
+
+    return render_template("publishing.html")
