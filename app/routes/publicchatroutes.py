@@ -28,3 +28,24 @@ def chat(token):
             "success": False,
             "message": "Unable to process the chat message."
         }), 500
+
+
+@public_chat_bp.route(
+    "/<token>/history/<conversation_id>",
+    methods=["GET"]
+)
+@limiter.limit("60 per minute")
+def get_history(token, conversation_id):
+    try:
+        result, status_code = PublicChatController.get_history(
+            token,
+            conversation_id
+        )
+        return jsonify(result), status_code
+
+    except pymysql.MySQLError:
+        current_app.logger.exception("Public chatbot history database error.")
+        return jsonify({
+            "success": False,
+            "message": "Unable to load conversation history."
+        }), 500

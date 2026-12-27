@@ -121,7 +121,8 @@ class PublicChatService:
             shopper_id=visitor_id,
             language=language,
             conversation_history=history,
-            knowledge_context=knowledge_context
+            knowledge_context=knowledge_context,
+            products=[]
         )
 
         if result is None:
@@ -141,3 +142,43 @@ class PublicChatService:
         result["success"] = True
         result["conversation_id"] = visitor_id
         return result, 200
+
+    @staticmethod
+    def get_conversation_history(token, visitor_id):
+        chatbot = PublicChatModel.get_published_chatbot(token)
+
+        if not chatbot:
+            return {
+                "success": False,
+                "message": "Chatbot not found."
+            }, 404
+
+        if (
+            not isinstance(visitor_id, str)
+            or not PublicChatService.CONVERSATION_ID_PATTERN.fullmatch(
+                visitor_id
+            )
+        ):
+            return {
+                "success": False,
+                "message": "Conversation not found."
+            }, 404
+
+        conversation = PublicChatModel.get_conversation(visitor_id)
+        if (
+            not conversation
+            or conversation["chatbot_id"] != chatbot["chatbot_id"]
+        ):
+            return {
+                "success": False,
+                "message": "Conversation not found."
+            }, 404
+
+        history = PublicChatModel.get_conversation_messages(
+            conversation["conversation_id"]
+        )
+        return {
+            "success": True,
+            "conversation_id": visitor_id,
+            "messages": history
+        }, 200

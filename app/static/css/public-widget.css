@@ -1,0 +1,120 @@
+html,
+body {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    display: block;
+    background: #061c16;
+}
+
+.public-chatbot-container,
+.public-chatbot-container * {
+    min-width: 0;
+}
+
+.public-chatbot-container {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    min-height: 0;
+    border-radius: 0;
+}
+
+.public-chatbot-container .chatbot-header {
+    padding: 12px 14px;
+}
+
+.public-chatbot-container .brand {
+    gap: 8px;
+}
+
+.public-chatbot-container .brand-logo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.public-chatbot-container .brand h2 {
+    font-size: 17px;
+}
+
+.public-chatbot-container .brand p {
+    font-size: 11px;
+}
+
+.public-chatbot-container .online-status {
+    flex-shrink: 0;
+    font-size: 11px;
+}
+
+.public-chatbot-container .language-selector,
+.public-chatbot-container .conversation-history {
+    padding: 8px 10px;
+}
+
+.public-chatbot-container .chatbot-messages {
+    padding: 12px;
+}
+
+.public-chatbot-container .category-section,
+.public-chatbot-container .availability-card,
+.public-chatbot-container .comparison-card {
+    margin-left: 0;
+    max-width: 100%;
+}
+
+.public-chatbot-container .public-catalog-notice {
+    margin: 0 0 12px 42px;
+    color: #a7b8af;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.public-chat-status {
+    display: none;
+    padding: 4px 12px;
+    color: #a7b8af;
+    font-size: 12px;
+}
+
+.public-chat-status[data-state="loading"],
+.public-chat-status[data-state="error"] {
+    display: block;
+}
+
+.public-chat-status[data-state="error"] {
+    color: #fca5a5;
+}
+
+.public-chatbot-container .chatbot-input-area {
+    gap: 8px;
+    padding: 10px;
+}
+
+.public-chatbot-container .chatbot-input-area input {
+    padding: 10px 12px;
+}
+
+.public-chatbot-container .chatbot-input-area button {
+    padding: 10px 14px;
+}
+
+@media (max-width: 380px) {
+    .public-chatbot-container .brand p {
+        max-width: 155px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .public-chatbot-container .chatbot-header {
+        gap: 8px;
+    }
+}
