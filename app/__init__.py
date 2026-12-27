@@ -8,6 +8,11 @@ def create_app():
     app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024 + 65536
     app.secret_key = config.SECRET_KEY
 
+    
+    from app.routes.chatbotcustomizationroutes import chatbot_customization_bp
+    app.register_blueprint(chatbot_customization_bp)
+
+    
     from app.routes.kinzoroutes import kinzo_bp
     app.register_blueprint(kinzo_bp)
 

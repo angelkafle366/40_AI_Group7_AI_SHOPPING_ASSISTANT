@@ -63,3 +63,11 @@ def knowledge_page():
         return redirect(url_for("kinzo.login_page"))
 
     return render_template("kinzo/knowledge.html")
+
+
+@kinzo_bp.route("/customization")
+def customization_page():
+    if "user_id" not in session:
+        return redirect(url_for("kinzo.login_page"))
+
+    return render_template("customization.html")
