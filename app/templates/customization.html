@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Customization | KINZO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customization.css') }}">
+</head>
+<body>
+    <main class="customization-page">
+        <header class="page-header">
+            <div>
+                <a href="/dashboard" class="back-link">← Dashboard</a>
+                <h1>Customize your chatbot</h1>
+                <p>Personalize your chatbot and preview the changes instantly.</p>
+            </div>
+            <button id="saveBtn" class="save-btn">Save changes</button>
+        </header>
+
+        <div id="message" class="message" role="status"></div>
+
+        <section class="bot-selector">
+            <label for="chatbotSelect">Select chatbot</label>
+            <select id="chatbotSelect">
+                <option value="">Loading chatbots...</option>
+            </select>
+        </section>
+
+        <section class="customization-layout">
+            <div class="settings-panel">
+
+                <div class="settings-card">
+                    <h2>Branding</h2>
+
+                    <label for="botName">Chatbot name</label>
+                    <input id="botName" type="text" maxlength="100"
+                           placeholder="e.g. Kinzo Assistant">
+
+                    <label for="headerText">Header text</label>
+                    <input id="headerText" type="text" maxlength="100"
+                           placeholder="How can we help you?">
+                </div>
+
+                <div class="settings-card">
+                    <h2>Appearance</h2>
+
+                    <label for="primaryColor">Primary color</label>
+                    <div class="color-control">
+                        <input id="primaryColor" type="color" value="#10b981">
+                        <span id="colorValue">#10B981</span>
+                    </div>
+
+                    <label for="theme">Theme</label>
+                    <select id="theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+
+                    <label for="fontFamily">Font</label>
+                    <select id="fontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Inter">Inter</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Georgia">Georgia</option>
+                    </select>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Welcome message</h2>
+                    <label for="welcomeMessage">Greeting shown to visitors</label>
+                    <textarea id="welcomeMessage" rows="4"
+                              maxlength="500"
+                              placeholder="Hello! How can I help you today?"></textarea>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Widget settings</h2>
+
+                    <label for="widgetPosition">Widget position</label>
+                    <select id="widgetPosition">
+                        <option value="right">Bottom right</option>
+                        <option value="left">Bottom left</option>
+                    </select>
+
+                    <label for="widgetSize">Widget size</label>
+                    <select id="widgetSize">
+                        <option value="small">Small</option>
+                        <option value="medium">Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+
+                    <label for="launcherIcon">Launcher icon</label>
+                    <select id="launcherIcon">
+                        <option value="chat">Chat bubble</option>
+                        <option value="message">Message</option>
+                        <option value="help">Help</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-heading">
+                    <div>
+                        <h2>Live preview</h2>
+                        <p>See how your chatbot will appear to visitors.</p>
+                    </div>
+                    <span class="preview-status">LIVE PREVIEW</span>
+                </div>
+
+                <div id="previewArea" class="preview-area">
+                    <div id="chatWidget" class="chat-widget">
+                        <div class="chat-header">
+                            <div class="bot-avatar">K</div>
+                            <div>
+                                <h3 id="previewName">KINZO Assistant</h3>
+                                <span>● Online</span>
+                            </div>
+                        </div>
+
+                        <div class="chat-body">
+                            <div class="date-label">TODAY</div>
+                            <div id="previewWelcome" class="bot-message">
+                                Hello! How can I help you today?
+                            </div>
+                            <div class="user-message">I need some help.</div>
+                            <div class="bot-message">Of course! I'm here to help.</div>
+                        </div>
+
+                        <div class="chat-input-preview">
+                            <span>Type your message...</span>
+                            <button type="button" aria-label="Send message">➤</button>
+                        </div>
+                    </div>
+
+                    <button id="launcherPreview" class="launcher-preview"
+                            type="button" aria-label="Chat launcher">●</button>
+                </div>
+
+                <p class="preview-note">
+                    This preview demonstrates the appearance of your chatbot.
+                    Actual customer conversations use your chatbot's configured backend.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/customization.js') }}"></script>
+</body>
+</html>
