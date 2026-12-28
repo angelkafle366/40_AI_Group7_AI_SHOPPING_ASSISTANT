@@ -10,83 +10,108 @@
     const scriptOrigin = new URL(script.src, document.baseURI).origin;
     const existing = Array.from(
         document.querySelectorAll("[data-kinzo-embed-token]")
-    ).some((element) => element.dataset.kinzoEmbedToken === token);
+    ).some(element => element.dataset.kinzoEmbedToken === token);
 
-    if (existing) {
-        return;
+    if (existing) return;
+
+    function loadScript(src) {
+        return new Promise((resolve, reject) => {
+            const loader = document.createElement("script");
+            loader.src = src;
+            loader.onload = resolve;
+            loader.onerror = () => reject(new Error("Unable to load KINZO widget."));
+            document.head.append(loader);
+        });
     }
 
-    function addWidget() {
-        const frame = document.createElement("iframe");
-        frame.title = "KINZO chat";
-        frame.loading = "lazy";
-        frame.dataset.kinzoEmbedToken = token;
-        frame.style.cssText = [
-            "position:fixed",
-            "right:20px",
-            "bottom:86px",
-            "width:360px",
-            "max-width:calc(100vw - 32px)",
-            "height:560px",
-            "max-height:calc(100vh - 110px)",
-            "border:0",
-            "border-radius:12px",
-            "box-shadow:0 12px 40px rgba(0,0,0,.24)",
-            "z-index:2147483646",
-            "display:none"
-        ].join(";");
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = "Chat";
-        button.setAttribute("aria-label", "Open KINZO chat");
-        button.setAttribute("aria-expanded", "false");
-        button.dataset.kinzoEmbedToken = token;
-        button.style.cssText = [
-            "position:fixed",
-            "right:20px",
-            "bottom:20px",
-            "min-width:64px",
-            "height:52px",
-            "padding:0 18px",
-            "border:0",
-            "border-radius:26px",
-            "color:#fff",
-            "background:#10b981",
-            "box-shadow:0 6px 20px rgba(0,0,0,.2)",
-            "font:600 15px Arial,sans-serif",
-            "cursor:pointer",
-            "z-index:2147483647"
-        ].join(";");
-
-        let isOpen = false;
-        let hasLoaded = false;
-
-        button.addEventListener("click", () => {
-            isOpen = !isOpen;
-            frame.style.display = isOpen ? "block" : "none";
-            button.textContent = isOpen ? "Close" : "Chat";
-            button.setAttribute(
-                "aria-label",
-                isOpen ? "Close KINZO chat" : "Open KINZO chat"
+    async function addWidget() {
+        try {
+            const configUrl = new URL(
+                `/api/public/${encodeURIComponent(token)}/config`,
+                scriptOrigin
             );
-            button.setAttribute("aria-expanded", String(isOpen));
-
-            if (isOpen && !hasLoaded) {
-                frame.src = new URL(
-                    `/widget/${encodeURIComponent(token)}`,
-                    scriptOrigin
-                ).href;
-                hasLoaded = true;
+            const response = await fetch(configUrl, {
+                mode: "cors",
+                credentials: "omit"
+            });
+            const config = await response.json();
+            if (!response.ok || !config.success || !config.design) {
+                throw new Error(config.message || "Unable to load chatbot design.");
             }
-        });
 
-        document.body.append(frame, button);
+            await loadScript(new URL(
+                "/static/js/kinzo-widget.js",
+                scriptOrigin
+            ).href);
+
+            const host = document.createElement("div");
+            host.dataset.kinzoEmbedToken = token;
+            host.setAttribute("aria-label", `${config.bot_name} chat launcher`);
+            host.style.cssText =
+                "position:fixed;inset:0 auto auto 0;width:0;height:0;z-index:2147483647";
+            const shadow = host.attachShadow({mode: "open"});
+
+            const styles = document.createElement("link");
+            styles.rel = "stylesheet";
+            styles.href = new URL(
+                "/static/css/kinzo-embed.css",
+                scriptOrigin
+            ).href;
+            shadow.append(styles);
+
+            const fonts = document.createElement("link");
+            fonts.rel = "stylesheet";
+            fonts.href = "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Manrope:wght@400;700&family=Nunito:wght@400;800&family=Syne:wght@500;700&family=Space+Grotesk:wght@400;700&display=swap";
+            shadow.append(fonts);
+
+            const widget = window.KinzoWidget.create(config.design, {
+                open: false,
+                businessName: config.bot_name,
+                welcome: config.welcome_message
+            });
+            widget.classList.add("kinzo-embed-launcher-root");
+
+            const frame = document.createElement("iframe");
+            frame.title = `${config.bot_name} chatbot`;
+            frame.loading = "lazy";
+            frame.dataset.kinzoEmbedToken = token;
+            frame.src = new URL(
+                `/widget/${encodeURIComponent(token)}`,
+                scriptOrigin
+            ).href;
+            frame.hidden = true;
+            frame.className = "kinzo-embed-frame";
+
+            const launcher = widget.querySelector(".kz-launch");
+            let isOpen = false;
+            launcher.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                isOpen = !isOpen;
+                frame.hidden = !isOpen;
+                launcher.setAttribute("aria-expanded", String(isOpen));
+                launcher.setAttribute(
+                    "aria-label",
+                    isOpen
+                        ? `Close ${config.bot_name} chat`
+                        : `Open ${config.bot_name} chat`
+                );
+            }, true);
+
+            shadow.append(frame, widget);
+            if (config.widget_position === "left") {
+                widget.classList.add("kinzo-embed-left");
+                frame.classList.add("kinzo-embed-left");
+            }
+            document.body.append(host);
+        } catch (error) {
+            console.error("KINZO embed could not be initialized:", error);
+        }
     }
 
     if (document.body) {
         addWidget();
     } else {
-        document.addEventListener("DOMContentLoaded", addWidget, { once: true });
+        document.addEventListener("DOMContentLoaded", addWidget, {once: true});
     }
 })();

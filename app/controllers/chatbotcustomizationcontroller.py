@@ -1,8 +1,9 @@
 
 import re
-from flask import request, jsonify
+from flask import current_app, request, jsonify
 
 from app.models.chatbotcustomizationmodel import ChatbotCustomizationModel
+from app.service.chatbotdesigns import get_chatbot_designs
 
 
 class ChatbotCustomizationController:
@@ -24,6 +25,9 @@ class ChatbotCustomizationController:
             }), 200
 
         except Exception:
+            current_app.logger.exception(
+                "Could not load chatbot customization settings."
+            )
             return jsonify({
                 "success": False,
                 "message": "Could not load customization settings."
@@ -55,7 +59,8 @@ class ChatbotCustomizationController:
                 "font_family": str(data.get("font_family", "")).strip(),
                 "widget_position": str(data.get("widget_position", "")).strip(),
                 "widget_size": str(data.get("widget_size", "")).strip(),
-                "launcher_icon": str(data.get("launcher_icon", "")).strip()
+                "launcher_icon": str(data.get("launcher_icon", "")).strip(),
+                "design_id": str(data.get("design_id", "general")).strip()
             }
 
             if not settings["bot_name"] or len(settings["bot_name"]) > 100:
@@ -89,7 +94,8 @@ class ChatbotCustomizationController:
                 }), 400
 
             if settings["font_family"] not in (
-                "Arial", "Inter", "Verdana", "Georgia"
+                "Arial", "Inter", "Verdana", "Georgia", "Fraunces",
+                "Nunito", "Manrope", "Syne", "Space Grotesk"
             ):
                 return jsonify({
                     "success": False,
@@ -114,6 +120,12 @@ class ChatbotCustomizationController:
                     "message": "Invalid launcher icon."
                 }), 400
 
+            if settings["design_id"] not in get_chatbot_designs():
+                return jsonify({
+                    "success": False,
+                    "message": "Invalid chatbot design."
+                }), 400
+
             ChatbotCustomizationModel.save_settings(chatbot_id, settings)
 
             return jsonify({
@@ -122,6 +134,9 @@ class ChatbotCustomizationController:
             }), 200
 
         except Exception:
+            current_app.logger.exception(
+                "Could not save chatbot customization settings."
+            )
             return jsonify({
                 "success": False,
                 "message": "Could not save customization settings."

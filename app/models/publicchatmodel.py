@@ -14,10 +14,27 @@ class PublicChatModel:
             with connection.cursor() as cursor:
                 cursor.execute(
                     """
-                    SELECT chatbot_id, business_id
-                    FROM chatbots
-                    WHERE public_token = %s
-                      AND is_published = 1
+                    SELECT
+                        ch.chatbot_id,
+                        ch.business_id,
+                        COALESCE(cs.bot_name, ch.chatbot_name) AS bot_name,
+                        COALESCE(cs.header_text, 'How can we help you?') AS header_text,
+                        COALESCE(
+                            cs.welcome_message,
+                            'Hello! How can I help you today?'
+                        ) AS welcome_message,
+                        COALESCE(cs.primary_color, '#10b981') AS primary_color,
+                        COALESCE(cs.theme, 'light') AS theme,
+                        COALESCE(cs.font_family, 'Arial') AS font_family,
+                        COALESCE(cs.widget_position, 'right') AS widget_position,
+                        COALESCE(cs.widget_size, 'medium') AS widget_size,
+                        COALESCE(cs.launcher_icon, 'chat') AS launcher_icon,
+                        COALESCE(cs.design_id, 'general') AS design_id
+                    FROM chatbots ch
+                    LEFT JOIN chatbot_settings cs
+                        ON cs.chatbot_id = ch.chatbot_id
+                    WHERE ch.public_token = %s
+                      AND ch.is_published = 1
                     LIMIT 1
                     """,
                     (token,)

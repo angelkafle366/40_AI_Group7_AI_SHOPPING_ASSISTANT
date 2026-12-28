@@ -1,6 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
     const widget = document.getElementById("public-chat-widget");
     const token = widget.dataset.token;
+    const design = JSON.parse(
+        document.getElementById("kinzo-design").textContent
+    );
+    const welcomeMessage = widget.dataset.welcome || design.welcome;
+    const brandLogo = widget.querySelector(".brand-logo");
+    brandLogo.replaceWith(window.KinzoWidget.avatar(design));
+    document.querySelectorAll(".message-avatar").forEach(avatar => {
+        avatar.replaceWith(window.KinzoWidget.avatar(design));
+    });
     const chatMessages = document.getElementById("chat-messages");
     const userMessage = document.getElementById("user-message");
     const sendButton = document.getElementById("send-message-btn");
@@ -64,10 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
         row.className = `message ${sender}-message`;
 
         if (sender === "bot") {
-            const avatar = document.createElement("div");
-            avatar.className = "message-avatar";
-            avatar.textContent = "K";
-            row.appendChild(avatar);
+            row.appendChild(window.KinzoWidget.avatar(design));
         }
 
         const content = document.createElement("div");
@@ -85,14 +91,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const welcome = document.createElement("div");
         welcome.className = "message bot-message";
-        const avatar = document.createElement("div");
-        avatar.className = "message-avatar";
-        avatar.textContent = "K";
+        const avatar = window.KinzoWidget.avatar(design);
         const content = document.createElement("div");
         content.className = "message-content";
         const paragraph = document.createElement("p");
         paragraph.textContent =
-            "Hello! Welcome to KINZO. How can I help you shop today?";
+            welcomeMessage;
         content.appendChild(paragraph);
         welcome.append(avatar, content);
         chatMessages.appendChild(welcome);

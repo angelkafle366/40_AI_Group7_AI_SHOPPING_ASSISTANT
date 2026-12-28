@@ -25,29 +25,7 @@ const previewMobile = document.getElementById("previewMobile");
 const colorValue = document.getElementById("colorValue");
 let chatbots = [];
 
-const KINZO_THEMES = [
-    ["hotel","Hospitality","Hotels","Aurelle Concierge","#1f2a44","#c9a45c","#faf7f0",6,"serif","arch","circle","bell",0,"Welcome. How may I make your stay easier?","Check-in time|Room types|Airport pickup"],
-    ["resort","Hospitality","Resorts","Marin","#0f6e73","#ffb38a","#f1faf8",24,"soft","arch","animated","sun",1,"Hello from the shore. What are you planning?","Villa options|Spa booking|Day trips"],
-    ["cafe","Hospitality","Restaurants and cafes","Bean","#6b3f2a","#f2b84b","#fff8ec",20,"soft","solid","character","cup",1,"Hungry? I can help with the menu or a table.","Today’s specials|Book a table|Vegan options"],
-    ["dental","Healthcare","Dental clinics","Pearl","#1677b8","#8fe3d3","#f2fbff",22,"soft","solid","character","tooth",1,"Hi, I’m Pearl. How can I help your smile?","Book a cleaning|Tooth pain|Opening hours"],
-    ["hospital","Healthcare","Hospitals","Care Desk","#0b4f8a","#3cb6a0","#f6f9fc",8,"sans","split","minimal","cross",0,"How can we help? For emergencies, call your local emergency number.","Find a department|Visiting hours|Appointments"],
-    ["eye","Healthcare","Eye clinics","Iris","#3b2f80","#57c7e3","#f5f4ff",18,"sans","light","animated","eye",0,"Good to see you. What do you need help with?","Eye test|Contact lenses|Clinic location"],
-    ["beauty","Healthcare","Beauty salons","Lumi","#8a3b5c","#f3c1c6","#fff6f7",28,"serif","light","circle","lotus",0,"Welcome. Ready for a little time for yourself?","Services|Book a stylist|Price list"],
-    ["shop","Commerce","E-commerce","Pip","#5b2ee5","#ffd23f","#f8f6ff",16,"sans","solid","pill","bag",1,"Hi! Looking for something in particular?","Track my order|Returns|Best sellers"],
-    ["fashion","Commerce","Fashion stores","Noa, your stylist","#151515","#e8ff5a","#ffffff",0,"wide","split","logo","hanger",0,"Let’s find your next favourite piece.","New arrivals|Size guide|Style an outfit"],
-    ["tech","Commerce","Electronics stores","Volt","#0d1b2a","#2ee6c5","#eef3f8",10,"mono","solid","animated","chip",1,"Ready. Which device can I help you with?","Compare laptops|Warranty|Setup help"],
-    ["furniture","Commerce","Furniture stores","Oak and Room","#40513b","#d9a05b","#f4f3ee",4,"serif","light","minimal","chair",0,"Tell me about the room you’re furnishing.","Sofa sizes|Delivery|Fabric options"],
-    ["school","Education","Schools","Ollie","#e4572e","#ffc914","#fffaf0",24,"soft","arch","character","pencil",1,"Hi there! What would you like to know?","Admissions|School calendar|Bus routes"],
-    ["college","Education","Colleges","Campus Advisor","#6e1423","#d4af37","#fbf8f4",8,"serif","split","circle","cap",0,"Welcome. Ask about courses, fees or admissions.","Programmes|Fees|Scholarships"],
-    ["training","Education","Training institutes","Tutor Sage","#155e63","#f4a259","#f5f9f8",14,"sans","solid","pill","bulb",1,"What skill would you like to build?","Course list|Next batch|Certification"],
-    ["estate","Other businesses","Real estate","Haven Advisor","#22333b","#b08968","#f7f5f2",6,"wide","split","pill","house",0,"What kind of property are you looking for?","Homes for sale|Schedule a visit|Rentals"],
-    ["travel","Other businesses","Travel agencies","Kite","#1d4ed8","#ff7a59","#f3f8ff",20,"soft","arch","animated","plane",1,"Where would you like to go next?","Holiday packages|Visa help|My booking"],
-    ["gym","Other businesses","Gyms and fitness","Coach Rex","#111111","#ff4d2e","#f4f4f4",4,"wide","solid","circle","dumbbell",0,"Ready to train? Ask me anything about the gym.","Memberships|Class timings|Free trial"],
-    ["bank","Other businesses","Banks and finance","Support Desk","#0a3d2e","#7fc8a9","#f5f8f6",8,"sans","light","minimal","bank",0,"How can we help? Never share your PIN or password here.","Open an account|Branch hours|Card blocked"],
-    ["general","Other businesses","General business","Kinzo Assistant","#4338ca","#a5b4fc","#f7f7fd",16,"sans","solid","logo","spark",0,"Hi! How can I help today?","What do you offer?|Contact us|Opening hours"]
-].map(([id,group,category,name,primary,accent,surface,radius,font,header,launcher,icon,face,welcome,chips]) =>
-    ({id,group,category,name,primary,accent,surface,radius,font,header,launcher,icon,face:!!face,welcome,chips:chips.split("|")})
-);
+const KINZO_THEMES = window.KINZO_THEMES;
 
 const ICONS = {
     bell:"M8 34h32M11 34a13 13 0 0 1 26 0M24 21v-5M20 15h8",
@@ -173,9 +151,9 @@ function createWidget(theme, options = {}) {
     return root;
 }
 
-window.KinzoWidget = {create: createWidget};
+window.KinzoWidget = window.KinzoWidget || {create: createWidget};
 
-let currentTheme = KINZO_THEMES[0];
+let currentTheme;
 
 function showMessage(text, type = "success") {
     messageBox.textContent = text;
@@ -194,9 +172,20 @@ function getSelectedChatbotId() {
 }
 
 function updatePreview() {
+    if (!currentTheme) return;
     const name = fields.botName.value.trim() || "KINZO Assistant";
     const welcome = fields.welcomeMessage.value.trim() || currentTheme.welcome;
-    const fontMap = {Arial:"sans", Inter:"sans", Verdana:"sans", Georgia:"serif"};
+    const fontMap = {
+        Arial: "sans",
+        Inter: "sans",
+        Verdana: "sans",
+        Georgia: "serif",
+        Fraunces: "serif",
+        Nunito: "soft",
+        Manrope: "sans",
+        Syne: "wide",
+        "Space Grotesk": "mono"
+    };
 
     colorValue.textContent = fields.primaryColor.value.toUpperCase();
     previewMount.replaceChildren();
@@ -214,7 +203,7 @@ function updatePreview() {
                 : currentTheme.radius
     };
 
-    const widget = createWidget(previewTheme, {
+    const widget = window.KinzoWidget.create(previewTheme, {
         businessName: name,
         welcome,
         open: true
@@ -234,7 +223,13 @@ function applySelectedTheme(theme) {
     fields.primaryColor.value = theme.primary;
     fields.welcomeMessage.value = theme.welcome;
 
-    const fontValue = theme.font === "serif" ? "Georgia" : "Arial";
+    const fontValue = {
+        serif: "Fraunces",
+        soft: "Nunito",
+        sans: "Manrope",
+        wide: "Syne",
+        mono: "Space Grotesk"
+    }[theme.font];
     fields.fontFamily.value = fontValue;
 
     document.querySelectorAll(".design-card").forEach(card =>
@@ -258,7 +253,7 @@ function renderDesignGallery(group = "All") {
             const thumb = el("span", "design-thumb");
             thumb.style.background = `${theme.primary}22`;
             thumb.inert = true;
-            thumb.append(createWidget(theme, {open: true}));
+            thumb.append(window.KinzoWidget.create(theme, {open: true}));
 
             const label = el("span", "design-card-label", theme.category);
             label.append(el("small", "", theme.name));
@@ -330,6 +325,9 @@ async function loadChatbots() {
 }
 
 function applySettings(settings) {
+    currentTheme = KINZO_THEMES.find(theme =>
+        theme.id === settings.design_id
+    ) || KINZO_THEMES.find(theme => theme.id === "general");
     fields.botName.value = settings.bot_name || "";
     fields.headerText.value = settings.header_text || "";
     fields.primaryColor.value = settings.primary_color || "#10b981";
@@ -339,6 +337,9 @@ function applySettings(settings) {
     fields.widgetPosition.value = settings.widget_position || "right";
     fields.widgetSize.value = settings.widget_size || "medium";
     fields.launcherIcon.value = settings.launcher_icon || "chat";
+    document.querySelectorAll(".design-card").forEach(card =>
+        card.setAttribute("aria-pressed", card.dataset.themeId === currentTheme.id)
+    );
     updatePreview();
 }
 
@@ -352,12 +353,13 @@ async function loadSettings() {
             `/api/chatbots/${chatbotId}/customization`,
             {credentials: "same-origin"}
         );
-        if (!response.ok) throw new Error("Unable to load customization settings.");
         const data = await response.json();
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Unable to load customization settings.");
+        }
         applySettings(data.settings || {});
     } catch (error) {
-        showMessage("Customization API is not connected yet. You can still preview changes.", "error");
-        applySettings({});
+        showMessage(error.message || "Unable to load customization settings.", "error");
     }
 }
 
@@ -371,7 +373,8 @@ function getSettings() {
         welcome_message: fields.welcomeMessage.value.trim(),
         widget_position: fields.widgetPosition.value,
         widget_size: fields.widgetSize.value,
-        launcher_icon: fields.launcherIcon.value
+        launcher_icon: fields.launcherIcon.value,
+        design_id: currentTheme.id
     };
 }
 
@@ -379,6 +382,10 @@ async function saveSettings() {
     const chatbotId = getSelectedChatbotId();
     if (!chatbotId) {
         showMessage("Please select a chatbot first.", "error");
+        return;
+    }
+    if (!currentTheme) {
+        showMessage("Wait for the design catalog to finish loading.", "error");
         return;
     }
 
@@ -433,7 +440,12 @@ previewMobile.onclick = () => {
     previewMobile.setAttribute("aria-pressed", "true");
 };
 
-renderDesignFilters();
-renderDesignGallery();
-updatePreview();
-loadChatbots();
+window.KINZO_THEMES_READY.then(() => {
+    currentTheme = KINZO_THEMES.find(theme => theme.id === "general");
+    renderDesignFilters();
+    renderDesignGallery();
+    updatePreview();
+    loadChatbots();
+}).catch(error => {
+    showMessage(error.message || "Unable to load chatbot designs.", "error");
+});

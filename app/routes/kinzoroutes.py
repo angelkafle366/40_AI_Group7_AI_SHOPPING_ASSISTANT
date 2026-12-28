@@ -2,6 +2,7 @@ from flask import Blueprint, abort, g, make_response, render_template
 
 from app.auth import login_required
 from app.models.publicchatmodel import PublicChatModel
+from app.service.chatbotdesigns import get_public_chatbot_design
 
 kinzo_bp = Blueprint("kinzo", __name__)
 
@@ -79,12 +80,17 @@ def analytics_page():
 
 @kinzo_bp.route("/widget/<token>")
 def public_chat_widget(token):
-    if not PublicChatModel.get_published_chatbot(token):
+    chatbot = PublicChatModel.get_published_chatbot(token)
+    if not chatbot:
         abort(404)
+
+    design = get_public_chatbot_design(chatbot)
 
     response = make_response(render_template(
         "kinzo/public_widget.html",
-        token=token
+        token=token,
+        chatbot=chatbot,
+        design=design
     ))
     g.allow_public_widget_iframe = True
     return response

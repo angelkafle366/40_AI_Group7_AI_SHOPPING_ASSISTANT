@@ -44,7 +44,8 @@ class ChatbotCustomizationModel:
                         COALESCE(cs.font_family, 'Arial') AS font_family,
                         COALESCE(cs.widget_position, 'right') AS widget_position,
                         COALESCE(cs.widget_size, 'medium') AS widget_size,
-                        COALESCE(cs.launcher_icon, 'chat') AS launcher_icon
+                        COALESCE(cs.launcher_icon, 'chat') AS launcher_icon,
+                        COALESCE(cs.design_id, 'general') AS design_id
                     FROM chatbots ch
                     LEFT JOIN chatbot_settings cs
                         ON cs.chatbot_id = ch.chatbot_id
@@ -75,9 +76,10 @@ class ChatbotCustomizationModel:
                         font_family,
                         widget_position,
                         widget_size,
-                        launcher_icon
+                        launcher_icon,
+                        design_id
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     ON DUPLICATE KEY UPDATE
                         bot_name = VALUES(bot_name),
                         header_text = VALUES(header_text),
@@ -87,7 +89,8 @@ class ChatbotCustomizationModel:
                         font_family = VALUES(font_family),
                         widget_position = VALUES(widget_position),
                         widget_size = VALUES(widget_size),
-                        launcher_icon = VALUES(launcher_icon)
+                        launcher_icon = VALUES(launcher_icon),
+                        design_id = VALUES(design_id)
                     """,
                     (
                         chatbot_id,
@@ -99,7 +102,8 @@ class ChatbotCustomizationModel:
                         settings["font_family"],
                         settings["widget_position"],
                         settings["widget_size"],
-                        settings["launcher_icon"]
+                        settings["launcher_icon"],
+                        settings["design_id"]
                     )
                 )
 
