@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | KINZO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <a href="/dashboard" class="logo">KINZO<span>.</span></a>
+
+        <p class="sidebar-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="/dashboard" class="nav-link">Overview</a>
+            <a href="/chatbots" class="nav-link">My Chatbots</a>
+            <a href="/knowledge" class="nav-link">Knowledge Base</a>
+            <a href="/customization" class="nav-link">Customization</a>
+            <a href="/publishing" class="nav-link">Publishing</a>
+            <a href="/analytics" class="nav-link active">Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/dashboard" class="nav-link">Back to Dashboard</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Analytics</p>
+                <h1>Analytics</h1>
+                <p class="subtitle">Understand how your chatbots are performing.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                Live workspace data
+            </div>
+        </header>
+
+        <section class="analytics-toolbar">
+            <div>
+                <h2>Performance Overview</h2>
+                <p>Monitor conversations and chatbot activity.</p>
+            </div>
+
+            <select id="periodFilter">
+                <option value="today">Today</option>
+                <option value="7days">Last 7 days</option>
+                <option value="30days" selected>Last 30 days</option>
+                <option value="month">This month</option>
+            </select>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Active Chatbots</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+                <h2 id="activeChatbots">--</h2>
+                <p>Currently active chatbots</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Conversations</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h2 id="totalConversations">--</h2>
+                <p>Conversations in selected period</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Messages</span>
+                    <span class="stat-icon">✉</span>
+                </div>
+                <h2 id="totalMessages">--</h2>
+                <p>Messages in selected period</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Messages Today</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h2 id="messagesToday">--</h2>
+                <p>Messages received today</p>
+            </div>
+
+        </section>
+
+        <section class="charts-grid">
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Conversations</h3>
+                        <p>Daily conversation activity</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="conversationChart"></canvas>
+                    <p class="empty-chart" id="conversationEmpty" hidden>
+                        No conversation data for this period.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel chart-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Messages</h3>
+                        <p>Daily message activity</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="messageChart"></canvas>
+                    <p class="empty-chart" id="messageEmpty" hidden>
+                        No message data for this period.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel performance-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Chatbot Performance</h3>
+                    <p>Performance of your individual chatbots</p>
+                </div>
+                <span class="table-count" id="chatbotCount">0 chatbots</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chatbot</th>
+                            <th>Status</th>
+                            <th>Conversations</th>
+                            <th>Messages</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="performanceTable">
+                        <tr>
+                            <td colspan="4" class="loading-cell">Loading analytics...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="last-updated" id="lastUpdated"></p>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+</body>
+</html>
