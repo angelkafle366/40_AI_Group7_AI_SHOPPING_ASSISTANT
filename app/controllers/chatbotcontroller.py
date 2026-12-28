@@ -6,6 +6,7 @@ from app.models.intentmodel import IntentModel
 from app.models.productmodel import ProductModel
 from app.service.llm_service import LLMService
 
+
 class ChatbotController:
 
     @staticmethod
@@ -52,6 +53,7 @@ class ChatbotController:
             intent = IntentModel.detect_intent(message, last_product)
 
         text = message.lower()
+
         # US-11: Remember shopper preferences
         preferences = preferences or []
 
@@ -107,8 +109,6 @@ class ChatbotController:
         alternatives = []
         alternative_names = ""
 
-        
-        
         if intent == "greeting":
             response = "Hello! Welcome to KINZO. How can I help you shop today?"
 
@@ -118,7 +118,7 @@ class ChatbotController:
                 "Please describe the issue you're experiencing "
                 "so I can assist you."
             )
-                
+
         elif intent == "recommendation_explanation":
 
             if product:
@@ -133,7 +133,7 @@ class ChatbotController:
                 response = (
                     "Which recommended product would you like me to explain?"
                 )
-                 
+
         elif intent == "price":
 
             if product:
@@ -146,7 +146,7 @@ class ChatbotController:
 
             else:
                 response = "Which product's price would you like to know?"
-        
+
         elif intent == "recommendation":
 
             products = [
@@ -176,6 +176,7 @@ class ChatbotController:
                         f"Based on your preferences, I recommend: "
                         f"{recommendations}."
                     )
+
                 else:
                     response = (
                         "Sorry! I couldn't find any available products "
@@ -194,7 +195,7 @@ class ChatbotController:
 
             else:
                 response = "Sorry! No products are currently available."
-        
+
         elif intent == "search":
 
             if use_shared_catalog:
@@ -236,7 +237,7 @@ class ChatbotController:
                     "Sorry! I couldn't find any matching products. "
                     "Would you like to explore another category?"
                 )
-        
+
         elif intent == "comparison":
 
             products = [
@@ -267,7 +268,6 @@ class ChatbotController:
                     "Which two products would you like me to compare?"
                 )
 
-        
         elif intent == "filter":
 
             products = catalog.copy()
@@ -408,7 +408,6 @@ class ChatbotController:
 
                     pending_budget = False
 
-
         # US-19: Recommend Alternative Products
         elif intent == "alternative":
 
@@ -434,13 +433,13 @@ class ChatbotController:
                     response = (
                         f"Sorry! I couldn't find available alternatives "
                         f"to {product['name']}."
-                )
+                    )
 
             else:
                 response = (
                     "Which product would you like me to find alternatives for?"
                 )
-                
+
         # US-18: Restock notification request
         elif intent == "restock_notification":
 
@@ -468,7 +467,7 @@ class ChatbotController:
 
             else:
                 response = "Which product would you like a restock notification for?"
-        
+
         elif intent == "availability":
 
             if product:
@@ -495,7 +494,6 @@ class ChatbotController:
                 response = "Which product would you like me to check?"
                 product_details = None
 
-
         elif intent == "product_info":
 
             if product:
@@ -515,8 +513,7 @@ class ChatbotController:
                 response = (
                     "Which product would you like to know more about?"
                 )
-    
-        
+
         elif intent == "features":
 
             if product:
@@ -530,7 +527,7 @@ class ChatbotController:
 
             else:
                 response = "Which product's features would you like to know?"
-        
+
         elif intent == "category":
 
             categories = (
@@ -571,6 +568,7 @@ class ChatbotController:
                         product["name"] for product in products
                     )
                     response = f"Products in {category}: {product_names}."
+
                 else:
                     response = f"Sorry! There are currently no products in {category}."
 
@@ -583,10 +581,7 @@ class ChatbotController:
                 "I can help you explore our available categories."
             )
 
-
-                # AI integration using Ollama
-
-        
+        # AI integration using Ollama for unknown intents
         if intent == "unknown":
             ai_response = LLMService.generate_response(
                 message,
@@ -597,8 +592,6 @@ class ChatbotController:
 
             if ai_response:
                 response = ai_response
-
-
 
         return {
             "message": message,
