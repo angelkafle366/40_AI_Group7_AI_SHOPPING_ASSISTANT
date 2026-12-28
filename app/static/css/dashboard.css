@@ -698,38 +698,6 @@
 
 
 /* =====================================
-   GETTING STARTED
-===================================== */
-
-.getting-started {
-    margin-top: 20px;
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    background:
-        radial-gradient(circle at 85% 50%, rgba(52,211,153,.14), transparent 35%),
-        linear-gradient(110deg, #0D3B2D, #092B20);
-    border: 1px solid rgba(52,211,153,.25);
-    border-radius: 12px;
-}
-
-.getting-started h2 {
-    margin: 9px 0 7px;
-    color: #FFFFFF;
-    font-size: 18px;
-}
-
-.getting-started p {
-    margin: 0;
-    color: #AFC6B8;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-
-/* =====================================
    FOOTER
 ===================================== */
 
@@ -858,11 +826,6 @@
         font-size: 24px;
     }
 
-    .getting-started {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
     .dashboard-footer {
         flex-direction: column;
     }
@@ -881,6 +844,7 @@
     .dashboard-topbar {
         gap: 10px;
     }
+
 }
 
 

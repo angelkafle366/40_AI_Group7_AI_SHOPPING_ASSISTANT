@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chatbot Customization | KINZO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Manrope:wght@400;700&family=Nunito:wght@400;800&family=Syne:wght@500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/customization.css') }}">
 </head>
 <body>
@@ -15,7 +18,12 @@
                 <h1>Customize your chatbot</h1>
                 <p>Personalize your chatbot and preview the changes instantly.</p>
             </div>
-            <button id="saveBtn" class="save-btn">Save changes</button>
+            <div class="page-header-actions">
+                <button id="saveBtn" class="save-btn">Save changes</button>
+                <a id="setup-continue" class="save-btn" href="#" hidden>
+                    Continue to publishing →
+                </a>
+            </div>
         </header>
 
         <div id="message" class="message" role="status"></div>
@@ -25,6 +33,17 @@
             <select id="chatbotSelect">
                 <option value="">Loading chatbots...</option>
             </select>
+        </section>
+
+        <section class="design-gallery" aria-labelledby="design-gallery-title">
+            <div class="design-gallery-heading">
+                <div>
+                    <h2 id="design-gallery-title">Choose a design</h2>
+                    <p>Browse 19 designs by business type. Select one to apply its layout and preview.</p>
+                </div>
+            </div>
+            <nav id="designFilters" class="design-filters" aria-label="Business type"></nav>
+            <div id="designGrid" class="design-grid"></div>
         </section>
 
         <section class="customization-layout">
@@ -108,33 +127,12 @@
                     <span class="preview-status">LIVE PREVIEW</span>
                 </div>
 
+                <div class="preview-tools">
+                    <button class="preview-mode" id="previewDesktop" type="button" aria-pressed="true">Desktop</button>
+                    <button class="preview-mode" id="previewMobile" type="button" aria-pressed="false">Mobile</button>
+                </div>
                 <div id="previewArea" class="preview-area">
-                    <div id="chatWidget" class="chat-widget">
-                        <div class="chat-header">
-                            <div class="bot-avatar">K</div>
-                            <div>
-                                <h3 id="previewName">KINZO Assistant</h3>
-                                <span>● Online</span>
-                            </div>
-                        </div>
-
-                        <div class="chat-body">
-                            <div class="date-label">TODAY</div>
-                            <div id="previewWelcome" class="bot-message">
-                                Hello! How can I help you today?
-                            </div>
-                            <div class="user-message">I need some help.</div>
-                            <div class="bot-message">Of course! I'm here to help.</div>
-                        </div>
-
-                        <div class="chat-input-preview">
-                            <span>Type your message...</span>
-                            <button type="button" aria-label="Send message">➤</button>
-                        </div>
-                    </div>
-
-                    <button id="launcherPreview" class="launcher-preview"
-                            type="button" aria-label="Chat launcher">●</button>
+                    <div id="kinzoPreviewMount" class="kinzo-preview-mount"></div>
                 </div>
 
                 <p class="preview-note">

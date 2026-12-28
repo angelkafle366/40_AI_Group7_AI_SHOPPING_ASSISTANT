@@ -49,6 +49,11 @@ body {
     font-size: 11px;
 }
 
+.public-chatbot-container .language-selector span {
+    color: #a7f3d0;
+    font-weight: bold;
+}
+
 .public-chatbot-container .online-status {
     flex-shrink: 0;
     font-size: 11px;

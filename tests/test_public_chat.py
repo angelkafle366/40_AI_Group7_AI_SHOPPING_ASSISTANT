@@ -301,7 +301,8 @@ class PublicWidgetRouteTests(unittest.TestCase):
             "frame-ancestors *"
         )
         self.assertIn(b"public-widget.js", response.data)
-        self.assertIn(b"language-select", response.data)
+        self.assertIn(b"Language: English", response.data)
+        self.assertNotIn(b"Nepali", response.data)
         self.assertIn(b"history-toggle-btn", response.data)
         self.assertIn(b"chat-messages", response.data)
         self.assertNotIn(b"chatbot-home-link", response.data)

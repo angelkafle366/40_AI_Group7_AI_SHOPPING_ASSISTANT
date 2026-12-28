@@ -30,6 +30,18 @@
     line-height: 1.7;
 }
 
+.chatbot-heading-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chatbot-heading-actions [hidden] {
+    display: none;
+}
+
 .demo-link {
     color: #62E9A5;
     font-size: 11px;
@@ -438,6 +450,16 @@
     .chatbot-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .chatbot-heading-actions {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .chatbot-heading-actions .primary-button {
+        width: 100%;
     }
 
     .chatbot-stats {
