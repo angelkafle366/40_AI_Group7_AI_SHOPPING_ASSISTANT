@@ -3,12 +3,16 @@ import types
 import unittest
 from unittest.mock import patch
 
+import pymysql
+
 
 config_stub = types.ModuleType("config")
 config_stub.SECRET_KEY = "test"
 sys.modules.setdefault("config", config_stub)
 
 from app import create_app
+from app.controllers.chatbotcontroller import ChatbotController
+from app.models import publicchatmodel
 from app.service.llm_service import LLMService
 from app.service.publicchatservice import PublicChatService
 
@@ -97,6 +101,7 @@ class PublicChatServiceTests(unittest.TestCase):
             process_message.call_args.kwargs["conversation_history"],
             model.get_history.return_value
         )
+        self.assertEqual(process_message.call_args.kwargs["products"], [])
         model.save_exchange.assert_called_once_with(
             41,
             "What is the warranty?",
@@ -139,6 +144,115 @@ class PublicChatServiceTests(unittest.TestCase):
 
         self.assertEqual(status, 400)
         self.assertIn("2000", result["message"])
+
+    @patch("app.service.publicchatservice.PublicChatModel")
+    def test_history_requires_conversation_to_match_published_chatbot(self, model):
+        model.get_published_chatbot.return_value = {
+            "chatbot_id": 8,
+            "business_id": 12
+        }
+        model.get_conversation.return_value = {
+            "conversation_id": 41,
+            "chatbot_id": 8
+        }
+        model.get_conversation_messages.return_value = [
+            {"sender": "user", "message_text": "Hi"},
+            {"sender": "bot", "message_text": "Hello"},
+        ]
+
+        result, status = PublicChatService.get_conversation_history(
+            "published-token",
+            "A" * 43
+        )
+
+        self.assertEqual(status, 200)
+        self.assertEqual(len(result["messages"]), 2)
+
+        model.get_conversation.return_value["chatbot_id"] = 9
+        result, status = PublicChatService.get_conversation_history(
+            "published-token",
+            "A" * 43
+        )
+        self.assertEqual(status, 404)
+        model.get_conversation_messages.assert_called_once_with(41)
+
+
+class PublicChatModelTests(unittest.TestCase):
+
+    def test_missing_knowledge_chunks_table_uses_source_content(self):
+        class FakeCursor:
+            def __init__(self):
+                self.queries = []
+
+            def execute(self, query, params):
+                self.queries.append((query, params))
+                if "FROM knowledge_chunks" in query:
+                    raise pymysql.err.ProgrammingError(
+                        1146,
+                        "Table 'kinzo_db.knowledge_chunks' doesn't exist"
+                    )
+
+            def fetchall(self):
+                return [{"content": "Processed source text."}]
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        class FakeConnection:
+            def __init__(self):
+                self.fake_cursor = FakeCursor()
+                self.closed = False
+
+            def cursor(self):
+                return self.fake_cursor
+
+            def close(self):
+                self.closed = True
+
+        connection = FakeConnection()
+        app = create_app()
+
+        with app.app_context(), self.assertLogs(app.logger, level="ERROR") as logs:
+            with patch.object(
+                publicchatmodel,
+                "get_db_connection",
+                return_value=connection
+            ):
+                content = publicchatmodel.PublicChatModel.get_knowledge_content(
+                    8,
+                    12
+                )
+
+        self.assertEqual(content, ["Processed source text."])
+        self.assertEqual(len(connection.fake_cursor.queries), 2)
+        self.assertTrue(connection.closed)
+        self.assertIn("ProgrammingError", "\n".join(logs.output))
+
+
+class PublicCatalogIsolationTests(unittest.TestCase):
+
+    @patch("app.controllers.chatbotcontroller.LLMService.generate_response")
+    @patch("app.controllers.chatbotcontroller.ProductModel.get_all_products")
+    def test_empty_public_catalog_does_not_read_shared_products(
+        self,
+        get_products,
+        generate_response
+    ):
+        get_products.side_effect = AssertionError(
+            "Public chat must not read the shared product list."
+        )
+        generate_response.return_value = "No business catalog is connected."
+
+        result = ChatbotController.process_message(
+            "Show me Fashion products",
+            products=[]
+        )
+
+        self.assertNotIn("Casual Sneakers", result["response"])
+        get_products.assert_not_called()
 
 
 class PublicChatRouteTests(unittest.TestCase):
@@ -187,6 +301,13 @@ class PublicWidgetRouteTests(unittest.TestCase):
             "frame-ancestors *"
         )
         self.assertIn(b"public-widget.js", response.data)
+        self.assertIn(b"Language: English", response.data)
+        self.assertNotIn(b"Nepali", response.data)
+        self.assertIn(b"history-toggle-btn", response.data)
+        self.assertIn(b"chat-messages", response.data)
+        self.assertNotIn(b"chatbot-home-link", response.data)
+        self.assertNotIn(b"data-category=", response.data)
+        self.assertNotIn(b"data-feature=", response.data)
 
     @patch("app.routes.kinzoroutes.PublicChatModel.get_published_chatbot")
     def test_unpublished_widget_is_404_and_not_frameable(self, get_chatbot):

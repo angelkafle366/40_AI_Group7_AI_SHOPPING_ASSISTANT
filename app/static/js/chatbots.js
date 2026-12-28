@@ -19,6 +19,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const formError = document.getElementById("form-error");
 
     let chatbots = [];
+    const urlParams = new URLSearchParams(window.location.search);
+    const setupFlow = urlParams.get("setup") === "1";
+    const setupChatbotId = urlParams.get("chatbot_id");
+    const setupContinue = document.getElementById("setup-continue");
 
 
     // =====================================
@@ -382,6 +386,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
             displayChatbots();
 
+            if (setupFlow && setupContinue && setupChatbotId) {
+                const setupChatbot = chatbots.find(function (bot) {
+                    return String(bot.chatbot_id) === setupChatbotId;
+                });
+
+                if (setupChatbot) {
+                    setupContinue.href =
+                        `/customization?setup=1&chatbot_id=${encodeURIComponent(setupChatbot.chatbot_id)}`;
+                    setupContinue.hidden = false;
+                } else {
+                    showMessage(
+                        "The selected chatbot is not available in this workspace."
+                    );
+                }
+            }
+
         } catch (error) {
 
             console.error("Chatbot loading error:", error);
@@ -434,13 +454,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            await apiRequest(url, {
+            const result = await apiRequest(url, {
                 method: method,
                 body: JSON.stringify({
                     name: name,
                     description: description
                 })
             });
+
+            if (
+                !id &&
+                setupFlow &&
+                result.chatbot &&
+                result.chatbot.chatbot_id
+            ) {
+                window.location.href =
+                    `/knowledge?chatbot_id=${encodeURIComponent(result.chatbot.chatbot_id)}&setup=1`;
+                return;
+            }
 
             closeModal();
 
@@ -556,8 +587,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Automatically open the creation modal
     // when redirected from Dashboard Overview.
-
-    const urlParams = new URLSearchParams(window.location.search);
 
     if (urlParams.get("create") === "1") {
         openModal();

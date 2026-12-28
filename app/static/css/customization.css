@@ -25,6 +25,24 @@ body {
     margin-bottom: 28px;
 }
 
+.page-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.page-header-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.page-header-actions [hidden] {
+    display: none;
+}
+
 .back-link {
     color: #34d399;
     text-decoration: none;
@@ -379,6 +397,16 @@ textarea {
     .page-header {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .page-header-actions {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .page-header-actions .save-btn {
+        width: 100%;
     }
 
     .preview-area {

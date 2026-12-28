@@ -25,6 +25,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const documentEmpty =
         document.getElementById("document-empty");
 
+    const setupNextStep = document.getElementById("setup-next-step");
+    const setupNextLink = document.getElementById("setup-next-link");
+    const pageParams = new URLSearchParams(window.location.search);
+    const setupFlow = pageParams.get("setup") === "1";
+    const requestedChatbotId = pageParams.get("chatbot_id");
+
     const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
     const ALLOWED_EXTENSIONS = [".pdf", ".csv", ".txt"];
@@ -227,6 +233,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 chatbotSelect.appendChild(option);
             });
+
+            const requestedChatbot = chatbots.find(function (bot) {
+                return String(bot.chatbot_id) === requestedChatbotId;
+            });
+
+            if (requestedChatbot) {
+                chatbotSelect.value = String(requestedChatbot.chatbot_id);
+            }
+
+            if (
+                setupFlow &&
+                requestedChatbot &&
+                setupNextStep &&
+                setupNextLink
+            ) {
+                setupNextLink.href =
+                    `/chatbots?setup=1&chatbot_id=${encodeURIComponent(requestedChatbot.chatbot_id)}`;
+                setupNextStep.hidden = false;
+            }
+
+            if (requestedChatbotId && !requestedChatbot) {
+                showMessage(
+                    "The selected chatbot is not available in this workspace.",
+                    true
+                );
+                return;
+            }
 
             await loadSources();
 

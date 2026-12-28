@@ -132,6 +132,34 @@
     font-size: 11px;
 }
 
+.setup-next-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.setup-next-step[hidden] {
+    display: none;
+}
+
+.setup-next-step h2 {
+    margin: 8px 0;
+    color: #FFFFFF;
+    font-size: 17px;
+}
+
+.setup-next-step p {
+    margin: 0;
+    color: #AFC6B8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.setup-next-step .primary-button {
+    flex-shrink: 0;
+}
+
 
 /* UPLOAD AREA */
 
@@ -509,6 +537,15 @@
     .knowledge-panel-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .setup-next-step {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .setup-next-step .primary-button {
+        width: 100%;
     }
 
     .upload-area {
