@@ -93,6 +93,7 @@ CREATE TABLE IF NOT EXISTS chatbot_settings (
     widget_position VARCHAR(20) DEFAULT 'right',
     widget_size VARCHAR(20) DEFAULT 'medium',
     launcher_icon VARCHAR(20) DEFAULT 'chat',
+    design_id VARCHAR(50) NOT NULL DEFAULT 'general',
     PRIMARY KEY (setting_id),
     UNIQUE KEY unique_chatbot_settings (chatbot_id),
     CONSTRAINT fk_chatbot_settings_chatbot

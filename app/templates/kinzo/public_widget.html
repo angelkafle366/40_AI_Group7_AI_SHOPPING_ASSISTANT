@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>KINZO | AI Shopping Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Manrope:wght@400;700&family=Nunito:wght@400;800&family=Syne:wght@500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/chatbot.css') }}">
     <link rel="stylesheet"
@@ -11,12 +14,20 @@
 </head>
 <body>
     <div class="chatbot-container public-chatbot-container"
-         id="public-chat-widget" data-token="{{ token }}">
+         id="public-chat-widget" data-token="{{ token }}"
+         data-welcome="{{ chatbot.welcome_message|default(design.welcome, true) }}"
+         data-design-header="{{ design.header }}"
+         data-design-font="{{ design.font }}"
+         data-theme-mode="{{ chatbot.theme|default('light', true) }}"
+         style="--widget-primary: {{ design.primary }};
+                --widget-accent: {{ design.accent }};
+                --widget-surface: {{ design.surface }};
+                --widget-radius: {{ design.radius }}px;">
         <header class="chatbot-header">
             <div class="brand">
                 <div class="brand-logo">K</div>
                 <div>
-                    <h2>KINZO</h2>
+                    <h2>{{ chatbot.bot_name|default(design.name, true) }}</h2>
                     <p>Your AI Shopping Assistant</p>
                 </div>
             </div>
@@ -47,7 +58,7 @@
             <div class="message bot-message">
                 <div class="message-avatar">K</div>
                 <div class="message-content">
-                    <p>Hello! Welcome to KINZO. How can I help you shop today?</p>
+                    <p>{{ chatbot.welcome_message|default(design.welcome, true) }}</p>
                 </div>
             </div>
             <section class="public-catalog-notice">
@@ -65,6 +76,8 @@
             <button id="send-message-btn" type="button">Send</button>
         </footer>
     </div>
+    <script id="kinzo-design" type="application/json">{{ design|tojson }}</script>
+    <script src="{{ url_for('static', filename='js/kinzo-widget.js') }}"></script>
     <script src="{{ url_for('static', filename='js/public-widget.js') }}"
             defer></script>
 </body>

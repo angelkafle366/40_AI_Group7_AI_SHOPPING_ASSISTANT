@@ -30,6 +30,26 @@ def chat(token):
         }), 500
 
 
+@public_chat_bp.route("/<token>/config", methods=["GET"])
+@limiter.limit("60 per minute")
+def embed_config(token):
+    try:
+        result, status_code = PublicChatController.embed_config(token)
+        response = jsonify(result)
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Cache-Control"] = "no-store"
+        return response, status_code
+
+    except pymysql.MySQLError:
+        current_app.logger.exception("Public chatbot config database error.")
+        response = jsonify({
+            "success": False,
+            "message": "Unable to load chatbot configuration."
+        })
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        return response, 500
+
+
 @public_chat_bp.route(
     "/<token>/history/<conversation_id>",
     methods=["GET"]

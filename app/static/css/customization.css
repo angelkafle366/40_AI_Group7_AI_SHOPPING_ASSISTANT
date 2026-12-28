@@ -708,6 +708,8 @@ textarea {
 .kz-bar input {
     flex: 1;
     min-width: 0;
+    width: auto;
+    margin: 0;
     border: 1px solid #d5d5dd;
     border-radius: var(--r);
     padding: 9px 12px;
