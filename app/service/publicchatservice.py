@@ -4,7 +4,7 @@ import textwrap
 
 from app.controllers.chatbotcontroller import ChatbotController
 from app.models.publicchatmodel import PublicChatModel
-
+from app.service.chatbotdesigns import get_chatbot_design
 
 class PublicChatService:
     MAX_MESSAGE_LENGTH = 2000
@@ -116,13 +116,18 @@ class PublicChatService:
         if language not in ("en", "ne"):
             language = "en"
 
+        design = get_chatbot_design(chatbot.get("design_id", "general"))
+        business_type = design.get("category", "general business")
+
         result = ChatbotController.process_message(
             message,
             shopper_id=visitor_id,
             language=language,
             conversation_history=history,
             knowledge_context=knowledge_context,
-            products=[]
+            products=[],
+            chatbot_name=chatbot.get("bot_name") or design.get("name", "KINZO Assistant"),
+            business_type=business_type
         )
 
         if result is None:

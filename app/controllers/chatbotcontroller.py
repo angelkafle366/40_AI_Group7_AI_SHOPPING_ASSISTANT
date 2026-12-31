@@ -17,7 +17,9 @@ class ChatbotController:
         language="en",
         conversation_history=None,
         knowledge_context=None,
-        products=None
+        products=None,
+        chatbot_name="KINZO",
+        business_type="general business"
     ):
 
         if not message or not message.strip():
@@ -89,7 +91,7 @@ class ChatbotController:
 
         # US-25: Nepali language responses
         nepali_responses = {
-            "greeting": "नमस्ते! KINZO मा स्वागत छ। म तपाईंलाई किनमेलमा कसरी मद्दत गर्न सक्छु?",
+            "greeting": f"नमस्ते! म {chatbot_name} हुँ। तपाईंलाई कसरी मद्दत गर्न सक्छु?",
             "support": "अवश्य! तपाईंलाई के समस्या परेको छ? कृपया बताउनुहोस्।",
             "price": "कुन उत्पादनको मूल्य जान्न चाहनुहुन्छ?",
             "availability": "कुन उत्पादनको उपलब्धता जाँच गर्न चाहनुहुन्छ?",
@@ -106,7 +108,7 @@ class ChatbotController:
         }
         
         if intent == "greeting":
-            response = "Hello! Welcome to KINZO. How can I help you shop today?"
+            response = f"Hello! I'm {chatbot_name}. How can I help you today?"
 
         elif intent == "support":
             response = (
@@ -742,15 +744,14 @@ class ChatbotController:
         # AI integration using Ollama
         # Automatically match the user's language and writing style
 
-                # AI integration using Ollama
-        # Automatically match the user's language and writing style
-
         if intent == "unknown":
             ai_response = LLMService.generate_response(
                 message,
                 last_product=last_product,
                 conversation_history=conversation_history,
-                knowledge_context=knowledge_context
+                knowledge_context=knowledge_context,
+                chatbot_name=chatbot_name,
+                business_type=business_type
             )
 
         else:
@@ -759,7 +760,9 @@ class ChatbotController:
                 last_product=last_product,
                 factual_response=response,
                 conversation_history=conversation_history,
-                knowledge_context=knowledge_context
+                knowledge_context=knowledge_context,
+                chatbot_name=chatbot_name,
+                business_type=business_type
             )
 
         # Keep the original Python response if Ollama fails

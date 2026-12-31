@@ -25,10 +25,10 @@
                 --widget-radius: {{ design.radius }}px;">
         <header class="chatbot-header">
             <div class="brand">
-                <div class="brand-logo">K</div>
+                <div class="brand-logo">{{ (chatbot.bot_name|default('K', true))[:1]|upper }}</div>
                 <div>
                     <h2>{{ chatbot.bot_name|default(design.name, true) }}</h2>
-                    <p>Your AI Shopping Assistant</p>
+                    <p>{{ chatbot.header_text|default('Your business assistant', true) }}</p>
                 </div>
             </div>
             <span class="online-status">● Online</span>
@@ -71,7 +71,7 @@
            aria-live="polite"></p>
         <footer class="chatbot-input-area">
             <input type="text" id="user-message" maxlength="2000"
-                   aria-label="Message to KINZO"
+                   aria-label="Message to {{ chatbot.bot_name|default('the chatbot', true) }}"
                    placeholder="Tell me what you're looking for...">
             <button id="send-message-btn" type="button">Send</button>
         </footer>
