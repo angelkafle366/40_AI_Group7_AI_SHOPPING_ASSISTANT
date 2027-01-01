@@ -19,7 +19,9 @@ class ChatbotController:
         pending_budget=False,
         conversation_history=None,
         knowledge_context=None,
-        products=None
+        products=None,
+        chatbot_name="KINZO",
+        business_type="general business"
     ):
         text = message.lower().strip()
 
@@ -109,8 +111,9 @@ class ChatbotController:
         alternatives = []
         alternative_names = ""
 
+
         if intent == "greeting":
-            response = "Hello! Welcome to KINZO. How can I help you shop today?"
+            response = f"Hello! I'm {chatbot_name}. How can I help you today?"
 
         elif intent == "support":
             response = (
@@ -587,7 +590,9 @@ class ChatbotController:
                 message,
                 last_product=last_product,
                 conversation_history=conversation_history,
-                knowledge_context=knowledge_context
+                knowledge_context=knowledge_context,
+                chatbot_name=chatbot_name,
+                business_type=business_type
             )
 
             if ai_response:
@@ -602,3 +607,4 @@ class ChatbotController:
             "preferences": preferences,
             "pending_budget": pending_budget
         }
+       

@@ -17,6 +17,9 @@ class PublicChatModel:
                     SELECT
                         ch.chatbot_id,
                         ch.business_id,
+                        b.business_name,
+                        b.business_type,
+                        b.business_description,
                         COALESCE(cs.bot_name, ch.chatbot_name) AS bot_name,
                         COALESCE(cs.header_text, 'How can we help you?') AS header_text,
                         COALESCE(
@@ -31,6 +34,8 @@ class PublicChatModel:
                         COALESCE(cs.launcher_icon, 'chat') AS launcher_icon,
                         COALESCE(cs.design_id, 'general') AS design_id
                     FROM chatbots ch
+                    INNER JOIN businesses b
+                        ON b.business_id = ch.business_id
                     LEFT JOIN chatbot_settings cs
                         ON cs.chatbot_id = ch.chatbot_id
                     WHERE ch.public_token = %s

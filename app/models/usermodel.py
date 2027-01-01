@@ -2,7 +2,14 @@
 from app.models.database import get_db_connection
 
 
-def create_user(full_name, email, password_hash, business_name):
+def create_user(
+    full_name,
+    email,
+    password_hash,
+    business_name,
+    business_type,
+    business_description
+):
     connection = get_db_connection()
 
     try:
@@ -20,10 +27,18 @@ def create_user(full_name, email, password_hash, business_name):
 
             cursor.execute(
                 """
-                INSERT INTO businesses (business_name)
-                VALUES (%s)
+                INSERT INTO businesses (
+                    business_name,
+                    business_type,
+                    business_description
+                )
+                VALUES (%s, %s, %s)
                 """,
-                (business_name,)
+                (
+                    business_name,
+                    business_type,
+                    business_description
+                )
             )
 
             business_id = cursor.lastrowid
