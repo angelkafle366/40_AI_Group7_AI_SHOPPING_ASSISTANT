@@ -117,8 +117,25 @@ class PublicChatService:
             language = "en"
 
         design = get_chatbot_design(chatbot.get("design_id", "general"))
-        business_type = design.get("category", "general business")
 
+        business_type = chatbot.get("business_type") or "general business"
+        business_description = chatbot.get("business_description") or ""
+
+        business_profile = (
+            f"Business name: {chatbot.get('business_name', '')}\n"
+            f"Business type: {business_type}\n"
+            f"Business description: {business_description}"
+        )
+
+        if knowledge_context:
+            knowledge_context = (
+                business_profile
+                + "\n\nUploaded business knowledge:\n"
+                + knowledge_context
+            )
+        else:
+            knowledge_context = business_profile
+        
         result = ChatbotController.process_message(
             message,
             shopper_id=visitor_id,

@@ -13,6 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const data = {
                 full_name: document.getElementById("full_name").value.trim(),
                 business_name: document.getElementById("business_name").value.trim(),
+                business_type: document.getElementById("business_type").value.trim(),
+                business_description: document.getElementById("business_description").value.trim(),
                 email: document.getElementById("email").value.trim(),
                 password: document.getElementById("password").value
             };

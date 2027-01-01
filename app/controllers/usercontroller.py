@@ -13,8 +13,17 @@ class UserController:
         email = data.get("email", "").strip().lower()
         password = data.get("password", "")
         business_name = data.get("business_name", "").strip()
+        business_type = data.get("business_type", "").strip()
+        business_description = data.get("business_description", "").strip()
 
-        if not all([full_name, email, password, business_name]):
+        if not all([
+            full_name,
+            email,
+            password,
+            business_name,
+            business_type,
+            business_description
+        ]):
             return {
                 "message": "All fields are required."
             }, 400
@@ -31,7 +40,9 @@ class UserController:
                 full_name,
                 email,
                 password_hash,
-                business_name
+                business_name,
+                business_type,
+                business_description   
             )
 
             return {
