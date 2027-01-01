@@ -46,34 +46,34 @@ def login_page():
 
 
 @kinzo_bp.route("/dashboard")
-@login_required()
+@login_required(role="client")
 def dashboard():
     return render_template("dashboard.html")
 
 @kinzo_bp.route("/chatbots")
-@login_required()
+@login_required(role="client")
 def chatbot_management_page():
     return render_template("kinzo/chatbots.html")
 
 @kinzo_bp.route("/knowledge")
-@login_required()
+@login_required(role="client")
 def knowledge_page():
     return render_template("kinzo/knowledge.html")
 
 
 @kinzo_bp.route("/customization")
-@login_required()
+@login_required(role="client")
 def customization_page():
     return render_template("customization.html")
 
 @kinzo_bp.route("/publishing")
-@login_required()
+@login_required(role="client")
 def publishing_page():
     return render_template("publishing.html")
 
 
 @kinzo_bp.route("/analytics")
-@login_required()
+@login_required(role="client")
 def analytics_page():
     return render_template("analytics.html")
 

@@ -40,3 +40,26 @@ def get_dashboard_overview():
             "success": False,
             "message": "Unable to load dashboard information."
         }), 500
+
+
+@dashboard_api_bp.route("/admin/overview", methods=["GET"])
+@login_required(api=True, role="admin")
+def get_admin_dashboard_overview():
+
+    try:
+        overview = DashboardController.get_admin_overview()
+
+        return jsonify({
+            "success": True,
+            "dashboard": overview
+        }), 200
+
+    except pymysql.MySQLError:
+        current_app.logger.exception(
+            "Admin dashboard database query failed."
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "Unable to load admin dashboard information."
+        }), 500

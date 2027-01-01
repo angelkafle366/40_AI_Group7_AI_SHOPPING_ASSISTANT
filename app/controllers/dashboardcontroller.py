@@ -10,3 +10,7 @@ class DashboardController:
             return None
 
         return DashboardModel.get_overview(user_id)
+
+    @staticmethod
+    def get_admin_overview():
+        return DashboardModel.get_admin_overview()

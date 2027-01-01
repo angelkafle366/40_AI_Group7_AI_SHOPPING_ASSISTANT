@@ -1,65 +1,51 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // CURRENT DATE
-    const dateElement = document.getElementById("current-date");
+    const refreshButton = document.getElementById("refresh-admin");
+    const status = document.getElementById("admin-status");
 
-    if (dateElement) {
-        const today = new Date();
+    async function loadAdminDashboard() {
 
-        dateElement.textContent = today.toLocaleDateString("en-US", {
-            weekday: "short",
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-    }
+        status.textContent = "Loading statistics...";
+        status.classList.remove("error");
 
+        try {
+            const response = await fetch("/api/dashboard/admin/overview");
 
-    // MOBILE SIDEBAR
-    const menuToggle = document.getElementById("menu-toggle");
-    const sidebar = document.getElementById("sidebar");
-    const overlay = document.getElementById("sidebar-overlay");
+            const result = await response.json();
 
-    function openSidebar() {
-        if (!sidebar || !overlay) return;
-
-        sidebar.classList.add("open");
-        overlay.classList.add("visible");
-
-        if (menuToggle) {
-            menuToggle.setAttribute("aria-expanded", "true");
-        }
-    }
-
-    function closeSidebar() {
-        if (!sidebar || !overlay) return;
-
-        sidebar.classList.remove("open");
-        overlay.classList.remove("visible");
-
-        if (menuToggle) {
-            menuToggle.setAttribute("aria-expanded", "false");
-        }
-    }
-
-    if (menuToggle) {
-        menuToggle.addEventListener("click", function () {
-            if (sidebar.classList.contains("open")) {
-                closeSidebar();
-            } else {
-                openSidebar();
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to load statistics."
+                );
             }
-        });
+
+            const stats = result.dashboard.stats;
+
+            document.getElementById("total-clients").textContent =
+                stats.total_clients;
+
+            document.getElementById("active-chatbots").textContent =
+                stats.active_chatbots;
+
+            document.getElementById("total-conversations").textContent =
+                stats.total_conversations;
+
+            document.getElementById("knowledge-sources").textContent =
+                stats.knowledge_sources;
+
+            status.textContent = "Dashboard updated successfully.";
+
+        } catch (error) {
+            status.textContent = error.message;
+            status.classList.add("error");
+        }
     }
 
-    if (overlay) {
-        overlay.addEventListener("click", closeSidebar);
+    if (refreshButton) {
+        refreshButton.addEventListener("click", loadAdminDashboard);
     }
 
-    if (sidebar) {
-        sidebar.querySelectorAll(".nav-link").forEach(function (link) {
-            link.addEventListener("click", closeSidebar);
-        });
-    }
+    loadAdminDashboard();
 
 });

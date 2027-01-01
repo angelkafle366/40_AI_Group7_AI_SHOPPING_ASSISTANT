@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KINZO | Business Dashboard</title>
+    <title>KINZO | Admin Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/chatbot.css') }}">
@@ -16,26 +15,34 @@
 
     <header class="admin-header">
         <div>
-            <h1>KINZO Business Dashboard</h1>
-            <p>Conversation analytics and knowledge improvement</p>
+            <h1>KINZO Admin Dashboard</h1>
+            <p>Platform overview and management</p>
         </div>
 
-        <nav class="admin-nav" aria-label="Main navigation">
-            <a href="{{ url_for('kinzo.home') }}">Home</a>
-            <a href="{{ url_for('kinzo.product_dashboard') }}">Manage Products</a>
+        <nav class="admin-nav">
+            <a href="/">Home</a>
         </nav>
     </header>
 
-    <!-- US-29: CONVERSATION ANALYTICS -->
     <section class="admin-section">
+        <h2>Platform Overview</h2>
+        <p>Monitor the overall activity of KINZO.</p>
 
-        <h2>Conversation Analytics</h2>
-
-        <button id="refresh-analytics" class="admin-refresh">
-            Refresh Analytics
+        <button id="refresh-admin" class="admin-refresh">
+            Refresh Statistics
         </button>
 
         <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p>Total Clients</p>
+                <h3 id="total-clients">0</h3>
+            </div>
+
+            <div class="analytics-card">
+                <p>Active Chatbots</p>
+                <h3 id="active-chatbots">0</h3>
+            </div>
 
             <div class="analytics-card">
                 <p>Total Conversations</p>
@@ -43,99 +50,13 @@
             </div>
 
             <div class="analytics-card">
-                <p>Total Messages</p>
-                <h3 id="total-messages">0</h3>
-            </div>
-
-            <div class="analytics-card">
-                <p>Support Escalations</p>
-                <h3 id="total-escalations">0</h3>
-            </div>
-
-            <div class="analytics-card">
-                <p>Contact Requests</p>
-                <h3 id="total-leads">0</h3>
+                <p>Knowledge Sources</p>
+                <h3 id="knowledge-sources">0</h3>
             </div>
 
         </div>
 
-        <p id="analytics-status" class="admin-status" role="status"
-           aria-live="polite"></p>
-
-    </section>
-
-    <!-- US-29: POPULAR PRODUCTS -->
-    <section class="admin-section">
-
-        <h2>Popular Products</h2>
-
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Interactions</th>
-                </tr>
-            </thead>
-
-            <tbody id="popular-products-body">
-                <tr>
-                    <td colspan="2">Analytics data is unavailable.</td>
-                </tr>
-            </tbody>
-        </table>
-
-    </section>
-
-    <!-- US-29: COMMON QUESTIONS -->
-    <section class="admin-section">
-
-        <h2>Common Customer Questions</h2>
-
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>Question</th>
-                    <th>Count</th>
-                </tr>
-            </thead>
-
-            <tbody id="common-questions-body">
-                <tr>
-                    <td colspan="2">Analytics data is unavailable.</td>
-                </tr>
-            </tbody>
-        </table>
-
-    </section>
-
-    <!-- US-30: KNOWLEDGE GAPS -->
-    <section class="admin-section">
-
-        <h2>Knowledge Gaps</h2>
-
-        <p class="admin-status">
-            Review questions the chatbot could not answer confidently.
-        </p>
-
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>Customer Question</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="knowledge-gaps-body">
-                <tr>
-                    <td colspan="3">Analytics data is unavailable.</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <p id="knowledge-status" class="admin-status" role="status"
-           aria-live="polite"></p>
-
+        <p id="admin-status" class="admin-status" role="status"></p>
     </section>
 
 </div>
