@@ -207,3 +207,97 @@ class DashboardModel:
 
         finally:
             connection.close()
+
+    
+    @staticmethod
+    def get_all_clients():
+
+        connection = get_db_connection()
+
+        try:
+            with connection.cursor() as cursor:
+
+                cursor.execute("""
+                    SELECT
+                        u.user_id,
+                        u.full_name,
+                        u.email,
+                        b.business_id,
+                        b.business_name,
+                        COUNT(DISTINCT c.chatbot_id) AS total_chatbots
+                    FROM users u
+                    LEFT JOIN business_members bm
+                        ON u.user_id = bm.user_id
+                    LEFT JOIN businesses b
+                        ON bm.business_id = b.business_id
+                    LEFT JOIN chatbots c
+                        ON b.business_id = c.business_id
+                    WHERE u.role = 'client'
+                    GROUP BY
+                        u.user_id,
+                        u.full_name,
+                        u.email,
+                        b.business_id,
+                        b.business_name
+                    ORDER BY u.user_id DESC
+                """)
+
+                return cursor.fetchall()
+
+        finally:
+            connection.close()
+
+    
+    @staticmethod
+    def get_client_details(user_id):
+
+        connection = get_db_connection()
+
+        try:
+            with connection.cursor() as cursor:
+
+                cursor.execute("""
+                    SELECT
+                        u.user_id,
+                        u.full_name,
+                        u.email,
+                        b.business_id,
+                        b.business_name
+                    FROM users u
+                    LEFT JOIN business_members bm
+                        ON u.user_id = bm.user_id
+                    LEFT JOIN businesses b
+                        ON bm.business_id = b.business_id
+                    WHERE u.user_id = %s
+                      AND u.role = 'client'
+                    LIMIT 1
+                """, (user_id,))
+
+                client = cursor.fetchone()
+
+                if not client:
+                    return None
+
+                cursor.execute("""
+                    SELECT
+                        chatbot_id,
+                        chatbot_name,
+                        description,
+                        status,
+                        is_published,
+                        created_at
+                    FROM chatbots
+                    WHERE business_id = %s
+                    ORDER BY created_at DESC
+                """, (client["business_id"],))
+
+                chatbots = cursor.fetchall()
+
+                client["chatbots"] = chatbots
+
+                return client
+
+        finally:
+            connection.close()
+
+

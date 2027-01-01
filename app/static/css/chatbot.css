@@ -1094,3 +1094,119 @@ body {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* Admin dashboard clickable cards */
+.clickable-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clickable-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.clickable-card small {
+    display: block;
+    margin-top: 8px;
+    color: #3167d5;
+}
+
+/* Client management table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.client-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.client-table th,
+.client-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.client-table th {
+    background: #eaf1ff;
+    color: #102a56;
+    font-weight: 600;
+}
+
+.client-table tr:hover {
+    background: #f8faff;
+}
+/* Client Management table */
+.client-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #102a56;
+}
+
+.client-table th {
+    background: #eaf1ff;
+    color: #102a56;
+    padding: 15px;
+    text-align: left;
+}
+
+.client-table td {
+    background: #173b70;
+    color: #ffffff;
+    padding: 15px;
+    border-bottom: 1px solid #3167d5;
+}
+
+.client-table tr:hover td {
+    background: #214b85;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.clickable-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.clickable-card:hover {
+    transform: translateY(-3px);
+}
+
+.clickable-card:focus-visible {
+    outline: 2px solid #3167d5;
+    outline-offset: 4px;
+}
+
+#client-management[hidden] {
+    display: none;
+}
+.client-search {
+    margin: 20px 0;
+}
+
+.client-search input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 1px solid #3167d5;
+    border-radius: 8px;
+    background: #102a56;
+    color: white;
+    font-size: 14px;
+}
+
+.client-search input::placeholder {
+    color: #b8c9e5;
+}
+
+.client-search input:focus {
+    outline: 2px solid #3167d5;
+}

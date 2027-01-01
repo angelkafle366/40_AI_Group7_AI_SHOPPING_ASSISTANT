@@ -63,3 +63,57 @@ def get_admin_dashboard_overview():
             "success": False,
             "message": "Unable to load admin dashboard information."
         }), 500
+
+
+@dashboard_api_bp.route("/admin/clients", methods=["GET"])
+@login_required(api=True, role="admin")
+def get_admin_clients():
+
+    try:
+        clients = DashboardController.get_all_clients()
+
+        return jsonify({
+            "success": True,
+            "clients": clients
+        }), 200
+
+    except pymysql.MySQLError:
+        current_app.logger.exception(
+            "Admin client management query failed."
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "Unable to load clients."
+        }), 500
+
+
+@dashboard_api_bp.route("/admin/clients/<int:user_id>", methods=["GET"])
+@login_required(api=True, role="admin")
+def get_admin_client_details(user_id):
+
+    try:
+        client = DashboardController.get_client_details(user_id)
+
+        if not client:
+            return jsonify({
+                "success": False,
+                "message": "Client not found."
+            }), 404
+
+        return jsonify({
+            "success": True,
+            "client": client
+        }), 200
+
+    except pymysql.MySQLError:
+        current_app.logger.exception(
+            "Admin client details query failed."
+        )
+
+        return jsonify({
+            "success": False,
+            "message": "Unable to load client details."
+        }), 500
+
+

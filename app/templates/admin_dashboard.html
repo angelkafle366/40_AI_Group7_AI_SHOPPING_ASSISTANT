@@ -34,10 +34,16 @@
 
         <div class="analytics-grid">
 
-            <div class="analytics-card">
-                <p>Total Clients</p>
-                <h3 id="total-clients">0</h3>
-            </div>
+            
+<div class="analytics-card clickable-card"
+     id="total-clients-card"
+     role="button"
+     tabindex="0"
+     aria-label="View total clients">
+    <p>Total Clients</p>
+    <h3 id="total-clients">0</h3>
+</div>
+
 
             <div class="analytics-card">
                 <p>Active Chatbots</p>
@@ -58,6 +64,47 @@
 
         <p id="admin-status" class="admin-status" role="status"></p>
     </section>
+
+<section class="admin-section" id="client-management" hidden>
+    <h2>Client Management</h2>
+    <p>View all registered clients and their businesses.</p>
+
+    <div class="table-container">
+        <div class="client-search">
+    <input
+        type="search"
+        id="client-search"
+        placeholder="Search clients by name or email..."
+    >
+</div>
+        <table class="client-table">
+            <thead>
+                <tr>
+                    <th>Client Name</th>
+                    <th>Email</th>
+                    <th>Business</th>
+                    <th>Total Chatbots</th>
+                </tr>
+            </thead>
+
+            <tbody id="clients-table-body">
+                <tr>
+                    <td colspan="4">Loading clients...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="clients-status" role="status"></p>
+</section>
+<section class="admin-section" id="client-details" hidden>
+    <h2>Client Details</h2>
+
+    <div id="client-details-content">
+        <p>Select a client to view their details.</p>
+    </div>
+</section>
+
 
 </div>
 
