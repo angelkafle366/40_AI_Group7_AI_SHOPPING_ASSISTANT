@@ -1,5 +1,18 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    async function readApiResponse(response) {
+        const contentType = response.headers.get("content-type") || "";
+
+        if (!contentType.toLowerCase().includes("application/json")) {
+            throw new Error(
+                "The server returned an unexpected response (HTTP " +
+                response.status + ")."
+            );
+        }
+
+        return response.json();
+    }
+
     const chatMessages = document.getElementById("chat-messages");
     const userMessage = document.getElementById("user-message");
     const sendButton = document.getElementById("send-message-btn");
@@ -18,6 +31,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // US-25: Preferred Language
     const languageSelect = document.getElementById("language-select");
 
+    // US-26 and US-28: Support form
+    const humanSupportButton = document.getElementById("human-support-btn");
+    const supportModal = document.getElementById("support-modal");
+    const closeSupportModal = document.getElementById("close-support-modal");
+    const supportForm = document.getElementById("support-form");
+    const supportFormStatus = document.getElementById("support-form-status");
+
     // US-22: Store previous conversations
     const conversationHistory = [];
     const initialChatContent = chatMessages.innerHTML;
@@ -25,8 +45,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const viewedProductIds = new Set();
 
     // US-25: Save selected language
-    let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
+  let selectedLanguage = localStorage.getItem("kinzoLanguage") || "en";
 
+  if (!["en", "ne"].includes(selectedLanguage)) {
+    selectedLanguage = "en";
+}
     languageSelect.value = selectedLanguage;
 
     languageSelect.addEventListener("change", function () {
@@ -38,16 +61,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
  // US-22: Open and Close Conversation History
-historyToggleButton.addEventListener("click", function () {
-
-    displayConversationHistory();
-
-    historyPanel.hidden = !historyPanel.hidden;
-
-});
+ historyToggleButton.addEventListener("click", function () {
+     displayConversationHistory();
+     historyPanel.hidden = !historyPanel.hidden;
+     historyToggleButton.setAttribute("aria-expanded", String(!historyPanel.hidden));
+ });
 
 // US-22: Start a New Conversation
-newConversationButton.addEventListener("click", function () {
+newConversationButton.addEventListener("click", async function () {
 
     if (currentConversation.length > 0) {
         conversationHistory.push({
@@ -58,15 +79,22 @@ newConversationButton.addEventListener("click", function () {
         });
     }
 
+    try {
+        await fetch("/api/chatbot/new-conversation", {
+            method: "POST"
+        });
+    } catch (error) {
+        console.error("New conversation error:", error);
+    }
+
     currentConversation = [];
     chatMessages.innerHTML = initialChatContent;
 
     displayRecommendationOptions();
-
     displayConversationHistory();
 
     historyPanel.hidden = true;
-
+    historyToggleButton.setAttribute("aria-expanded", "false");
 });
 
 // US-22: Display Previous Conversations
@@ -75,23 +103,36 @@ function displayConversationHistory() {
     conversationHistoryList.innerHTML = "";
 
     if (conversationHistory.length === 0) {
-        conversationHistoryList.textContent = "No previous conversations yet.";
+        conversationHistoryList.textContent =
+            "No previous conversations yet.";
         return;
     }
 
-    conversationHistory.forEach(function (conversation, index) {
+    conversationHistory.forEach(function (conversation) {
 
         const button = document.createElement("button");
-
         button.textContent = conversation.title;
-        button.className = "history-toggle-btn";
+        button.className = "history-item";
 
         button.addEventListener("click", function () {
 
-           chatMessages.innerHTML = initialChatContent;
-           currentConversation = [...conversation.messages];
+            chatMessages.innerHTML = initialChatContent;
+            currentConversation = [...conversation.messages];
 
-           conversation.messages.forEach(function (item) {
+            conversation.messages.forEach(function (item) {
+                renderSavedMessage(item);
+            });
+
+            displayRecommendationOptions();
+            historyPanel.hidden = true;
+            historyToggleButton.setAttribute("aria-expanded", "false");
+        });
+
+        conversationHistoryList.appendChild(button);
+    });
+}
+
+function renderSavedMessage(item) {
 
     const messageDiv = document.createElement("div");
     messageDiv.className = "message " + item.sender + "-message";
@@ -112,39 +153,33 @@ function displayConversationHistory() {
     content.appendChild(paragraph);
     messageDiv.appendChild(content);
     chatMessages.appendChild(messageDiv);
+}
+// --------------------------------------------------
+// US-21: PRODUCT FILTERS
+// --------------------------------------------------
 
+priceFilterButton.addEventListener("click", function () {
+
+    const maximumPrice = priceFilterInput.value.trim();
+
+    if (
+        !maximumPrice ||
+        !Number.isFinite(Number(maximumPrice)) ||
+        Number(maximumPrice) < 0
+    ) {
+        displayMessage("Please enter a valid maximum price.", "bot");
+        return;
+    }
+
+    userMessage.value = "Show me products under NPR " + maximumPrice;
+    sendMessage();
 });
 
-            displayRecommendationOptions();
+stockFilterButton.addEventListener("click", function () {
+    userMessage.value = "Show me available products";
+    sendMessage();
+});
 
-            historyPanel.hidden = true;
-        });
-
-        conversationHistoryList.appendChild(button);
-
-    });
-}
-    // US-21: Price Filter
-    priceFilterButton.addEventListener("click", function () {
-
-        const maximumPrice = priceFilterInput.value.trim();
-
-        if (!maximumPrice || Number(maximumPrice) < 0) {
-            displayMessage("Please enter a valid maximum price.", "bot");
-            return;
-        }
-
-        userMessage.value = "Show me products under " + maximumPrice;
-        sendMessage();
-    });
-
-
-    // US-21: Stock Filter
-    stockFilterButton.addEventListener("click", function () {
-
-         userMessage.value = "Show me available products";
-         sendMessage();
-    });
 
     // DISPLAY A MESSAGE
     function displayMessage(message, sender) {
@@ -179,8 +214,11 @@ function displayConversationHistory() {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    // DISPLAY PRODUCT AVAILABILITY AND OUT-OF-STOCK INDICATOR
-    function displayProductAvailability(product) {
+    // --------------------------------------------------
+// PRODUCT AVAILABILITY
+// --------------------------------------------------
+
+function displayProductAvailability(product) {
 
     const card = document.createElement("div");
     card.className = "availability-card";
@@ -189,79 +227,72 @@ function displayConversationHistory() {
     title.textContent = product.name;
 
     const price = document.createElement("p");
-    price.textContent = "Rs. " + product.price;
+    price.textContent = "NPR " + product.price;
 
     const status = document.createElement("span");
-
     const quantity = document.createElement("p");
     quantity.className = "availability-quantity";
 
-    if (product.stock > 0) {
-
+    if (Number(product.stock) > 0) {
         status.textContent = "✓ In Stock";
         status.className = "availability-status in-stock";
-
         quantity.textContent = product.stock + " units available";
-
     } else {
-
         status.textContent = "✕ Out of Stock";
         status.className = "availability-status out-of-stock";
-
-        quantity.textContent = "Sorry! This product is currently unavailable.";
+        quantity.textContent =
+            "Sorry! This product is currently unavailable.";
         quantity.classList.add("unavailable-message");
-    }
-    const notifyButton = document.createElement("button");
+
+        const notifyButton = document.createElement("button");
         notifyButton.textContent = "Notify Me";
         notifyButton.className = "notify-button";
 
-       notifyButton.addEventListener("click", async function () {
+        notifyButton.addEventListener("click", async function () {
 
-    try {
-        const response = await fetch(
-            `/api/products/${product.id}/notify`,
-            {
-                method: "POST"
+            try {
+                const response = await fetch(
+                    `/api/products/${product.id}/notify`,
+                    { method: "POST" }
+                );
+
+                const data = await readApiResponse(response);
+
+                displayMessage(
+                    data.message || data.error ||
+                    "Your notification request has been processed.",
+                    "bot"
+                );
+
+            } catch (error) {
+                console.error("Restock notification error:", error);
+                displayMessage(
+                    "Unable to register your notification request.",
+                    "bot"
+                );
             }
-        );
-
-        const data = await response.json();
-
-        displayMessage(
-            data.message || data.error,
-            "bot"
-        );
-
-    } catch (error) {
-        console.error("Restock notification error:", error);
-
-        displayMessage(
-            "Unable to register your notification request.",
-            "bot"
-        );
-    }
-});
-        card.appendChild(notifyButton);
-    const alternativeButton = document.createElement("button");
-        alternativeButton.textContent = "Find Alternatives";
-        alternativeButton.className = "alternative-button";
-
-        alternativeButton.addEventListener("click", function () {
-            showSimilarProducts(product.id);
         });
 
-        card.appendChild(alternativeButton);
+        card.appendChild(notifyButton);
+    }
+
+    const alternativeButton = document.createElement("button");
+    alternativeButton.textContent = "Find Alternatives";
+    alternativeButton.className = "alternative-button";
+
+    alternativeButton.addEventListener("click", function () {
+        showSimilarProducts(product.id);
+    });
 
     card.appendChild(title);
     card.appendChild(price);
     card.appendChild(status);
     card.appendChild(quantity);
+    card.appendChild(alternativeButton);
 
     chatMessages.appendChild(card);
-
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
-
     categoryOptions.addEventListener("click", function (event) {
 
     if (!event.target.classList.contains("category-btn")) {
@@ -275,10 +306,88 @@ function displayConversationHistory() {
     sendMessage();
 });
 
-// SPRINT 3: DISPLAY RECOMMENDED PRODUCTS
+// --------------------------------------------------
+// US-06: PRODUCT COMPARISON
+// --------------------------------------------------
+
+function displayComparison(products) {
+
+    if (!Array.isArray(products) || products.length < 2) {
+        return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "comparison-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Product Comparison";
+    card.appendChild(heading);
+
+    const table = document.createElement("table");
+    table.className = "comparison-table";
+
+    const header = document.createElement("tr");
+
+    ["Details", ...products.map(product => product.name)]
+        .forEach(function (headingText) {
+            const th = document.createElement("th");
+            th.textContent = headingText;
+            header.appendChild(th);
+        });
+
+    table.appendChild(header);
+
+    const rows = [
+        {
+            label: "Price",
+            value: product => "NPR " + product.price
+        },
+        {
+            label: "Stock",
+            value: product => Number(product.stock) > 0
+                ? product.stock + " available"
+                : "Out of stock"
+        },
+        {
+            label: "Category",
+            value: product => product.category || "Not specified"
+        },
+        {
+            label: "Features",
+            value: product => Array.isArray(product.features)
+                ? product.features.join(", ")
+                : "Not specified"
+        }
+    ];
+
+    rows.forEach(function (row) {
+        const tr = document.createElement("tr");
+
+        const labelCell = document.createElement("th");
+        labelCell.textContent = row.label;
+        tr.appendChild(labelCell);
+
+        products.forEach(function (product) {
+            const td = document.createElement("td");
+            td.textContent = row.value(product);
+            tr.appendChild(td);
+        });
+
+        table.appendChild(tr);
+    });
+
+    card.appendChild(table);
+    chatMessages.appendChild(card);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// --------------------------------------------------
+// SPRINT 3: RECOMMENDED PRODUCTS
+// --------------------------------------------------
+
 function displayRecommendedProducts(products) {
 
-    if (!products || products.length === 0) {
+    if (!Array.isArray(products) || products.length === 0) {
         displayMessage(
             "I couldn't find any suitable recommendations right now.",
             "bot"
@@ -287,10 +396,11 @@ function displayRecommendedProducts(products) {
     }
 
     products.forEach(function (product) {
+
         if (!viewedProductIds.has(product.id)) {
-    viewedProductIds.add(product.id);
-    recordProductInteraction(product.id, "view");
-}
+            viewedProductIds.add(product.id);
+            recordProductInteraction(product.id, "view");
+        }
 
         const card = document.createElement("div");
         card.className = "availability-card";
@@ -299,36 +409,41 @@ function displayRecommendedProducts(products) {
         title.textContent = product.name;
 
         const price = document.createElement("p");
-        price.textContent = "Rs. " + product.price;
+        price.textContent = "NPR " + product.price;
 
         const stock = document.createElement("p");
-        stock.textContent = product.stock > 0
+        stock.textContent = Number(product.stock) > 0
             ? "✓ In Stock"
             : "✕ Out of Stock";
-            if (product.stock <= 0) {
-    stock.classList.add("unavailable-message");
-}
+
+        if (Number(product.stock) <= 0) {
+            stock.classList.add("unavailable-message");
+        }
 
         const selectButton = document.createElement("button");
-        selectButton.disabled = product.stock <= 0;
-selectButton.textContent = "Select Product";
+        selectButton.className = "notify-button";
+        selectButton.textContent = "Select Product";
+        selectButton.disabled = Number(product.stock) <= 0;
 
-selectButton.addEventListener("click", function () {
-    recordProductInteraction(product.id, "select");
-    displayMessage(
-        "You selected " + product.name + ".",
-        "bot"
-    );
-});
+        selectButton.addEventListener("click", function () {
+            recordProductInteraction(product.id, "select");
+            displayMessage(
+                "You selected " + product.name + ".",
+                "bot"
+            );
+        });
 
         const likeButton = document.createElement("button");
-        likeButton.textContent = "♥️ Like";
-        likeButton.disabled = product.stock <= 0;
+        likeButton.className = "alternative-button";
+        likeButton.textContent = "♥ Like";
+        likeButton.disabled = Number(product.stock) <= 0;
 
         likeButton.addEventListener("click", function () {
             recordProductInteraction(product.id, "like");
         });
-         const explainButton = document.createElement("button");
+
+        const explainButton = document.createElement("button");
+        explainButton.className = "alternative-button";
         explainButton.textContent = "Why recommended?";
 
         explainButton.addEventListener("click", function () {
@@ -336,6 +451,7 @@ selectButton.addEventListener("click", function () {
         });
 
         const similarButton = document.createElement("button");
+        similarButton.className = "alternative-button";
         similarButton.textContent = "Similar products";
 
         similarButton.addEventListener("click", function () {
@@ -344,8 +460,8 @@ selectButton.addEventListener("click", function () {
 
         card.appendChild(title);
         card.appendChild(price);
-        card.appendChild(selectButton);
         card.appendChild(stock);
+        card.appendChild(selectButton);
         card.appendChild(likeButton);
         card.appendChild(explainButton);
         card.appendChild(similarButton);
@@ -371,7 +487,7 @@ async function recordProductInteraction(productId, interactionType) {
             })
         });
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -399,7 +515,7 @@ async function explainRecommendedProduct(productId) {
     `/api/interactions/recommendations/explain/${productId}`
 );
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -430,7 +546,7 @@ async function showSimilarProducts(productId) {
     `/api/interactions/recommendations/similar-products/${productId}`
 );
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -467,7 +583,7 @@ async function loadRecommendations(type) {
     try {
 
         const response = await fetch(endpoints[type]);
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -540,6 +656,107 @@ function displayRecommendationOptions() {
 
     chatMessages.appendChild(section);
 }
+// --------------------------------------------------
+// US-26: TALK TO A HUMAN
+// --------------------------------------------------
+
+humanSupportButton.addEventListener("click", function () {
+    supportFormStatus.textContent = "";
+    supportFormStatus.className = "form-status";
+    supportModal.hidden = false;
+    document.getElementById("contact-name").focus();
+});
+
+function closeSupportDialog() {
+    supportModal.hidden = true;
+    humanSupportButton.focus();
+}
+
+closeSupportModal.addEventListener("click", closeSupportDialog);
+
+supportModal.addEventListener("click", function (event) {
+    if (event.target === supportModal) {
+        closeSupportDialog();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !supportModal.hidden) {
+        closeSupportDialog();
+    }
+});
+
+// --------------------------------------------------
+// US-28: CONTACT INFORMATION AND CONSENT
+// --------------------------------------------------
+
+supportForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const consent = document.getElementById("contact-consent").checked;
+
+    if (!consent) {
+        supportFormStatus.textContent =
+            "Please provide consent before submitting.";
+        supportFormStatus.className = "form-status error";
+        return;
+    }
+
+    const formData = {
+        name: document.getElementById("contact-name").value.trim(),
+        email: document.getElementById("contact-email").value.trim(),
+        phone: document.getElementById("contact-phone").value.trim(),
+        message: document.getElementById("support-message").value.trim(),
+        consent: consent
+    };
+
+    if (!formData.name || !formData.email) {
+        supportFormStatus.textContent =
+            "Please enter your name and email.";
+        supportFormStatus.className = "form-status error";
+        return;
+    }
+
+    const submitButton = document.getElementById("submit-support-btn");
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const response = await fetch("/api/leads/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const data = await readApiResponse(response);
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to submit your request.");
+        }
+
+        supportFormStatus.textContent =
+            data.message || "Your contact request has been submitted.";
+        supportFormStatus.className = "form-status success";
+
+        displayMessage(
+            data.message || "Your support request has been submitted.",
+            "bot"
+        );
+
+        supportForm.reset();
+
+    } catch (error) {
+        supportFormStatus.textContent = error.message;
+        supportFormStatus.className = "form-status error";
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Request";
+    }
+});
+
 // US-07: HANDLE FEATURE SELECTION
 featureOptions.addEventListener("click", function (event) {
 
@@ -552,36 +769,95 @@ featureOptions.addEventListener("click", function (event) {
 
 });
 
-// HANDLE TEXT MESSAGE
+// --------------------------------------------------
+// US-27: ESCALATION DISPLAY
+// --------------------------------------------------
+
+function displayEscalationStatus(data) {
+
+    if (!data || !data.escalated) {
+        return;
+    }
+
+    const message = data.message ||
+        "Your question has been sent for further review.";
+
+    displayMessage(message, "bot");
+}
+
+// --------------------------------------------------
+// US-18: RESTOCK NOTIFICATIONS
+// --------------------------------------------------
+
+let restockNotificationPollingEnabled = true;
+
+async function checkRestockNotifications() {
+
+    if (!restockNotificationPollingEnabled) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/products/notifications");
+
+        if (response.status === 404) {
+            restockNotificationPollingEnabled = false;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                "Restock notification request failed with status " +
+                response.status
+            );
+        }
+
+        const data = await readApiResponse(response);
+
+        if (!Array.isArray(data.notifications)) {
+            return;
+        }
+
+        data.notifications.forEach(function (notification) {
+            displayMessage(notification.message, "bot");
+        });
+
+    } catch (error) {
+        console.error("Notification checking error:", error);
+    }
+}
+
+// --------------------------------------------------
+// SEND CHAT MESSAGE
+// --------------------------------------------------
+
 async function sendMessage() {
 
     const message = userMessage.value.trim();
 
-    if (message === "") return;
+    if (!message || sendButton.disabled) {
+        return;
+    }
 
     displayMessage(message, "user");
 
     sendButton.disabled = true;
     sendButton.textContent = "Sending...";
-       
+
     userMessage.value = "";
-    userMessage.focus();
 
     try {
-
         const response = await fetch("/api/chatbot/message", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            
             body: JSON.stringify({
                 message: message,
                 language: selectedLanguage
             })
         });
 
-        const data = await response.json();
+        const data = await readApiResponse(response);
 
         if (!response.ok) {
             displayMessage(
@@ -591,32 +867,60 @@ async function sendMessage() {
             return;
         }
 
-        displayMessage(data.response, "bot");
+        displayMessage(
+            data.response || "I couldn't generate a response.",
+            "bot"
+        );
+
+        if (
+            data.product &&
+            (
+                data.intent === "availability" ||
+                data.intent === "restock_notification"
+            )
+        ) {
+            displayProductAvailability(data.product);
+        }
+
+        if (data.comparison && Array.isArray(data.comparison)) {
+            displayComparison(data.comparison);
+        } else if (
+            data.intent === "comparison" &&
+            Array.isArray(data.products)
+        ) {
+            displayComparison(data.products);
+        }
+
+        displayEscalationStatus(data);
 
     } catch (error) {
-
+        console.error("Chatbot error:", error);
         displayMessage(
             "Sorry! Unable to connect to KINZO. Please try again.",
             "bot"
         );
-
-        console.error("Chatbot error:", error);
-    }
-    finally {
+    } finally {
         sendButton.disabled = false;
         sendButton.textContent = "Send";
+        userMessage.focus();
+    }
 }
-}
+
+// --------------------------------------------------
+// INITIALISE CHATBOT
+// --------------------------------------------------
+
+checkRestockNotifications();
+setInterval(checkRestockNotifications, 10000);
+
 displayRecommendationOptions();
-    // SEND BUTTON
-    sendButton.addEventListener("click", sendMessage);
 
-    // ENTER KEY
-    userMessage.addEventListener("keydown", function (event) {
+sendButton.addEventListener("click", sendMessage);
 
-        if (event.key === "Enter") {
-            sendMessage();
-        }
-    });
+userMessage.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
 
 });

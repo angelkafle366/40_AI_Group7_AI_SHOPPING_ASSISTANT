@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Customization | KINZO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Manrope:wght@400;700&family=Nunito:wght@400;800&family=Syne:wght@500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/customization.css') }}">
+</head>
+<body>
+    <main class="customization-page">
+        <header class="page-header">
+            <div>
+                <a href="/dashboard" class="back-link">← Dashboard</a>
+                <h1>Customize your chatbot</h1>
+                <p>Personalize your chatbot and preview the changes instantly.</p>
+            </div>
+            <div class="page-header-actions">
+                <button id="saveBtn" class="save-btn">Save changes</button>
+                <a id="setup-continue" class="save-btn" href="#" hidden>
+                    Continue to publishing →
+                </a>
+            </div>
+        </header>
+
+        <div id="message" class="message" role="status"></div>
+
+        <section class="bot-selector">
+            <label for="chatbotSelect">Select chatbot</label>
+            <select id="chatbotSelect">
+                <option value="">Loading chatbots...</option>
+            </select>
+        </section>
+
+        <section class="design-gallery" aria-labelledby="design-gallery-title">
+            <div class="design-gallery-heading">
+                <div>
+                    <h2 id="design-gallery-title">Choose a design</h2>
+                    <p>Browse 19 designs by business type. Select one to apply its layout and preview.</p>
+                </div>
+            </div>
+            <nav id="designFilters" class="design-filters" aria-label="Business type"></nav>
+            <div id="designGrid" class="design-grid"></div>
+        </section>
+
+        <section class="customization-layout">
+            <div class="settings-panel">
+
+                <div class="settings-card">
+                    <h2>Branding</h2>
+
+                    <label for="botName">Chatbot name</label>
+                    <input id="botName" type="text" maxlength="100"
+                           placeholder="e.g. Kinzo Assistant">
+
+                    <label for="headerText">Header text</label>
+                    <input id="headerText" type="text" maxlength="100"
+                           placeholder="How can we help you?">
+                </div>
+
+                <div class="settings-card">
+                    <h2>Appearance</h2>
+
+                    <label for="primaryColor">Primary color</label>
+                    <div class="color-control">
+                        <input id="primaryColor" type="color" value="#10b981">
+                        <span id="colorValue">#10B981</span>
+                    </div>
+
+                    <label for="theme">Theme</label>
+                    <select id="theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+
+                    <label for="fontFamily">Font</label>
+                    <select id="fontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Inter">Inter</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Fraunces">Fraunces</option>
+                        <option value="Nunito">Nunito</option>
+                        <option value="Manrope">Manrope</option>
+                        <option value="Syne">Syne</option>
+                        <option value="Space Grotesk">Space Grotesk</option>
+                    </select>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Welcome message</h2>
+                    <label for="welcomeMessage">Greeting shown to visitors</label>
+                    <textarea id="welcomeMessage" rows="4"
+                              maxlength="500"
+                              placeholder="Hello! How can I help you today?"></textarea>
+                </div>
+
+                <div class="settings-card">
+                    <h2>Widget settings</h2>
+
+                    <label for="widgetPosition">Widget position</label>
+                    <select id="widgetPosition">
+                        <option value="right">Bottom right</option>
+                        <option value="left">Bottom left</option>
+                    </select>
+
+                    <label for="widgetSize">Widget size</label>
+                    <select id="widgetSize">
+                        <option value="small">Small</option>
+                        <option value="medium">Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+
+                    <label for="launcherIcon">Launcher icon</label>
+                    <select id="launcherIcon">
+                        <option value="chat">Chat bubble</option>
+                        <option value="message">Message</option>
+                        <option value="help">Help</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-heading">
+                    <div>
+                        <h2>Live preview</h2>
+                        <p>See how your chatbot will appear to visitors.</p>
+                    </div>
+                    <span class="preview-status">LIVE PREVIEW</span>
+                </div>
+
+                <div class="preview-tools">
+                    <button class="preview-mode" id="previewDesktop" type="button" aria-pressed="true">Desktop</button>
+                    <button class="preview-mode" id="previewMobile" type="button" aria-pressed="false">Mobile</button>
+                </div>
+                <div id="previewArea" class="preview-area">
+                    <div id="kinzoPreviewMount" class="kinzo-preview-mount"></div>
+                </div>
+
+                <p class="preview-note">
+                    This preview demonstrates the appearance of your chatbot.
+                    Actual customer conversations use your chatbot's configured backend.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/kinzo-widget.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/kinzo-themes.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/customization.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KINZO | Knowledge Base</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/knowledge.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="{{ url_for('kinzo.home') }}" class="brand">
+            <span class="brand-icon">K</span>
+            KINZO
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <div class="workspace-switcher">
+            <div class="workspace-avatar">W</div>
+            <div class="workspace-details">
+                <strong>My Workspace</strong>
+                <span>Business Workspace</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">GENERAL</p>
+
+            <a href="/dashboard" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="/chatbots" class="nav-link">
+                <span class="nav-icon">◈</span>
+                My Chatbots
+            </a>
+
+            <a href="/knowledge" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                Knowledge Base
+            </a>
+
+            <p class="nav-heading">CONFIGURATION</p>
+
+            <a href="/customization" class="nav-link">
+                <span class="nav-icon">◐</span>
+                Customization
+            </a>
+
+            <a href="/publishing" class="nav-link">
+                <span class="nav-icon">⇧</span>
+                Publishing
+            </a>
+
+            <p class="nav-heading">INSIGHTS</p>
+
+            <a href="/analytics" class="nav-link">
+                <span class="nav-icon">▥</span>
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="plan-card">
+                <span class="plan-tag">YOUR PLAN</span>
+                <h3>Free Plan</h3>
+                <p>Organize your chatbot knowledge.</p>
+                <a href="{{ url_for('kinzo.pricing') }}">Explore Plans →</a>
+            </div>
+
+            <a href="{{ url_for('kinzo.home') }}" class="sidebar-home">
+                ← Back to Website
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                <span>WORKSPACE / KNOWLEDGE BASE</span>
+                <h2>Knowledge Base</h2>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <strong>My Account</strong>
+                        <span>Workspace Owner</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-content knowledge-content">
+
+            <!-- PAGE HEADING -->
+            <section class="knowledge-heading">
+
+                <div>
+                    <span class="welcome-label">
+                        CHATBOT KNOWLEDGE MANAGEMENT
+                    </span>
+
+                    <h1>Knowledge <span>Base</span></h1>
+
+                    <p>
+                        Upload your business documents and give each
+                        chatbot the information it needs to answer questions.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- CHATBOT SELECTION -->
+            <section class="knowledge-selection">
+
+                <div>
+                    <label for="knowledge-chatbot">
+                        Select Chatbot
+                    </label>
+
+                    <p>Choose which chatbot will use these documents.</p>
+                </div>
+
+                <select id="knowledge-chatbot">
+                    <option value="">Loading your chatbots...</option>
+                </select>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="knowledge-stats">
+
+                <article class="knowledge-stat">
+                    <span>Total Documents</span>
+                    <strong id="total-documents">0</strong>
+                    <small>Uploaded documents</small>
+                </article>
+
+                <article class="knowledge-stat">
+                    <span>Processed</span>
+                    <strong id="processed-documents">0</strong>
+                    <small>Ready for chatbot use</small>
+                </article>
+
+                <article class="knowledge-stat">
+                    <span>Pending</span>
+                    <strong id="pending-documents">0</strong>
+                    <small>Awaiting processing</small>
+                </article>
+
+            </section>
+
+
+            <!-- UPLOAD SECTION -->
+            <section class="knowledge-panel">
+
+                <div class="knowledge-panel-heading">
+                    <div>
+                        <h2>Upload Knowledge</h2>
+                        <p>Add documents to your selected chatbot.</p>
+                    </div>
+                </div>
+
+
+                <div class="upload-area" id="upload-area">
+
+                    <div class="upload-icon">⇧</div>
+
+                    <h3>Drop your files here</h3>
+
+                    <p>
+                        Or select files from your computer
+                    </p>
+
+                    <label for="knowledge-files" class="browse-button">
+                        Browse Files
+                    </label>
+
+                    <input
+                        type="file"
+                        id="knowledge-files"
+                        accept=".pdf,.csv,.txt"
+                        multiple
+                        hidden
+                    >
+
+                    <small>
+                        Supported formats: PDF, CSV and TXT.
+                        Maximum file size: 10 MB per file.
+                    </small>
+
+                </div>
+
+
+                <!-- SELECTED FILES -->
+                <div class="selected-files-section"
+                     id="selected-files-section"
+                     hidden>
+
+                    <div class="selected-files-heading">
+                        <h3>Selected Files</h3>
+
+                        <button type="button"
+                                id="clear-files">
+                            Clear All
+                        </button>
+                    </div>
+
+                    <div id="selected-files-list"></div>
+
+                    <button type="button"
+                            id="upload-files-btn"
+                            class="upload-submit">
+                        Upload Documents →
+                    </button>
+
+                </div>
+
+                <div id="upload-message"
+                     class="knowledge-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden></div>
+
+            </section>
+
+
+            <!-- DOCUMENT LIST -->
+            <section class="knowledge-panel documents-panel">
+
+                <div class="knowledge-panel-heading">
+
+                    <div>
+                        <h2>Knowledge Documents</h2>
+                        <p>Documents associated with your selected chatbot.</p>
+                    </div>
+
+                    <span class="document-count" id="document-count">
+                        0 Documents
+                    </span>
+
+                </div>
+
+
+                <div class="document-empty" id="document-empty">
+
+                    <div class="document-empty-icon">▤</div>
+
+                    <h3>No Documents Yet</h3>
+
+                    <p>
+                        Upload your first document to build this chatbot's
+                        knowledge base.
+                    </p>
+
+                </div>
+
+
+                <div class="document-list"
+                     id="document-list"
+                     hidden>
+
+                    <div class="document-list-header">
+                        <span>DOCUMENT</span>
+                        <span>TYPE</span>
+                        <span>STATUS</span>
+                        <span>ADDED</span>
+                        <span>ACTION</span>
+                    </div>
+
+                    <div id="document-rows"></div>
+
+                </div>
+
+            </section>
+
+            <section class="knowledge-panel setup-next-step"
+                     id="setup-next-step"
+                     aria-labelledby="setup-next-title"
+                     hidden>
+                <div>
+                    <span class="welcome-label">STEP 2 OF 5</span>
+                    <h2 id="setup-next-title">Next: My Chatbots</h2>
+                    <p>
+                        Continue to your chatbot workspace, then customize
+                        its appearance before publishing.
+                    </p>
+                </div>
+                <a class="primary-button" id="setup-next-link" href="#">
+                    Continue to My Chatbots <span aria-hidden="true">→</span>
+                </a>
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <span>© 2026 KINZO. All rights reserved.</span>
+                <span>Smarter Conversations. Powered by AI.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<script src="{{ url_for('static', filename='js/knowledge.js') }}"></script>
+
+</body>
+</html>

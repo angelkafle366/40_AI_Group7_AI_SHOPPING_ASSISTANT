@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publishing & Embed | KINZO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/publishing.css') }}">
+</head>
+<body>
+    <main class="publishing-page">
+
+        <header class="page-header">
+            <div>
+                <a href="/dashboard" class="back-link">← Dashboard</a>
+                <h1>Publishing & Embed</h1>
+                <p>Publish your chatbot and prepare it for your website.</p>
+            </div>
+        </header>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <section class="bot-selector">
+            <label for="chatbotSelect">Select chatbot</label>
+            <select id="chatbotSelect">
+                <option value="">Loading chatbots...</option>
+            </select>
+        </section>
+
+        <section class="publishing-layout">
+
+            <div class="publishing-card status-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">PUBLICATION STATUS</span>
+                        <h2>Chatbot availability</h2>
+                    </div>
+                    <span id="statusBadge" class="status-badge unpublished">
+                        Unpublished
+                    </span>
+                </div>
+
+                <p id="statusDescription">
+                    Select a chatbot to view its publishing status.
+                </p>
+
+                <div class="bot-information">
+                    <div>
+                        <span>Chatbot name</span>
+                        <strong id="botName">—</strong>
+                    </div>
+                    <div>
+                        <span>Publication</span>
+                        <strong id="publicationDate">—</strong>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="publishBtn" class="primary-btn" disabled>
+                        Publish chatbot
+                    </button>
+
+                    <button type="button" id="unpublishBtn" class="secondary-btn" disabled>
+                        Unpublish
+                    </button>
+                </div>
+            </div>
+
+            <div class="publishing-card token-card">
+                <span class="eyebrow">CHATBOT IDENTIFICATION</span>
+                <h2>Public token</h2>
+                <p>
+                    Your chatbot receives a unique public token when it is published.
+                    Keep this token private to your website integration.
+                </p>
+
+                <div class="token-box">
+                    <code id="publicToken">Not generated</code>
+                    <button type="button" id="copyTokenBtn" disabled>
+                        Copy
+                    </button>
+                </div>
+
+                <p class="small-note" id="tokenNote">
+                    Publish your chatbot to generate its public token.
+                </p>
+            </div>
+
+            <div class="publishing-card embed-card">
+                <span class="eyebrow">WEBSITE INTEGRATION</span>
+                <h2>Embed your chatbot</h2>
+                <p>
+                    Add your chatbot to an external website using an embed script.
+                </p>
+
+                <div id="embedCodeSection" class="embed-code-block" hidden>
+                    <label for="embedCode">Add this script to your website</label>
+                    <textarea id="embedCode" rows="3" readonly></textarea>
+                    <button type="button" id="copyEmbedBtn" disabled>
+                        Copy embed code
+                    </button>
+                </div>
+
+                <p id="embedUnavailable" class="small-note">
+                    Publish this chatbot to get its embed code.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/publishing.js') }}"></script>
+</body>
+</html>
