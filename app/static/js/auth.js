@@ -80,7 +80,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 message.textContent = "Login successful!";
 
-                window.location.href = "/dashboard";
+                if (result.user.role === "admin") {
+                   window.location.href = "/admin/dashboard";
+                } else {
+                   window.location.href = "/dashboard";
+                }
 
             } catch (error) {
                 message.textContent = "Could not connect to the server.";

@@ -82,6 +82,7 @@ class UserController:
                 "user_id": user["user_id"],
                 "full_name": user["full_name"],
                 "email": user["email"],
-                "business_id": user["business_id"]
+                "business_id": user["business_id"],
+                "role": user["role"]
             }
         }, 200

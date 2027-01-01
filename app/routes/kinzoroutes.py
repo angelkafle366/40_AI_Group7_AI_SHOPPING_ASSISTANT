@@ -27,9 +27,9 @@ def chatbot_page():
 
 
 @kinzo_bp.route("/admin/dashboard")
+@login_required(role="admin")
 def admin_dashboard():
     return render_template("admin_dashboard.html")
-
 
 @kinzo_bp.route("/admin/products")
 def product_dashboard():

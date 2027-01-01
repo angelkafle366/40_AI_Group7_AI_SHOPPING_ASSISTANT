@@ -66,6 +66,7 @@ def create_user(
     finally:
         connection.close()
 
+
 def get_user_by_email(email):
     connection = get_db_connection()
 
@@ -73,8 +74,13 @@ def get_user_by_email(email):
         with connection.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT u.user_id, u.full_name, u.email,
-                       u.password_hash, bm.business_id
+                SELECT
+                    u.user_id,
+                    u.full_name,
+                    u.email,
+                    u.password_hash,
+                    u.role,
+                    bm.business_id
                 FROM users u
                 LEFT JOIN business_members bm
                     ON u.user_id = bm.user_id

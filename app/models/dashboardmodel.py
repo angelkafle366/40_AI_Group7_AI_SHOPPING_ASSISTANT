@@ -156,3 +156,54 @@ class DashboardModel:
 
         finally:
             connection.close()
+
+    
+    @staticmethod
+    def get_admin_overview():
+
+        connection = get_db_connection()
+
+        try:
+            with connection.cursor() as cursor:
+
+                # Total registered clients
+                cursor.execute("""
+                    SELECT COUNT(*) AS total
+                    FROM users
+                    WHERE role = 'client'
+                """)
+                total_clients = cursor.fetchone()["total"]
+
+                # Total active chatbots across all businesses
+                cursor.execute("""
+                    SELECT COUNT(*) AS total
+                    FROM chatbots
+                    WHERE status = 'active'
+                """)
+                active_chatbots = cursor.fetchone()["total"]
+
+                # Total conversations across the platform
+                cursor.execute("""
+                    SELECT COUNT(*) AS total
+                    FROM conversations
+                """)
+                total_conversations = cursor.fetchone()["total"]
+
+                # Total knowledge sources across the platform
+                cursor.execute("""
+                    SELECT COUNT(*) AS total
+                    FROM knowledge_sources
+                """)
+                knowledge_sources = cursor.fetchone()["total"]
+
+                return {
+                    "stats": {
+                        "total_clients": total_clients,
+                        "active_chatbots": active_chatbots,
+                        "total_conversations": total_conversations,
+                        "knowledge_sources": knowledge_sources
+                    }
+                }
+
+        finally:
+            connection.close()

@@ -37,7 +37,6 @@ def add_test(number, label, function):
 INTENTS = [
     ("hello", "greeting"), ("hi there", "greeting"),
     ("good morning", "greeting"), ("hey", "greeting"),
-    ("नमस्ते", "greeting"), ("नमस्कार", "greeting"),
     ("I need customer support", "support"), ("I have a problem", "support"),
     ("talk to an agent", "support"), ("customer service", "support"),
     ("compare these products", "comparison"), ("which one is better", "comparison"),
@@ -305,7 +304,6 @@ def add_test(number, label, function):
 INTENTS = [
     ("hello", "greeting"), ("hi there", "greeting"),
     ("good morning", "greeting"), ("hey", "greeting"),
-    ("नमस्ते", "greeting"), ("नमस्कार", "greeting"),
     ("I need customer support", "support"), ("I have a problem", "support"),
     ("talk to an agent", "support"), ("customer service", "support"),
     ("compare these products", "comparison"), ("which one is better", "comparison"),

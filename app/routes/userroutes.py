@@ -28,6 +28,7 @@ def login():
         session["user_id"] = response["user"]["user_id"]
         session["business_id"] = response["user"]["business_id"]
         session["user_name"] = response["user"]["full_name"]
+        session["role"] = response["user"]["role"]
 
     return jsonify(response), status_code
 
